@@ -13,6 +13,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   String RG = "";
   String placa = "";
+  String senha = "";
 
   Widget _body() {
     return SingleChildScrollView(
@@ -23,40 +24,75 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.all(8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                  width: 80,
-                  height: 80,
-                  child: Image.asset('assets/imagens/point_icon.png')),
-              SizedBox(
-                width: 20,
-                height: 20,
+                width: 80,
+                height: 80,
+                child: Image.asset('assets/imagens/samu-seeklogo.png'),
               ),
+              SizedBox(width: 20, height: 20),
+              Text(
+                'CPF',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+              SizedBox(height: 7),
               TextField(
                 onChanged: (text) {
                   RG = text;
                 },
                 keyboardType: TextInputType.name,
                 decoration: InputDecoration(
-                    labelText: "RG:", border: OutlineInputBorder()),
+                  labelText: "",
+                  border: OutlineInputBorder(),
+                ),
               ),
               SizedBox(height: 10),
+              Text(
+                'Placa da ambulância',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+              SizedBox(height: 7),
               TextField(
                 onChanged: (text) {
                   placa = text;
                 },
                 decoration: InputDecoration(
-                    labelText: "Placa:", border: OutlineInputBorder()),
+                  labelText: "",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Senha',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+              SizedBox(height: 7),
+              TextField(
+                onChanged: (text) {
+                  senha = text;
+                },
+                decoration: InputDecoration(
+                  labelText: "",
+                  border: OutlineInputBorder(),
+                ),
               ),
               SizedBox(height: 15),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: Size(double.infinity, 48),
+                  backgroundColor: Colors.black,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
                 onPressed: () async {
                   bool verificao_ = await verificao(placa, RG);
                   if (verificao_ != false) {
-                    Navigator.of(context).pushNamed(
-                      '/home',
-                      arguments: {'rg': RG, 'placa': placa}
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushNamed('/home', arguments: {'rg': RG, 'placa': placa});
                   } else {
                     showDialog(
                       context: context,
@@ -80,7 +116,7 @@ class _LoginPageState extends State<LoginPage> {
                   }
                 },
                 child: Text("Entrar"),
-              )
+              ),
             ],
           ),
         ),
@@ -90,22 +126,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: Stack(
-      children: [
-        SizedBox(
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Image.asset(
-              "assets/imagens/maca_background.jpeg",
-              fit: BoxFit.cover,
-            )),
-        Container(
-          color: Colors.black.withValues(alpha: 0.2),
-        ),
-        _body(),
-      ],
-    ));
+    return Scaffold(body: Stack(children: [_body()]));
   }
 }
 
