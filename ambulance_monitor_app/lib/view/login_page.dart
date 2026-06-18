@@ -2,6 +2,7 @@
 
 import 'package:ambulance_monitor_app/service/verificacao_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -11,7 +12,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  String RG = "";
+  final formKey = GlobalKey<FormState>();
+  String CPF = "";
   String placa = "";
   String senha = "";
 
@@ -22,102 +24,130 @@ class _LoginPageState extends State<LoginPage> {
         height: MediaQuery.of(context).size.height,
         child: Padding(
           padding: const EdgeInsets.all(8),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 80,
-                height: 80,
-                child: Image.asset('assets/imagens/samu-seeklogo.png'),
-              ),
-              SizedBox(width: 20, height: 20),
-              Text(
-                'CPF',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(height: 7),
-              TextField(
-                onChanged: (text) {
-                  RG = text;
-                },
-                keyboardType: TextInputType.name,
-                decoration: InputDecoration(
-                  labelText: "",
-                  border: OutlineInputBorder(),
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 80,
+                  height: 80,
+                  child: Image.asset('assets/imagens/samu-seeklogo.png'),
                 ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'Placa da ambulância',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(height: 7),
-              TextField(
-                onChanged: (text) {
-                  placa = text;
-                },
-                decoration: InputDecoration(
-                  labelText: "",
-                  border: OutlineInputBorder(),
+                SizedBox(width: 20, height: 20),
+                Text(
+                  'CPF',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'Senha',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(height: 7),
-              TextField(
-                onChanged: (text) {
-                  senha = text;
-                },
-                decoration: InputDecoration(
-                  labelText: "",
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              SizedBox(height: 15),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 48),
-                  backgroundColor: Colors.black,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                SizedBox(height: 7),
+                TextField(
+                  onChanged: (text) {
+                    CPF = text;
+                  },
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(11),
+                  ],
+                  decoration: InputDecoration(
+                    labelText: "",
+                    hintText: '_ _ _ . _ _ _ . _ _ _ - _ _',
+                    border: OutlineInputBorder(),
                   ),
                 ),
-                onPressed: () async {
-                  bool verificao_ = await verificao(placa, RG);
-                  if (verificao_ != false) {
-                    Navigator.of(
-                      context,
-                    ).pushNamed('/home', arguments: {'rg': RG, 'placa': placa});
-                  } else {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text(
-                            "Placa ou RG não encontrados!",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop(); // Fecha o popup
-                              },
-                              child: Text("Ok"),
+                SizedBox(height: 10),
+                Text(
+                  'Placa da ambulância',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                SizedBox(height: 7),
+                TextFormField(
+                  textCapitalization: TextCapitalization.characters,
+                  onChanged: (text) {
+                    placa = text.toUpperCase();
+                  },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Informe a placa da ambulância.';
+                    }
+
+                    final placa = value.toUpperCase();
+
+                    final placaAntiga = RegExp(r'^[A-Z]{3}-\d{4}$');
+                    final placaMercosul = RegExp(r'^[A-Z]{3}\d[A-Z]\d{2}$');
+
+                    if (!placaAntiga.hasMatch(placa) &&
+                        !placaMercosul.hasMatch(placa)) {
+                      return 'Formato de placa inválido. Ex: ABC-1234 ou ABC1D23.';
+                    }
+
+                    return null;
+                  },
+                  decoration: InputDecoration(border: OutlineInputBorder()),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'Senha',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                SizedBox(height: 7),
+                TextField(
+                  onChanged: (text) {
+                    senha = text;
+                  },
+                  decoration: InputDecoration(
+                    labelText: "",
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                SizedBox(height: 15),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 48),
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  onPressed: () async {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+
+                    bool verificao_ = await verificao(placa, CPF);
+                    if (verificao_ != false) {
+                      Navigator.of(context).pushNamed(
+                        '/home',
+                        arguments: {'cpf': CPF, 'placa': placa},
+                      );
+                    } else {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text(
+                              "Placa ou RG não encontrados!",
+                              style: TextStyle(fontWeight: FontWeight.bold),
                             ),
-                          ],
-                        );
-                      },
-                    );
-                  }
-                },
-                child: Text("Entrar"),
-              ),
-            ],
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop(); // Fecha o popup
+                                },
+                                child: Text("Ok"),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    }
+                  },
+                  child: Text("Entrar"),
+                ),
+              ],
+            ),
           ),
         ),
       ),
