@@ -16,6 +16,7 @@ class _LoginPageState extends State<LoginPage> {
   String CPF = "";
   String placa = "";
   String senha = "";
+   bool senhaOculta = true;
 
   Widget _body() {
     return SingleChildScrollView(
@@ -93,12 +94,22 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 SizedBox(height: 7),
                 TextField(
+                  obscureText: senhaOculta,
                   onChanged: (text) {
                     senha = text;
                   },
                   decoration: InputDecoration(
                     labelText: "",
                     border: OutlineInputBorder(),
+                    suffixIcon: IconButton(icon: Icon(
+                      senhaOculta
+                      ? Icons.visibility_off
+                      : Icons.visibility,
+                    ), onPressed: (){
+                      setState(() {
+                        senhaOculta =! senhaOculta;
+                      });
+                    },)
                   ),
                 ),
                 SizedBox(height: 15),
