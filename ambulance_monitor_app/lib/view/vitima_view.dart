@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 
 //Todo botao para dizer que nao tem mais vitima que seta a variavel global pra null e finalizar o atendimento.
 
-class CadastroVitimaPage extends StatefulWidget {
-  const CadastroVitimaPage({super.key});
+class CadastroVitimaView extends StatefulWidget {
+  const CadastroVitimaView({super.key});
 
   @override
-  State<CadastroVitimaPage> createState() => _CadastroVitimaPageState();
+  State<CadastroVitimaView> createState() => _CadastroVitimaViewState();
 }
 
-class _CadastroVitimaPageState extends State<CadastroVitimaPage> {
+class _CadastroVitimaViewState extends State<CadastroVitimaView> {
   final _formKey = GlobalKey<FormState>();
 
   String? rg;

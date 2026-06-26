@@ -1,24 +1,28 @@
 //Passar nome do Socorrista (resposavel) e placa da ambulancia
 
-import 'package:ambulance_monitor_app/service/verificacao_service.dart';
+import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
-class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+class LoginView extends StatefulWidget {
+  const LoginView({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<LoginView> createState() => _LoginViewState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginViewState extends State<LoginView> {
   final formKey = GlobalKey<FormState>();
-  String CPF = "";
+  String cpf = "";
   String placa = "";
   String senha = "";
-   bool senhaOculta = true;
+  bool senhaOculta = true;
 
   Widget _body() {
+
+    final authVM = context.watch<AuthViewModel>();
+
     return SingleChildScrollView(
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -44,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(height: 7),
                 TextField(
                   onChanged: (text) {
-                    CPF = text;
+                    cpf = text;
                   },
                   keyboardType: TextInputType.number,
                   inputFormatters: [
@@ -127,11 +131,11 @@ class _LoginPageState extends State<LoginPage> {
                       return;
                     }
 
-                    bool verificao_ = await verificao(placa, CPF);
-                    if (verificao_ != false) {
+                    await authVM.login(cpf, senha);
+                    if (authVM.error == null) {
                       Navigator.of(context).pushNamed(
                         '/home',
-                        arguments: {'cpf': CPF, 'placa': placa},
+                        arguments: {'cpf': cpf, 'placa': placa},
                       );
                     } else {
                       showDialog(
