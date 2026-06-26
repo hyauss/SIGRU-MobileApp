@@ -4,14 +4,14 @@ import 'package:ambulance_monitor_app/service/parse_obdii_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
 
-class BluetoothPage extends StatefulWidget {
-  const BluetoothPage({super.key});
+class BluetoothView extends StatefulWidget {
+  const BluetoothView({super.key});
 
   @override
-  State<BluetoothPage> createState() => _BluetoothPageState();
+  State<BluetoothView> createState() => _BluetoothViewState();
 }
 
-class _BluetoothPageState extends State<BluetoothPage> {
+class _BluetoothViewState extends State<BluetoothView> {
   final BluetoothService _bluetoothService = BluetoothService();
 
   List<BluetoothDevice> _devices = [];
