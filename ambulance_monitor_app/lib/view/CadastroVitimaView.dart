@@ -1,5 +1,5 @@
 import 'package:ambulance_monitor_app/globals.dart' as globals;
-import 'package:ambulance_monitor_app/service/vitima_service.dart';
+import 'package:ambulance_monitor_app/service/VitimaService.dart';
 import 'package:flutter/material.dart';
 
 //Todo botao para dizer que nao tem mais vitima que seta a variavel global pra null e finalizar o atendimento.

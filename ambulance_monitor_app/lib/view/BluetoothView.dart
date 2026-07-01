@@ -1,6 +1,6 @@
 
-import 'package:ambulance_monitor_app/service/bluetooth_service.dart';
-import 'package:ambulance_monitor_app/service/parse_obdii_service.dart';
+import 'package:ambulance_monitor_app/service/BluetoothService.dart';
+import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
 

@@ -4,6 +4,7 @@ import 'package:ambulance_monitor_app/view/BluetoothView.dart';
 import 'package:ambulance_monitor_app/view/CadastroVitimaView.dart';
 import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
+import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
 import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +34,8 @@ class MyApp extends StatelessWidget {
         initialRoute: '/',
         routes: {
           '/': (context) => LoginView(),
-          '/home': (context) => DadosAmbulanciaView(),
+          '/home': (context) => Telaincialview(),
+          '/DadosAmbulanciaView': (context) => DadosAmbulanciaView(),
           '/bluetooth': (context) => BluetoothView(),
           '/vitima': (context) => CadastroVitimaView(),
         },

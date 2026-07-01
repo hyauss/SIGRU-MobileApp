@@ -135,7 +135,7 @@ class _LoginViewState extends State<LoginView> {
                     if (authVM.error == null) {
                       Navigator.of(context).pushNamed(
                         '/home',
-                        arguments: {'cpf': cpf, 'placa': placa},
+                        // arguments: {'cpf': cpf, 'placa': placa},
                       );
                     } else {
                       showDialog(
