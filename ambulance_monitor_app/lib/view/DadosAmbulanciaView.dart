@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:ambulance_monitor_app/service/buildInfoCard_service.dart';
-import 'package:ambulance_monitor_app/service/coleta_e_envio_service.dart';
+import 'package:ambulance_monitor_app/service/BuildInfoCardService.dart';
+import 'package:ambulance_monitor_app/service/ColetaEenviaDadosService.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -10,14 +10,14 @@ import 'package:permission_handler/permission_handler.dart' as AppSettings;
 String rg = "";
 String placa = "";
 
-class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+class DadosAmbulanciaView extends StatefulWidget {
+  const DadosAmbulanciaView({super.key});
 
   @override
-  State<HomeView> createState() => _HomeViewState();
+  State<DadosAmbulanciaView> createState() => _DadosAmbulanciaViewState();
 }
 
-class _HomeViewState extends State<HomeView> {
+class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
   double? latitude;
   double? longitude;
   String? endereco;
