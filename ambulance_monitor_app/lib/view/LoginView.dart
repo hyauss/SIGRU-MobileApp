@@ -28,7 +28,7 @@ class _LoginViewState extends State<LoginView> {
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(20),
           child: Form(
             key: formKey,
             child: Column(
@@ -60,10 +60,12 @@ class _LoginViewState extends State<LoginView> {
                   decoration: InputDecoration(
                     labelText: "",
                     hintText: '_ _ _ . _ _ _ . _ _ _ - _ _',
-                    border: OutlineInputBorder(),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
-                Padding(padding: const EdgeInsets.only(bottom: 22)),
+                Padding(padding: const EdgeInsets.only(bottom: 23)),
                 Text(
                   'Placa da ambulância',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -91,9 +93,9 @@ class _LoginViewState extends State<LoginView> {
 
                     return null;
                   },
-                  decoration: InputDecoration(border: OutlineInputBorder()),
+                  decoration: InputDecoration(border: OutlineInputBorder( borderRadius: BorderRadius.circular(8),)),
                 ),
-                Padding(padding: const EdgeInsets.only(bottom: 22)),
+                Padding(padding: const EdgeInsets.only(bottom: 23)),
                 Text(
                   'Senha',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -106,7 +108,7 @@ class _LoginViewState extends State<LoginView> {
                   },
                   decoration: InputDecoration(
                     labelText: "",
-                    border: OutlineInputBorder(),
+                    border: OutlineInputBorder( borderRadius: BorderRadius.circular(8),),
                     suffixIcon: IconButton(icon: Icon(
                       senhaOculta
                       ? Icons.visibility_off
@@ -118,7 +120,7 @@ class _LoginViewState extends State<LoginView> {
                     },)
                   ),
                 ),
-                Padding(padding: const EdgeInsets.only(bottom: 53)),
+                Padding(padding: const EdgeInsets.only(bottom: 58)),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(double.infinity, 48),
