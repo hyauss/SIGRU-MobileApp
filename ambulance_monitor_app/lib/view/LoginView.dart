@@ -133,7 +133,7 @@ class _LoginViewState extends State<LoginView> {
 
                     await authVM.login(cpf, senha);
                     if (authVM.error == null) {
-                      Navigator.of(context).pushNamed(
+                      Navigator.of(context).pushReplacementNamed(
                         '/home',
                         // arguments: {'cpf': cpf, 'placa': placa},
                       );
