@@ -36,11 +36,13 @@ class _LoginViewState extends State<LoginView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: 80,
-                  height: 80,
+                  width: 160,
+                  height: 90,
                   child: Image.asset('assets/imagens/samu-seeklogo.png'),
                 ),
-                SizedBox(width: 20, height: 20),
+                Padding(padding: const EdgeInsets.only(bottom: 53)),
+                Text("Faça o login", style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),),
+                Padding(padding: const EdgeInsets.only(bottom: 41)),
                 Text(
                   'CPF',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -61,7 +63,7 @@ class _LoginViewState extends State<LoginView> {
                     border: OutlineInputBorder(),
                   ),
                 ),
-                SizedBox(height: 10),
+                Padding(padding: const EdgeInsets.only(bottom: 22)),
                 Text(
                   'Placa da ambulância',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -91,7 +93,7 @@ class _LoginViewState extends State<LoginView> {
                   },
                   decoration: InputDecoration(border: OutlineInputBorder()),
                 ),
-                SizedBox(height: 10),
+                Padding(padding: const EdgeInsets.only(bottom: 22)),
                 Text(
                   'Senha',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -116,7 +118,7 @@ class _LoginViewState extends State<LoginView> {
                     },)
                   ),
                 ),
-                SizedBox(height: 15),
+                Padding(padding: const EdgeInsets.only(bottom: 53)),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(double.infinity, 48),

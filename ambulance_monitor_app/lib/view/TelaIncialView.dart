@@ -48,7 +48,7 @@ class _TelaincialviewState extends State<Telaincialview> {
                 leading: Icon(Icons.logout),
                 title: Text('Logout'),
                 onTap: () {
-                  Navigator.of(context).pushNamed('/');
+                  Navigator.of(context).pushReplacementNamed('/');
                 },
               ),
               
