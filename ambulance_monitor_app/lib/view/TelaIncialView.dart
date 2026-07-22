@@ -1,4 +1,6 @@
+import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class Telaincialview extends StatefulWidget {
   const Telaincialview({super.key});
@@ -10,8 +12,13 @@ class Telaincialview extends StatefulWidget {
 class _TelaincialviewState extends State<Telaincialview> {
   @override
   Widget build(BuildContext context) {
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final disponivel = ambulanceVM.isAvalible();
+
     return Scaffold(
+      backgroundColor: const Color(0xFFE2E1E1),
       appBar: AppBar(
+        backgroundColor: const Color(0xFFE2E1E1),
         title: const Text(''),
         actions: [
           Padding(
@@ -63,17 +70,23 @@ class _TelaincialviewState extends State<Telaincialview> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding( padding:  EdgeInsets.symmetric(horizontal: 16),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
-               crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   "Status da ambulância",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 Padding(padding: const EdgeInsets.only(bottom: 8)),
-
-                const Text("viewModelAmbulance"),
+                Text(
+                  disponivel ? "Disponível" : "Indisponível",
+                  style: TextStyle(
+                    color: disponivel ? const Color(0xFF3C6C1E) : Colors.red,
+                    fontSize: 14,
+                  ),
+                ),
               ],
             ),
           ),
@@ -81,14 +94,25 @@ class _TelaincialviewState extends State<Telaincialview> {
           Padding(padding: const EdgeInsets.only(bottom: 20)),
 
           Center(
-            child: Column(
-              children: [
-                Image.asset(
-                  'assets/imagens/broadcast.png',
-                  height: 148,
-                  width: 221,
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.88,
+              height: MediaQuery.of(context).size.height * 0.75,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 60),
+                child: Column(
+                  children: [
+                    Image.asset(
+                      'assets/imagens/broadcast.png',
+                      width: 221,
+                      height: 148,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ],
