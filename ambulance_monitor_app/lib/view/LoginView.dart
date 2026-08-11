@@ -28,7 +28,7 @@ class _LoginViewState extends State<LoginView> {
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(20),
           child: Form(
             key: formKey,
             child: Column(
@@ -36,11 +36,13 @@ class _LoginViewState extends State<LoginView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: 80,
-                  height: 80,
+                  width: 160,
+                  height: 90,
                   child: Image.asset('assets/imagens/samu-seeklogo.png'),
                 ),
-                SizedBox(width: 20, height: 20),
+                Padding(padding: const EdgeInsets.only(bottom: 53)),
+                Text("Faça o login", style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),),
+                Padding(padding: const EdgeInsets.only(bottom: 41)),
                 Text(
                   'CPF',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -58,10 +60,12 @@ class _LoginViewState extends State<LoginView> {
                   decoration: InputDecoration(
                     labelText: "",
                     hintText: '_ _ _ . _ _ _ . _ _ _ - _ _',
-                    border: OutlineInputBorder(),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
-                SizedBox(height: 10),
+                Padding(padding: const EdgeInsets.only(bottom: 23)),
                 Text(
                   'Placa da ambulância',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -89,9 +93,9 @@ class _LoginViewState extends State<LoginView> {
 
                     return null;
                   },
-                  decoration: InputDecoration(border: OutlineInputBorder()),
+                  decoration: InputDecoration(border: OutlineInputBorder( borderRadius: BorderRadius.circular(8),)),
                 ),
-                SizedBox(height: 10),
+                Padding(padding: const EdgeInsets.only(bottom: 23)),
                 Text(
                   'Senha',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -104,7 +108,7 @@ class _LoginViewState extends State<LoginView> {
                   },
                   decoration: InputDecoration(
                     labelText: "",
-                    border: OutlineInputBorder(),
+                    border: OutlineInputBorder( borderRadius: BorderRadius.circular(8),),
                     suffixIcon: IconButton(icon: Icon(
                       senhaOculta
                       ? Icons.visibility_off
@@ -116,7 +120,7 @@ class _LoginViewState extends State<LoginView> {
                     },)
                   ),
                 ),
-                SizedBox(height: 15),
+                Padding(padding: const EdgeInsets.only(bottom: 58)),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(double.infinity, 48),
@@ -133,9 +137,9 @@ class _LoginViewState extends State<LoginView> {
 
                     await authVM.login(cpf, senha);
                     if (authVM.error == null) {
-                      Navigator.of(context).pushNamed(
+                      Navigator.of(context).pushReplacementNamed(
                         '/home',
-                        arguments: {'cpf': cpf, 'placa': placa},
+                        // arguments: {'cpf': cpf, 'placa': placa},
                       );
                     } else {
                       showDialog(

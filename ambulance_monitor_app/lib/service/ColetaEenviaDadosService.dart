@@ -1,11 +1,11 @@
 import 'dart:convert';
 
+import 'package:ambulance_monitor_app/globals.dart' as globals;
 import 'package:ambulance_monitor_app/globals.dart';
-import 'package:ambulance_monitor_app/service/localizacao_service.dart';
-import 'package:ambulance_monitor_app/service/parse_obdii_service.dart';
+import 'package:ambulance_monitor_app/service/LocalizacaoService.dart';
+import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-import 'package:ambulance_monitor_app/globals.dart' as globals;
 
 //TODO resolver variaveis idVictim, situacaoEmergencia e prioridade
 

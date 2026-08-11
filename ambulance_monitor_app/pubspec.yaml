@@ -78,6 +78,8 @@ flutter:
   - assets/imagens/ambulancia_icon.png
   - assets/imagens/ambulancia2_icon.png
   - assets/imagens/samu-seeklogo.png
+  - assets/imagens/samu-seeklogo-without-text.png
+  - assets/imagens/broadcast.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
