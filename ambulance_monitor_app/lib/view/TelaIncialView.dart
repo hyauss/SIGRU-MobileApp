@@ -39,7 +39,7 @@ class _TelaincialviewState extends State<Telaincialview> {
                 leading: Icon(Icons.home),
                 title: Text('Home'),
                 onTap: () {
-                  Navigator.of(context).pushNamed('/home');
+                  Navigator.of(context).pushReplacementNamed('/home');
                 },
               ),
               ListTile(
