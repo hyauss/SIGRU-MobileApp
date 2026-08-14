@@ -1,4 +1,7 @@
+import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
+import 'package:ambulance_monitor_app/view/NewEmergencyView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,6 +17,23 @@ class _TelaincialviewState extends State<Telaincialview> {
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     final disponivel = ambulanceVM.isAvalible();
+    final CRUVM = context.watch<CRUViewModel>();
+ WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (CRUVM.loadOcorrence() != null) {
+      Occurrencemodel occurrence = CRUVM.loadOcorrence();
+      switch (occurrence.occurrenceType) {
+        case "NEW":
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context){
+            return NewEmergencyView();
+          }
+        );
+      }
+    }
+ });
 
     return Scaffold(
       backgroundColor: const Color(0xFFE2E1E1),
