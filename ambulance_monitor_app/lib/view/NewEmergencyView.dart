@@ -1,120 +1,114 @@
-
+import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
+import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class NewEmergencyView extends StatelessWidget {
   const NewEmergencyView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final CRUVM = context.watch<CRUViewModel>();
+    final Occurrencemodel occurrence = CRUVM.loadOcorrence();
     return Container(
-      height:  MediaQuery.of(context).size.height * 0.8,
+      height: MediaQuery.of(context).size.height * 0.8,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24),
-        )
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-    child: Column(
-      children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.orange,
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFEE0BD),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+            ),
+            child: const Text(
+              "NOVA EMERGÊNCIA RECEBIDA",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            ),
           ),
-          child: const Text("NOVA EMERGÊNCIA RECEBIDA",
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  NewEmergencyViewTexts(
+                    title: "Horário da ocorrência",
+                    value: "${occurrence.timeOfOccurrence}",
+                  ),
+                  SizedBox(height: 16),
+                  NewEmergencyViewTexts(
+                    title: "Endereço",
+                    value: occurrence.address,
+                  ),
+                  SizedBox(height: 16),
+                  NewEmergencyViewTexts(
+                    title: "Número de vitímas",
+                    value: "${occurrence.numberOfVictims}",
+                  ),
+                  SizedBox(height: 16),
+                  NewEmergencyViewTexts(
+                    title: "Motivo da emergência",
+                    value: occurrence.emergencyMotive,
+                  ),
+                  SizedBox(height: 16),
+                  NewEmergencyViewTexts(
+                    title: "Natureza da emergência",
+                    value: occurrence.emergencyNature,
+                  ),
+                  SizedBox(height: 16),
+                  NewEmergencyViewTexts(
+                    title: "Observações",
+                    value: occurrence.observations,
+                  ),
+                  SizedBox(height: 16),
+                ],
+              ),
+            ),
           ),
-          ),
-        ),
 
-        Expanded(child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Horário da ocorrência",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("XX:XX"),
-
-              SizedBox(height: 12),
-
-              Text("Endereço",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("ipsum lorem"),
-
-              SizedBox(height: 12),
-
-              Text("Número de vitímas",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("XX"),
-
-              SizedBox(height: 12),
-
-              Text("Motivo da emergência",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("ipsum lorem"),
-
-              SizedBox(height: 12),
-
-              Text("Natureza da emergência",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("ipsum lorem"),
-
-              SizedBox(height: 12),
-
-              Text("Observações",
-              style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),
-              ),
-
-              Text("ipsum lorem"),
-
-              SizedBox(height: 12),
-
-              Padding(padding: const EdgeInsets.all(20),
-              child: Column(children: [
-
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(25),
+            decoration: BoxDecoration(color: const Color(0xFFFEE0BD)),
+            child: Column(
+              children: [
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 72,
                   child: GestureDetector(
-                    onLongPress: (){
+                    onLongPress: () {
                       print("asdsad");
                     },
                     child: ElevatedButton(
-                      onPressed: (){
+                      onPressed: () {
                         print("asdsa");
                       },
-                      child: const Text("Inicar atendimento",
-                      style: TextStyle(fontSize: 16)
-                      )
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFF99C30),
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                       ),
+                      child: const Text(
+                        "Inicar atendimento",
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
 
@@ -122,32 +116,35 @@ class NewEmergencyView extends StatelessWidget {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
-                  // child: GestureDetector(
-                  //   onLongPress: (){
-                    
-                  //   },
-                    child: 
-                    ElevatedButton(
-                      onPressed: (){
+                  height: 72,
+                  child: GestureDetector(
+                    onLongPress: () {},
+                    child: ElevatedButton(
+                      onPressed: () {
                         print("asdsa");
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                         foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                       ),
-                      child: const Text("Informar impossibilidade",
-                      style: TextStyle(fontSize: 16)
-                      )
+                      child: const Text(
+                        "Informar impossibilidade",
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
+                    ),
                   ),
-                // )
-              ],),
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
-        ))
-      ],
-    ));
+        ],
+      ),
+    );
   }
 }
