@@ -22,7 +22,7 @@ class _TelaincialviewState extends State<Telaincialview> {
     if (CRUVM.loadOcorrence() != null) {
       Occurrencemodel occurrence = CRUVM.loadOcorrence();
       switch (occurrence.occurrenceType) {
-        case "NEW":
+        default:
         showModalBottomSheet(
           context: context,
           isScrollControlled: true,

@@ -1,6 +1,11 @@
+enum OccurrenceType {
+  NEW,
+  ONGOING,
+}
+
 class Occurrencemodel {
   final String id;
-  final String occurrenceType;
+  final OccurrenceType occurrenceType;
   final DateTime timeOfOccurrence;
   final String address;
   final int numberOfVictims;

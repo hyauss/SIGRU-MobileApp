@@ -1,3 +1,4 @@
+import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
@@ -12,7 +13,7 @@ class NewEmergencyView extends StatelessWidget {
     final CRUVM = context.watch<CRUViewModel>();
     final Occurrencemodel occurrence = CRUVM.loadOcorrence();
     return Container(
-      height: MediaQuery.of(context).size.height * 0.8,
+      height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -42,6 +43,25 @@ class NewEmergencyView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (occurrence.occurrenceType == OccurrenceType.ONGOING) ...[
+                    Container(
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF98CCDC),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Emergência em andamento",
+                          textAlign: TextAlign.center,
+                          style: TextDesignSystem.title,
+                        ),
+                      ),
+                    ),
+                  ],
+
+                  SizedBox(height: 16),
                   NewEmergencyViewTexts(
                     title: "Horário da ocorrência",
                     value: "${occurrence.timeOfOccurrence}",
