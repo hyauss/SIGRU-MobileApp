@@ -4,6 +4,7 @@ import 'package:ambulance_monitor_app/service/TokenService.dart';
 import 'package:ambulance_monitor_app/view/BluetoothView.dart';
 import 'package:ambulance_monitor_app/view/CadastroVitimaView.dart';
 import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
+import 'package:ambulance_monitor_app/view/InRouteView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
           '/DadosAmbulanciaView': (context) => DadosAmbulanciaView(),
           '/bluetooth': (context) => BluetoothView(),
           '/vitima': (context) => CadastroVitimaView(),
+          '/InRouteView': (context) => InRouteView(),
         },
       ),
     );
