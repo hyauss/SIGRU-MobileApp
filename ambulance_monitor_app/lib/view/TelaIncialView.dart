@@ -1,4 +1,9 @@
+import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/view/NewEmergencyView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,10 +16,38 @@ class Telaincialview extends StatefulWidget {
 
 class _TelaincialviewState extends State<Telaincialview> {
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final CRUVM = context.read<CRUViewModel>();
+      final ambulanceVM = context.read<AmbulanceViewModel>();
+      final disponivel = ambulanceVM.getAvailability();
+      final occurrence = CRUVM.loadOcorrence();
+      final audioPlayer = AudioPlayer();
+      if (occurrence != null && disponivel == AmbulanceStatus.available) {
+        await audioPlayer.play(AssetSource('sounds/beep.mp3'));
+        switch (occurrence.occurrenceType) {
+          default:
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (context) {
+                return NewEmergencyView(occurrence: occurrence);
+              },
+            );
+        }
+      }
+      if(disponivel == AmbulanceStatus.inRoute){
+        Navigator.of(context).pushReplacementNamed('/InRouteView');
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final disponivel = ambulanceVM.isAvalible();
-
+    final disponivel = ambulanceVM.getAvailability();
     return Scaffold(
       backgroundColor: const Color(0xFFE2E1E1),
       appBar: AppBar(
@@ -30,43 +63,7 @@ class _TelaincialviewState extends State<Telaincialview> {
           ),
         ],
       ),
-      drawer: Drawer(
-        //padding
-        child: SafeArea(
-          child: Column(
-            children: [
-              ListTile(
-                leading: Icon(Icons.home),
-                title: Text('Home'),
-                onTap: () {
-                  Navigator.of(context).pushReplacementNamed('/home');
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.bluetooth),
-                title: Text('Bluetooth'),
-                onTap: () {
-                  Navigator.of(context).pushNamed('/bluetooth');
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.medical_information_outlined),
-                title: Text('Vítima'),
-                onTap: () {
-                  Navigator.of(context).pushNamed('/vitima');
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.logout),
-                title: Text('Logout'),
-                onTap: () {
-                  Navigator.of(context).pushReplacementNamed('/');
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
+      drawer: const AppDrawer(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -81,9 +78,17 @@ class _TelaincialviewState extends State<Telaincialview> {
                 ),
                 Padding(padding: const EdgeInsets.only(bottom: 8)),
                 Text(
-                  disponivel ? "Disponível" : "Indisponível",
+                  switch (disponivel) {
+                    AmbulanceStatus.available => "Disponível",
+                    AmbulanceStatus.notAvailable => "Indisponível",
+                    AmbulanceStatus.inRoute => "Em deslocamento até emergência",
+                  },
                   style: TextStyle(
-                    color: disponivel ? const Color(0xFF3C6C1E) : Colors.red,
+                    color: switch (disponivel) {
+                      AmbulanceStatus.available => const Color(0xFF3C6C1E),
+                      AmbulanceStatus.notAvailable => Colors.red,
+                      AmbulanceStatus.inRoute => const Color(0xFF356ABE),
+                    },
                     fontSize: 14,
                   ),
                 ),
