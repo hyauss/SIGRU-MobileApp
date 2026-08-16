@@ -1,17 +1,19 @@
 import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
+import 'package:ambulance_monitor_app/view/ReportInabilityView.dart';
 import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
-import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class NewEmergencyView extends StatelessWidget {
-  const NewEmergencyView({super.key});
+  final OccurrenceModel occurrence;
+  const NewEmergencyView({super.key, required this.occurrence});
 
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.watch<CRUViewModel>();
-    final Occurrencemodel occurrence = CRUVM.loadOcorrence();
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
     return Container(
       height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
@@ -108,17 +110,16 @@ class NewEmergencyView extends StatelessWidget {
                   height: 72,
                   child: GestureDetector(
                     onLongPress: () {
-                      print("asdsad");
+                      Navigator.of(context).pushReplacementNamed('/InRouteView');
+                      ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
                     },
                     child: ElevatedButton(
-                      onPressed: () {
-                        print("asdsa");
-                      },
+                      onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFF99C30),
                         foregroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(25),
                         ),
                       ),
                       child: const Text(
@@ -138,16 +139,26 @@ class NewEmergencyView extends StatelessWidget {
                   width: double.infinity,
                   height: 72,
                   child: GestureDetector(
-                    onLongPress: () {},
+                    onLongPress: () async {
+                      final result = await showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) {
+                          return ReportInabilityView();
+                        },
+                      );
+                      if (result == true && context.mounted) {
+                        Navigator.of(context).pop(true);
+                      }
+                    },
                     child: ElevatedButton(
-                      onPressed: () {
-                        print("asdsa");
-                      },
+                      onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(25),
                         ),
                       ),
                       child: const Text(

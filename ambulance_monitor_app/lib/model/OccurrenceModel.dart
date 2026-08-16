@@ -3,7 +3,7 @@ enum OccurrenceType {
   ONGOING,
 }
 
-class Occurrencemodel {
+class OccurrenceModel {
   final String id;
   final OccurrenceType occurrenceType;
   final DateTime timeOfOccurrence;
@@ -13,7 +13,7 @@ class Occurrencemodel {
   final String emergencyNature;
   final String observations;
 
-  Occurrencemodel({
+  OccurrenceModel({
     required this.id,
     required this.occurrenceType,
     required this.timeOfOccurrence,
