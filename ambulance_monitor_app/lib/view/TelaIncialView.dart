@@ -82,12 +82,14 @@ class _TelaincialviewState extends State<Telaincialview> {
                     AmbulanceStatus.available => "Disponível",
                     AmbulanceStatus.notAvailable => "Indisponível",
                     AmbulanceStatus.inRoute => "Em deslocamento até emergência",
+                    AmbulanceStatus.triage => "Realizando triagem",
                   },
                   style: TextStyle(
                     color: switch (disponivel) {
                       AmbulanceStatus.available => const Color(0xFF3C6C1E),
                       AmbulanceStatus.notAvailable => Colors.red,
                       AmbulanceStatus.inRoute => const Color(0xFF356ABE),
+                      AmbulanceStatus.triage => const Color(0xFF9E35BE),
                     },
                     fontSize: 14,
                   ),

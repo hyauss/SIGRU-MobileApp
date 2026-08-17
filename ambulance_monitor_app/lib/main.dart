@@ -1,3 +1,4 @@
+import 'package:ambulance_monitor_app/service/AmbulanceService.dart';
 import 'package:ambulance_monitor_app/service/CRUService.dart';
 import 'package:ambulance_monitor_app/service/LoginService.dart';
 import 'package:ambulance_monitor_app/service/TokenService.dart';
@@ -6,6 +7,7 @@ import 'package:ambulance_monitor_app/view/CadastroVitimaView.dart';
 import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
 import 'package:ambulance_monitor_app/view/InRouteView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
+import 'package:ambulance_monitor_app/view/PerformingTriageView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
@@ -28,7 +30,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => AuthViewModel(LoginService(), TokenService()),
         ),
-        ChangeNotifierProvider(create: (_) => AmbulanceViewModel()),
+        ChangeNotifierProvider(create: (_) => AmbulanceViewModel(AmbulanceService())),
         ChangeNotifierProvider(create: (_) => CRUViewModel(CRUService())),
       ],
       child: MaterialApp(
@@ -45,6 +47,7 @@ class MyApp extends StatelessWidget {
           '/bluetooth': (context) => BluetoothView(),
           '/vitima': (context) => CadastroVitimaView(),
           '/InRouteView': (context) => InRouteView(),
+          '/PerformingTriageView': (context) => PerformingTriageView(),
         },
       ),
     );

@@ -102,7 +102,7 @@ class InRouteView extends StatelessWidget {
                           height: 72,
                           child: GestureDetector(
                             onLongPress: () {
-                              print("asdsad");
+                              Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
                             },
                             child: ElevatedButton(
                               onPressed: () {},
