@@ -120,7 +120,7 @@ class PerformingTriageView extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 16),
-
+                        
                         SizedBox(height: 50),
                         SizedBox(
                           width: double.infinity,
@@ -140,7 +140,7 @@ class PerformingTriageView extends StatelessWidget {
                                 ),
                               ),
                               child: const Text(
-                                "Chegou no local",
+                                "Triagem realizada",
                                 style: TextStyle(
                                   fontSize: 23,
                                   fontWeight: FontWeight.w600,

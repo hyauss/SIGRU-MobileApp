@@ -1,5 +1,7 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
+import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ class InRouteView extends StatelessWidget {
   Widget build(BuildContext context) {
     final CRUVM = context.read<CRUViewModel>();
     final occurrence = CRUVM.loadOcorrence();
+     final ambulanceVM = context.watch<AmbulanceViewModel>();
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -103,6 +106,7 @@ class InRouteView extends StatelessWidget {
                           child: GestureDetector(
                             onLongPress: () {
                               Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
+                              ambulanceVM.setAvailability(AmbulanceStatus.triage);
                             },
                             child: ElevatedButton(
                               onPressed: () {},

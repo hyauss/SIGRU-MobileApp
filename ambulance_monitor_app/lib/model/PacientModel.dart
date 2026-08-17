@@ -135,6 +135,4 @@ class PacientModel {
   String? lastMealTime;
   Pregnant? pregnant;
   String? otherInformation;
-
-  
 }

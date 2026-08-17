@@ -8,7 +8,7 @@ class OccurrenceModel {
   final OccurrenceType occurrenceType;
   final DateTime timeOfOccurrence;
   final String address;
-  final int numberOfVictims;
+  int numberOfVictims;
   final String emergencyMotive;
   final String emergencyNature;
   final String observations;
