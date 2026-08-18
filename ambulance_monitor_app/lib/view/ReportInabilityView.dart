@@ -1,4 +1,5 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -77,33 +78,14 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
               decoration: BoxDecoration(color: const Color(0xFFFFA8A9)),
               child: Column(
                 children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 62,
-                    child: GestureDetector(
-                      onLongPress: () {
-                        //Chamar update de status
-                        ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
-                        Navigator.of(context).pop(true);
-                      },
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF44336),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                        ),
-                        child: const Text(
-                          "Enviar",
-                          style: TextStyle(
-                            fontSize: 23,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                  ButtomOneComponent(
+                    text: "Enviar",
+                    backgroundColor: Color(0xFFAA2527),
+                    foregroundColor: Colors.white,
+                    onPressed: () {
+                      ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
+                      Navigator.of(context).pop(true);
+                    },
                   ),
 
                   const SizedBox(height: 10),

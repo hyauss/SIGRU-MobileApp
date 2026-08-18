@@ -1,4 +1,6 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
+import 'package:ambulance_monitor_app/view/components/ButtomTwoComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -49,113 +51,85 @@ class PerformingTriageView extends StatelessWidget {
                 ],
               ),
             ),
-            
+
             Padding(padding: const EdgeInsets.only(bottom: 20)),
-      
-            Expanded(
-              child: Center(
-                child: Container(
-                  width: MediaQuery.of(context).size.width * 0.88,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(height: 16),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 72,
-                          child: GestureDetector(
-                            onLongPress: () {
-                              print("asdsad");
-                            },
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFAA2527),
+
+            Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.91,
+                height: MediaQuery.of(context).size.height * 0.77,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SizedBox(height: 16),
+
+                              ButtomTwoComponent(
+                                text: "Relatar risco",
+                                backgroundColor: Color(0xFFAA2527),
                                 foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
+                                onPressed: () {
+                                  print("asdsad");
+                                },
                               ),
-                              child: const Text(
-                                "Relatar risco",
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w600,
-                                ),
+
+                              SizedBox(height: 16),
+
+                              ButtomTwoComponent(
+                                text: "Abandono de cena",
+                                backgroundColor: Color(0xFFAA2527),
+                                foregroundColor: Colors.white,
+                                onPressed: () {
+                                  print("asdsad");
+                                },
                               ),
-                            ),
+
+                              SizedBox(height: 16),
+                              DropdownButtonFormField<String>(
+                                decoration: const InputDecoration(
+                                  labelText: "Risco",
+                                  border: OutlineInputBorder(),
+                                ),
+                                items: const [
+                                  DropdownMenuItem(
+                                    value: "Risco 1",
+                                    child: Text("Risco 1"),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: "Risco 2",
+                                    child: Text("Risco 2"),
+                                  ),
+                                ],
+                                onChanged: (value) {},
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(height: 16),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 72,
-                          child: GestureDetector(
-                            onLongPress: () {
-                              print("asdsad");
-                            },
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFAA2527),
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
-                              ),
-                              child: const Text(
-                                "Abandono de cena",
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 16),
-                        
-                        SizedBox(height: 50),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 72,
-                          child: GestureDetector(
-                            onLongPress: () {
-                              // Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
-                              // ambulanceVM.setAvailability(AmbulanceStatus.triage);
-                            },
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF2D418C),
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
-                              ),
-                              child: const Text(
-                                "Triagem realizada",
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: 50),
+                      ButtomOneComponent(
+                        text: "Triagem realizada",
+                        backgroundColor: Color(0xFF2D418C),
+                        foregroundColor: Colors.white,
+                        onPressed: () {
+                          // Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
+                          // ambulanceVM.setAvailability(AmbulanceStatus.triage);
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-            Padding(padding: const EdgeInsets.only(bottom: 20)),
           ],
         ),
       ),

@@ -2,7 +2,8 @@ import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.da
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/view/ReportInabilityView.dart';
-import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
+import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
+import 'package:ambulance_monitor_app/view/components/TitleAndTextComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -64,32 +65,32 @@ class NewEmergencyView extends StatelessWidget {
                   ],
 
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Horário da ocorrência",
                     value: "${occurrence.timeOfOccurrence}",
                   ),
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Endereço",
                     value: occurrence.address,
                   ),
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Número de vitímas",
                     value: "${occurrence.numberOfVictims}",
                   ),
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Motivo da emergência",
                     value: occurrence.emergencyMotive,
                   ),
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Natureza da emergência",
                     value: occurrence.emergencyNature,
                   ),
                   SizedBox(height: 16),
-                  NewEmergencyViewTexts(
+                  TitleAndTextComponent(
                     title: "Observações",
                     value: occurrence.observations,
                   ),
@@ -105,42 +106,23 @@ class NewEmergencyView extends StatelessWidget {
             decoration: BoxDecoration(color: const Color(0xFFFEE0BD)),
             child: Column(
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  height: 72,
-                  child: GestureDetector(
-                    onLongPress: () {
+                ButtomOneComponent(
+                    text: "Inicar atendimento",
+                    backgroundColor: Color(0xFFF99C30),
+                    foregroundColor: Colors.black,
+                    onPressed: () {
                       Navigator.of(context).pushReplacementNamed('/InRouteView');
                       ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
                     },
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFF99C30),
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                      ),
-                      child: const Text(
-                        "Inicar atendimento",
-                        style: TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
                   ),
-                ),
 
                 const SizedBox(height: 10),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 72,
-                  child: GestureDetector(
-                    onLongPress: () async {
-                      final result = await showModalBottomSheet(
+                ButtomOneComponent(
+                    text: "Informar impossibilidade",
+                    backgroundColor: Color(0xFFAA2527),
+                    foregroundColor: Colors.white,
+                    onPressed: () async {
+                    final result = await showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,
@@ -152,25 +134,7 @@ class NewEmergencyView extends StatelessWidget {
                         Navigator.of(context).pop(true);
                       }
                     },
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                      ),
-                      child: const Text(
-                        "Informar impossibilidade",
-                        style: TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
                   ),
-                ),
               ],
             ),
           ),

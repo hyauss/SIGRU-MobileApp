@@ -38,9 +38,6 @@ class _TelaincialviewState extends State<Telaincialview> {
             );
         }
       }
-      if(disponivel == AmbulanceStatus.inRoute){
-        Navigator.of(context).pushReplacementNamed('/InRouteView');
-      }
     });
   }
 

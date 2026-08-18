@@ -1,6 +1,7 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
-import 'package:ambulance_monitor_app/view/components/NewEmergencyView/NewEmergencyViewTexts.dart';
+import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
+import 'package:ambulance_monitor_app/view/components/TitleAndTextComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ class InRouteView extends StatelessWidget {
   Widget build(BuildContext context) {
     final CRUVM = context.read<CRUViewModel>();
     final occurrence = CRUVM.loadOcorrence();
-     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -53,87 +54,80 @@ class InRouteView extends StatelessWidget {
                 ],
               ),
             ),
-            
+
             Padding(padding: const EdgeInsets.only(bottom: 20)),
-      
-            Expanded(
-              child: Center(
+
+            Center(
                 child: Container(
-                  width: MediaQuery.of(context).size.width * 0.88,
+                  width: MediaQuery.of(context).size.width * 0.91,
+                  height: MediaQuery.of(context).size.height * 0.77,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: SingleChildScrollView(
+                  child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Horário da ocorrência",
-                          value: "${occurrence.timeOfOccurrence}",
-                        ),
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Endereço",
-                          value: occurrence.address,
-                        ),
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Número de vitímas",
-                          value: "${occurrence.numberOfVictims}",
-                        ),
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Motivo da emergência",
-                          value: occurrence.emergencyMotive,
-                        ),
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Natureza da emergência",
-                          value: occurrence.emergencyNature,
-                        ),
-                        SizedBox(height: 16),
-                        NewEmergencyViewTexts(
-                          title: "Observações",
-                          value: occurrence.observations,
-                        ),
-                        SizedBox(height: 50),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 72,
-                          child: GestureDetector(
-                            onLongPress: () {
-                              Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
-                              ambulanceVM.setAvailability(AmbulanceStatus.triage);
-                            },
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF2D418C),
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Horário da ocorrência",
+                                  value: "${occurrence.timeOfOccurrence}",
                                 ),
-                              ),
-                              child: const Text(
-                                "Chegou no local",
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w600,
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Endereço",
+                                  value: occurrence.address,
                                 ),
-                              ),
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Número de vitímas",
+                                  value: "${occurrence.numberOfVictims}",
+                                ),
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Motivo da emergência",
+                                  value: occurrence.emergencyMotive,
+                                ),
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Natureza da emergência",
+                                  value: occurrence.emergencyNature,
+                                ),
+                                SizedBox(height: 16),
+                                TitleAndTextComponent(
+                                  title: "Observações",
+                                  value: occurrence.observations,
+                                ),
+                              ],
                             ),
                           ),
+                        ),
+                        SizedBox(height: 50),
+
+                        ButtomOneComponent(
+                          text: "Chegou no local",
+                          backgroundColor: Color(0xFF2D418C),
+                          foregroundColor: Colors.white,
+                          onPressed: () {
+                            Navigator.of(
+                              context,
+                            ).pushReplacementNamed('/PerformingTriageView');
+                            ambulanceVM.setAvailability(AmbulanceStatus.triage);
+                          },
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
-            ),
-            Padding(padding: const EdgeInsets.only(bottom: 20)),
+            // Padding(padding: const EdgeInsets.only(bottom: 20)),
           ],
         ),
       ),

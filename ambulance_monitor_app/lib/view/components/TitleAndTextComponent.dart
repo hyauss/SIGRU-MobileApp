@@ -1,11 +1,11 @@
 import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
 import 'package:flutter/material.dart';
 
-class NewEmergencyViewTexts extends StatelessWidget {
+class TitleAndTextComponent extends StatelessWidget {
   final String title;
   final String value;
 
-  const NewEmergencyViewTexts({
+  const TitleAndTextComponent({
     super.key,
     required this.title,
     required this.value,
