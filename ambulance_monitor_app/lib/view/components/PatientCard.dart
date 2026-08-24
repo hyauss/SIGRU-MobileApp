@@ -1,4 +1,7 @@
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:ambulance_monitor_app/view/components/DropDownComponent.dart';
+import 'package:ambulance_monitor_app/view/components/SectionTitleComponent.dart';
+import 'package:ambulance_monitor_app/view/components/TextFieldComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -15,15 +18,15 @@ class Patientcard extends StatelessWidget {
     return ExpansionTile(
       title: Text("Paciente ${index + 1}"),
       children: [
-         const _SectionTitle(
+         const SectionTitleComponent(
             title: "Identificação do Paciente",
           ),
 
-          _textField("Nome"),
-          _textField("Idade"),
-          _textField("Data de nascimento"),
+          TextfFieldComponent(label: "Nome"),
+          TextfFieldComponent(label: "Idade"),
+          TextfFieldComponent(label: "Data de nascimento"),
 
-          _dropdown(
+          DropDownComponent(
             label: "Tipo Sanguíneo",
             items: const [
               "A+",
@@ -37,7 +40,7 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Sexo biológico",
             items: const [
               "Masculino",
@@ -46,7 +49,7 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Tipo do documento do paciente",
             items: const [
               "RG",
@@ -55,9 +58,9 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _textField("Número do documento do paciente"),
+          TextfFieldComponent(label: "Número do documento do paciente"),
 
-          _dropdown(
+          DropDownComponent(
             label: "Etnia do paciente",
             items: const [
               "Branca",
@@ -68,35 +71,35 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Contexto da Ocorrência",
           ),
 
-          _textField(
+          TextfFieldComponent(label: 
             "Queixa principal",
             maxLines: 3,
           ),
 
-          _textField(
+          TextfFieldComponent(label: 
             "Ambiente do evento",
             maxLines: 3,
           ),
 
-          _textField(
+          TextfFieldComponent(label: 
             "Local onde paciente foi encontrado",
             maxLines: 3,
           ),
 
-          _textField(
+          TextfFieldComponent(label: 
             "Vestes do paciente",
             maxLines: 3,
           ),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Classificação e Gravidade Inicial",
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Classificação de Risco",
             items: const [
               "Vermelho",
@@ -143,11 +146,11 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Avaliação Neurológica (Glasgow)",
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Abertura ocular (O)",
             items: const [
               "4",
@@ -157,7 +160,7 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Resposta verbal (V)",
             items: const [
               "5",
@@ -168,7 +171,7 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Resposta motora (M)",
             items: const [
               "6",
@@ -180,7 +183,7 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Reatividade pupilar (P)",
             items: const [
               "Normal",
@@ -188,33 +191,33 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Sinais Vitais",
           ),
 
-          _textField("Pressão arterial (mmHg)"),
-          _textField("Pressão de pulso (mmHg)"),
-          _textField("Frequência cardíaca (bpm)"),
-          _textField("Frequência respiratória (rpm)"),
-          _textField("Glicemia capilar (mg/dL)"),
-          _textField("Oximetria de pulso (%)"),
-          _textField("Temperatura (°C)"),
+          TextfFieldComponent(label: "Pressão arterial (mmHg)"),
+          TextfFieldComponent(label: "Pressão de pulso (mmHg)"),
+          TextfFieldComponent(label: "Frequência cardíaca (bpm)"),
+          TextfFieldComponent(label: "Frequência respiratória (rpm)"),
+          TextfFieldComponent(label: "Glicemia capilar (mg/dL)"),
+          TextfFieldComponent(label: "Oximetria de pulso (%)"),
+          TextfFieldComponent(label: "Temperatura (°C)"),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Histórico Clínico",
           ),
 
-          _textField("Doenças pré-existentes"),
-          _textField("Medicamentos usados diariamente"),
-          _textField("Alergias"),
-          _textField("Realiza algum tratamento?"),
-          _textField("Horário da última refeição"),
+          TextfFieldComponent(label: "Doenças pré-existentes"),
+          TextfFieldComponent(label: "Medicamentos usados diariamente"),
+          TextfFieldComponent(label: "Alergias"),
+          TextfFieldComponent(label: "Realiza algum tratamento?"),
+          TextfFieldComponent(label: "Horário da última refeição"),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Condições Específicas",
           ),
 
-          _dropdown(
+          DropDownComponent(
             label: "Está grávida?",
             items: const [
               "Sim",
@@ -223,11 +226,11 @@ class Patientcard extends StatelessWidget {
             ],
           ),
 
-          const _SectionTitle(
+          const SectionTitleComponent(
             title: "Observações Gerais",
           ),
 
-          _textField(
+          TextfFieldComponent(label: 
             "Outras informações",
             maxLines: 4,
           ),
@@ -245,122 +248,4 @@ class Patientcard extends StatelessWidget {
       ],
     );
   }
-
-  static Widget _textField(
-    String label, {
-    int maxLines = 1,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 4),
-          TextField(
-            maxLines: maxLines,
-            style: const TextStyle(
-              fontSize: 11,
-            ),
-            decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 8,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(5),
-              ),
-              isDense: true,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static Widget _dropdown({
-    required String label,
-    required List<String> items,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-
-          const SizedBox(height: 4),
-
-          DropdownButtonFormField<String>(
-            items: items
-                .map(
-                  (item) => DropdownMenuItem(
-                    value: item,
-                    child: Text(
-                      item,
-                      style: const TextStyle(
-                        fontSize: 11,
-                      ),
-                    ),
-                  ),
-                )
-                .toList(),
-            onChanged: (_) {},
-
-            decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 8,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(5),
-              ),
-              isDense: true,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
-
-class _SectionTitle extends StatelessWidget {
-  final String title;
-
-  const _SectionTitle({
-    required this.title,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: 4,
-        bottom: 8,
-      ),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
