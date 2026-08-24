@@ -1,5 +1,3 @@
-
-
 enum BloodType {
   aPositive,
   aNegative,
@@ -34,43 +32,17 @@ extension BloodTypeLabel on BloodType {
   }
 }
 
-enum BiologicalSex {
-  male,
-  female
-}
+enum BiologicalSex { male, female }
 
-enum DocumentType {
-  cin,
-  rg,
-  cpf,
-  passaport,
-  jobRecords,
-}
+enum DocumentType { cin, rg, cpf, passaport, jobRecords }
 
-enum Ethnicity{
-  branca,
-  preta,
-  parda,
-  amarela,
-  indigena,
-}
+enum Ethnicity { branca, preta, parda, amarela, indigena }
 
-enum RiscClassification{
-  blue,
-  green,
-  yellow,
-  orange,
-  red,
-}
-enum EyeOpening{
-  espontaneo,
-    paraSoar,
-    pressionar,
-    nenhum,
-    naoTestavel,
-}
+enum RiscClassification { blue, green, yellow, orange, red }
 
-enum VerbalResponse{
+enum EyeOpening { espontaneo, paraSoar, pressionar, nenhum, naoTestavel }
+
+enum VerbalResponse {
   oriented,
   confusedConversation,
   words,
@@ -79,7 +51,7 @@ enum VerbalResponse{
   notTestable,
 }
 
-enum MotorResponse{
+enum MotorResponse {
   obeysCommands,
   localizing,
   normalFlexion,
@@ -89,20 +61,12 @@ enum MotorResponse{
   notTestable,
 }
 
-enum PupillaryReactivity{
-  bothReact,
-  oneDoesNotReact,
-  noneReact,
-}
+enum PupillaryReactivity { bothReact, oneDoesNotReact, noneReact }
 
-enum Pregnant{
-  yes,
-  maybe,
-  no,
-}
+enum Pregnant { yes, maybe, no }
 
-
-class PacientModel {
+class PatientModel {
+  String id;
   String? name;
   int? age;
   DateTime? dateOfBirth;
@@ -135,4 +99,6 @@ class PacientModel {
   String? lastMealTime;
   Pregnant? pregnant;
   String? otherInformation;
+
+  PatientModel({required this.id});
 }

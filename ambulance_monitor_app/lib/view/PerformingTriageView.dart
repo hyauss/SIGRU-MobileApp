@@ -1,14 +1,24 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomTwoComponent.dart';
+import 'package:ambulance_monitor_app/view/components/PatientCard.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
 
-class PerformingTriageView extends StatelessWidget {
+class PerformingTriageView extends StatefulWidget {
+  const PerformingTriageView({super.key});
+
+  @override
+  State<PerformingTriageView> createState() => _PerformingTriageViewState();
+}
+
+class _PerformingTriageViewState extends State<PerformingTriageView> {
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.read<CRUViewModel>();
+    final CRUVM = context.watch<CRUViewModel>();
     final occurrence = CRUVM.loadOcorrence();
     return PopScope(
       canPop: false,
@@ -66,50 +76,75 @@ class PerformingTriageView extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
+                      SizedBox(height: 16),
+
+                      ButtomTwoComponent(
+                        text: "Relatar risco",
+                        backgroundColor: Color(0xFFAA2527),
+                        foregroundColor: Colors.white,
+                        onPressed: () {
+                          print("asdsad");
+                        },
+                      ),
+
+                      SizedBox(height: 16),
+
+                      ButtomTwoComponent(
+                        text: "Abandono de cena",
+                        backgroundColor: Color(0xFFAA2527),
+                        foregroundColor: Colors.white,
+                        onPressed: () {
+                          print("asdsad");
+                        },
+                      ),
+
+                      SizedBox(height: 16),
                       Expanded(
                         child: SingleChildScrollView(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              SizedBox(height: 16),
-
-                              ButtomTwoComponent(
-                                text: "Relatar risco",
-                                backgroundColor: Color(0xFFAA2527),
-                                foregroundColor: Colors.white,
-                                onPressed: () {
-                                  print("asdsad");
-                                },
-                              ),
-
-                              SizedBox(height: 16),
-
-                              ButtomTwoComponent(
-                                text: "Abandono de cena",
-                                backgroundColor: Color(0xFFAA2527),
-                                foregroundColor: Colors.white,
-                                onPressed: () {
-                                  print("asdsad");
-                                },
-                              ),
-
-                              SizedBox(height: 16),
-                              DropdownButtonFormField<String>(
-                                decoration: const InputDecoration(
-                                  labelText: "Risco",
-                                  border: OutlineInputBorder(),
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
                                 ),
-                                items: const [
-                                  DropdownMenuItem(
-                                    value: "Risco 1",
-                                    child: Text("Risco 1"),
+                                itemCount: occurrence.victims.length,
+                                itemBuilder: (context, index) {
+                                  var patient = occurrence.victims[index];
+                                  return Patientcard(
+                                    key: ValueKey(patient.id),
+                                    index: index,
+                                    patient: patient,
+                                  );
+                                },
+                              ),
+
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 8,
+                                  bottom: 12,
+                                ),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: GestureDetector(
+                                    onLongPress: () {
+                                      CRUVM.addPatient(PatientModel(id: Uuid().v4()));
+                                    },
+                                    child: TextButton(
+                                      onPressed: () {},
+                                      child: const Text(
+                                        "Cadastrar paciente  +",
+                                        style: TextStyle(
+                                          color: Color(0xFF29439A),
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  DropdownMenuItem(
-                                    value: "Risco 2",
-                                    child: Text("Risco 2"),
-                                  ),
-                                ],
-                                onChanged: (value) {},
+                                ),
                               ),
                             ],
                           ),

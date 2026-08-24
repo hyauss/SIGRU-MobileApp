@@ -1,7 +1,7 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 
 class AmbulanceService {
-  Ambulancemodel ambulancemodel = Ambulancemodel(isAvalible: AmbulanceStatus.available, pacients:[]);
+  Ambulancemodel ambulancemodel = Ambulancemodel(isAvalible: AmbulanceStatus.available);
 
   AmbulanceStatus getAvailability(){
     return ambulancemodel.isAvalible;
