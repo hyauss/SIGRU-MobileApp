@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-class Dropdowncomponent extends StatelessWidget {
+class DropDownComponent extends StatelessWidget {
   final String label;
   final List<String> items;
-  const Dropdowncomponent({
+  const DropDownComponent({
     super.key,
     required this.label,
     required this.items,
