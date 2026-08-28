@@ -1,69 +1,121 @@
 enum BloodType {
-  aPositive,
-  aNegative,
-  bPositive,
-  bNegative,
-  abPositive,
-  abNegative,
-  oPositive,
-  oNegative,
+  aPositive("A+"),
+  aNegative("A-"),
+  bPositive("B+"),
+  bNegative("B-"),
+  abPositive("AB+"),
+  abNegative("AB-"),
+  oPositive("O+"),
+  oNegative("O-");
+
+  final String label;
+
+  const BloodType(this.label);
 }
 
-extension BloodTypeLabel on BloodType {
-  String get label {
-    switch (this) {
-      case BloodType.aPositive:
-        return 'A+';
-      case BloodType.aNegative:
-        return 'A-';
-      case BloodType.bPositive:
-        return 'B+';
-      case BloodType.bNegative:
-        return 'B-';
-      case BloodType.abPositive:
-        return 'AB+';
-      case BloodType.abNegative:
-        return 'AB-';
-      case BloodType.oPositive:
-        return 'O+';
-      case BloodType.oNegative:
-        return 'O-';
-    }
-  }
+enum BiologicalSex {
+  male("Masculino"),
+  female("Feminino");
+
+  final String label;
+
+  const BiologicalSex(this.label);
 }
 
-enum BiologicalSex { male, female }
+enum DocumentType {
+  cin("CIN"),
+  rg("RG"),
+  cpf("CPF"),
+  passaport("Passaporte"),
+  jobRecords("Carteira de trabalho");
 
-enum DocumentType { cin, rg, cpf, passaport, jobRecords }
+  final String label;
 
-enum Ethnicity { branca, preta, parda, amarela, indigena }
+  const DocumentType(this.label);
+}
 
-enum RiscClassification { blue, green, yellow, orange, red }
+enum Ethnicity {
+  branca("Branca"),
+  preta("Preta"),
+  parda("Parda"),
+  amarela("Amarela"),
+  indigena("Indígena");
 
-enum EyeOpening { espontaneo, paraSoar, pressionar, nenhum, naoTestavel }
+  final String label;
+
+  const Ethnicity(this.label);
+}
+
+enum RiscClassification {
+  blue("Azul"),
+  green("Verde"),
+  yellow("Amarela"),
+  orange("Laranja"),
+  red("Vermelha");
+
+  final String label;
+
+  const RiscClassification(this.label);
+}
+
+enum EyeOpening {
+  espontaneo("(4) Espontâneo"),
+  paraSoar("(3) Para soar"),
+  pressionar("(2) Pressionar"),
+  nenhum("(1) Nenhum"),
+  naoTestavel("(NT) Não testável");
+
+  final String label;
+
+  const EyeOpening(this.label);
+}
 
 enum VerbalResponse {
-  oriented,
-  confusedConversation,
-  words,
-  sounds,
-  none,
-  notTestable,
+  oriented("(5) Orientado"),
+  confusedConversation("(4) Conversa confusa"),
+  words("(3) Palavras"),
+  sounds("(2) Sons"),
+  none("(1) Nenhum"),
+  notTestable("(NT) Não testável");
+
+  final String label;
+
+  const VerbalResponse(this.label);
 }
 
 enum MotorResponse {
-  obeysCommands,
-  localizing,
-  normalFlexion,
-  abnormalFlexion,
-  extension,
-  none,
-  notTestable,
+  obeysCommands("(6) Obedece a comandos"),
+  localizing("(5) Localizando"),
+  normalFlexion("(4) Flexão normal"),
+  abnormalFlexion("(3) Flexão anormal"),
+  extension("(2) Extensão"),
+  none("(1) Nenhum"),
+  notTestable("(NT) Não testável");
+
+  final String label;
+
+  const MotorResponse(this.label);
 }
 
-enum PupillaryReactivity { bothReact, oneDoesNotReact, noneReact }
+enum PupillaryReactivity {
+  bothReact("(0) Ambas reagem"),
+  oneDoesNotReact("(1) Uma não reage"),
+  noneReact("(2) Nenhuma reage");
 
-enum Pregnant { yes, maybe, no }
+  final String label;
+
+  const PupillaryReactivity(this.label);
+}
+
+enum Pregnant {
+  yes("Sim"),
+  maybe("Talvez"),
+  no("Não");
+
+  final String label;
+
+  const Pregnant(this.label);
+}
 
 class PatientModel {
   String id;

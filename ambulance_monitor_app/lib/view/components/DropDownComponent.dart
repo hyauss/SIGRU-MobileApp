@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 
-class DropDownComponent extends StatelessWidget {
+class DropDownComponent<T> extends StatelessWidget {
   final String label;
-  final List<String> items;
+  final List<T> items;
+  final String Function(T item) itemLabel;
+  final T? value;
+  final ValueChanged<T?>? onChanged;
   const DropDownComponent({
     super.key,
-    required this.label,
+     required this.label,
     required this.items,
+    required this.itemLabel,
+    this.value,
+    this.onChanged,
   });
 
   @override
@@ -18,22 +24,24 @@ class DropDownComponent extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w500),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
           ),
 
           const SizedBox(height: 4),
 
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<T>(
+            value: value,
             items:
                 items
                     .map(
-                      (item) => DropdownMenuItem(
+                      (item) => DropdownMenuItem<T>(
                         value: item,
-                        child: Text(item, style: const TextStyle(fontSize: 11)),
+                        child: Text(
+                          itemLabel(item), style: const TextStyle(fontSize: 11)),
                       ),
                     )
                     .toList(),
-            onChanged: (_) {},
+            onChanged: onChanged,
 
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.symmetric(

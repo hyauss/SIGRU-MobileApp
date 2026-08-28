@@ -46,26 +46,43 @@ class Patientcard extends StatelessWidget {
         TextfFieldComponent(label: "Idade"),
         TextfFieldComponent(label: "Data de nascimento"),
 
-        DropDownComponent(
+        DropDownComponent<BloodType>(
           label: "Tipo Sanguíneo",
-          items: const ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+          items: BloodType.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.bloodType = value;
+          }
         ),
 
-        DropDownComponent(
+        DropDownComponent<BiologicalSex>(
           label: "Sexo biológico",
-          items: const ["Masculino", "Feminino", "Outro"],
+          items: BiologicalSex.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.biologicalSex = value;
+          }
+          
         ),
 
-        DropDownComponent(
+        DropDownComponent<DocumentType>(
           label: "Tipo do documento do paciente",
-          items: const ["RG", "CPF", "Outro"],
+          items: DocumentType.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.documentType = value;
+          }
         ),
 
         TextfFieldComponent(label: "Número do documento do paciente"),
 
-        DropDownComponent(
+        DropDownComponent<Ethnicity>(
           label: "Etnia do paciente",
-          items: const ["Branca", "Preta", "Parda", "Amarela", "Indígena"],
+          items: Ethnicity.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.ethnicity = value;
+          }
         ),
 
         const SectionTitleComponent(title: "Contexto da Ocorrência"),
@@ -83,9 +100,13 @@ class Patientcard extends StatelessWidget {
 
         const SectionTitleComponent(title: "Classificação e Gravidade Inicial"),
 
-        DropDownComponent(
+        DropDownComponent<RiscClassification>(
           label: "Classificação de Risco",
-          items: const ["Vermelho", "Laranja", "Amarelo", "Verde", "Azul"],
+          items: RiscClassification.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.riscClassification = value;
+          }
         ),
 
         const SizedBox(height: 8),
@@ -109,24 +130,40 @@ class Patientcard extends StatelessWidget {
 
         const SectionTitleComponent(title: "Avaliação Neurológica (Glasgow)"),
 
-        DropDownComponent(
+        DropDownComponent<EyeOpening>(
           label: "Abertura ocular (O)",
-          items: const ["4", "3", "2", "1"],
+          items: EyeOpening.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.eyeOpening = value;
+          }
         ),
 
-        DropDownComponent(
+        DropDownComponent<VerbalResponse>(
           label: "Resposta verbal (V)",
-          items: const ["5", "4", "3", "2", "1"],
+          items: VerbalResponse.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.verbalResponse = value;
+          }
         ),
 
-        DropDownComponent(
+        DropDownComponent<MotorResponse>(
           label: "Resposta motora (M)",
-          items: const ["6", "5", "4", "3", "2", "1"],
+          items: MotorResponse.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.motorResponse = value;
+          }
         ),
 
-        DropDownComponent(
+        DropDownComponent<PupillaryReactivity>(
           label: "Reatividade pupilar (P)",
-          items: const ["Normal", "Alterada"],
+          items: PupillaryReactivity.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.pupillaryReactivity = value;
+          }
         ),
 
         const SectionTitleComponent(title: "Sinais Vitais"),
@@ -149,9 +186,13 @@ class Patientcard extends StatelessWidget {
 
         const SectionTitleComponent(title: "Condições Específicas"),
 
-        DropDownComponent(
+        DropDownComponent<Pregnant>(
           label: "Está grávida?",
-          items: const ["Sim", "Não", "Não informado"],
+          items: Pregnant.values,
+          itemLabel: (type) => type.label,
+          onChanged: (value){
+            patient.pregnant = value;
+          }
         ),
 
         const SectionTitleComponent(title: "Observações Gerais"),
