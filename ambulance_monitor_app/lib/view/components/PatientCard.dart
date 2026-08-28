@@ -72,7 +72,7 @@ class _PatientcardState  extends State<Patientcard> {
 
         const SectionTitleComponent(title: "Identificação do Paciente"),
 
-        TextfFieldComponent(label: "Nome",value: ,onChanged: (value){patient.name = value;}),
+        TextfFieldComponent(label: "Nome",controller: nameController,onChanged: (value){patient.name = value;}),
         TextfFieldComponent(label: "Idade"),
         TextfFieldComponent(label: "Data de nascimento"),
 
