@@ -8,7 +8,7 @@ class DropDownComponent<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
   const DropDownComponent({
     super.key,
-     required this.label,
+    required this.label,
     required this.items,
     required this.itemLabel,
     this.value,
