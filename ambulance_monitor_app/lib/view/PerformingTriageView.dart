@@ -1,8 +1,10 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomTwoComponent.dart';
 import 'package:ambulance_monitor_app/view/components/PatientCard.dart';
+import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -18,6 +20,7 @@ class PerformingTriageView extends StatefulWidget {
 class _PerformingTriageViewState extends State<PerformingTriageView> {
   @override
   Widget build(BuildContext context) {
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
     final CRUVM = context.watch<CRUViewModel>();
     final occurrence = CRUVM.loadOcorrence();
     return PopScope(
@@ -107,9 +110,6 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                ),
                                 itemCount: occurrence.victims.length,
                                 itemBuilder: (context, index) {
                                   var patient = occurrence.victims[index];
@@ -157,7 +157,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                         foregroundColor: Colors.white,
                         onPressed: () {
                           // Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
-                          // ambulanceVM.setAvailability(AmbulanceStatus.triage);
+                          ambulanceVM.setAvailability(AmbulanceStatus.awaitingMedicalReguladtor);
                         },
                       ),
                     ],

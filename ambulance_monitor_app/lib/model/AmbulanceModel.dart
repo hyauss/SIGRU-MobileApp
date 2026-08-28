@@ -1,6 +1,6 @@
 
 
-enum AmbulanceStatus { available, notAvailable, inRoute, triage }
+enum AmbulanceStatus { available, notAvailable, inRoute, triage, awaitingMedicalReguladtor}
 
 class Ambulancemodel {
   AmbulanceStatus isAvalible;

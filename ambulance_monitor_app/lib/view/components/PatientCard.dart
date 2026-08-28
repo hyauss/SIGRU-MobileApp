@@ -16,235 +16,147 @@ class Patientcard extends StatelessWidget {
   Widget build(BuildContext context) {
     final CRUVM = context.read<CRUViewModel>();
     return ExpansionTile(
+      tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+      childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
       title: Text("Paciente ${index + 1}"),
       children: [
-         const SectionTitleComponent(
-            title: "Identificação do Paciente",
-          ),
-
-          TextfFieldComponent(label: "Nome"),
-          TextfFieldComponent(label: "Idade"),
-          TextfFieldComponent(label: "Data de nascimento"),
-
-          DropDownComponent(
-            label: "Tipo Sanguíneo",
-            items: const [
-              "A+",
-              "A-",
-              "B+",
-              "B-",
-              "AB+",
-              "AB-",
-              "O+",
-              "O-",
-            ],
-          ),
-
-          DropDownComponent(
-            label: "Sexo biológico",
-            items: const [
-              "Masculino",
-              "Feminino",
-              "Outro",
-            ],
-          ),
-
-          DropDownComponent(
-            label: "Tipo do documento do paciente",
-            items: const [
-              "RG",
-              "CPF",
-              "Outro",
-            ],
-          ),
-
-          TextfFieldComponent(label: "Número do documento do paciente"),
-
-          DropDownComponent(
-            label: "Etnia do paciente",
-            items: const [
-              "Branca",
-              "Preta",
-              "Parda",
-              "Amarela",
-              "Indígena",
-            ],
-          ),
-
-          const SectionTitleComponent(
-            title: "Contexto da Ocorrência",
-          ),
-
-          TextfFieldComponent(label: 
-            "Queixa principal",
-            maxLines: 3,
-          ),
-
-          TextfFieldComponent(label: 
-            "Ambiente do evento",
-            maxLines: 3,
-          ),
-
-          TextfFieldComponent(label: 
-            "Local onde paciente foi encontrado",
-            maxLines: 3,
-          ),
-
-          TextfFieldComponent(label: 
-            "Vestes do paciente",
-            maxLines: 3,
-          ),
-
-          const SectionTitleComponent(
-            title: "Classificação e Gravidade Inicial",
-          ),
-
-          DropDownComponent(
-            label: "Classificação de Risco",
-            items: const [
-              "Vermelho",
-              "Laranja",
-              "Amarelo",
-              "Verde",
-              "Azul",
-            ],
-          ),
-
-          const SizedBox(height: 8),
-
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              "Está com hemorragia?",
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w500,
+        Align(
+          alignment: Alignment.centerLeft,
+          child: GestureDetector(
+            onLongPress: () {
+              CRUVM.removePatient(patient);
+            },
+            child: TextButton.icon(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+              ),
+              onPressed: () {},
+              icon: const Icon(Icons.delete_outline, color: Color(0xFF2D418C)),
+              label: const Text(
+                "Excluir paciente",
+                style: TextStyle(color: Color(0xFF2D418C)),
               ),
             ),
           ),
+        ),
 
-          Row(
-            children: [
-              Radio(
-                value: true,
-                groupValue: null,
-                onChanged: (_) {},
-              ),
-              const Text(
-                "Sim",
-                style: TextStyle(fontSize: 10),
-              ),
-              Radio(
-                value: false,
-                groupValue: null,
-                onChanged: (_) {},
-              ),
-              const Text(
-                "Não",
-                style: TextStyle(fontSize: 10),
-              ),
-            ],
-          ),
+        const SectionTitleComponent(title: "Identificação do Paciente"),
 
-          const SectionTitleComponent(
-            title: "Avaliação Neurológica (Glasgow)",
-          ),
+        TextfFieldComponent(label: "Nome"),
+        TextfFieldComponent(label: "Idade"),
+        TextfFieldComponent(label: "Data de nascimento"),
 
-          DropDownComponent(
-            label: "Abertura ocular (O)",
-            items: const [
-              "4",
-              "3",
-              "2",
-              "1",
-            ],
-          ),
+        DropDownComponent(
+          label: "Tipo Sanguíneo",
+          items: const ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+        ),
 
-          DropDownComponent(
-            label: "Resposta verbal (V)",
-            items: const [
-              "5",
-              "4",
-              "3",
-              "2",
-              "1",
-            ],
-          ),
+        DropDownComponent(
+          label: "Sexo biológico",
+          items: const ["Masculino", "Feminino", "Outro"],
+        ),
 
-          DropDownComponent(
-            label: "Resposta motora (M)",
-            items: const [
-              "6",
-              "5",
-              "4",
-              "3",
-              "2",
-              "1",
-            ],
-          ),
+        DropDownComponent(
+          label: "Tipo do documento do paciente",
+          items: const ["RG", "CPF", "Outro"],
+        ),
 
-          DropDownComponent(
-            label: "Reatividade pupilar (P)",
-            items: const [
-              "Normal",
-              "Alterada",
-            ],
-          ),
+        TextfFieldComponent(label: "Número do documento do paciente"),
 
-          const SectionTitleComponent(
-            title: "Sinais Vitais",
-          ),
+        DropDownComponent(
+          label: "Etnia do paciente",
+          items: const ["Branca", "Preta", "Parda", "Amarela", "Indígena"],
+        ),
 
-          TextfFieldComponent(label: "Pressão arterial (mmHg)"),
-          TextfFieldComponent(label: "Pressão de pulso (mmHg)"),
-          TextfFieldComponent(label: "Frequência cardíaca (bpm)"),
-          TextfFieldComponent(label: "Frequência respiratória (rpm)"),
-          TextfFieldComponent(label: "Glicemia capilar (mg/dL)"),
-          TextfFieldComponent(label: "Oximetria de pulso (%)"),
-          TextfFieldComponent(label: "Temperatura (°C)"),
+        const SectionTitleComponent(title: "Contexto da Ocorrência"),
 
-          const SectionTitleComponent(
-            title: "Histórico Clínico",
-          ),
+        TextfFieldComponent(label: "Queixa principal", maxLines: 3),
 
-          TextfFieldComponent(label: "Doenças pré-existentes"),
-          TextfFieldComponent(label: "Medicamentos usados diariamente"),
-          TextfFieldComponent(label: "Alergias"),
-          TextfFieldComponent(label: "Realiza algum tratamento?"),
-          TextfFieldComponent(label: "Horário da última refeição"),
+        TextfFieldComponent(label: "Ambiente do evento", maxLines: 3),
 
-          const SectionTitleComponent(
-            title: "Condições Específicas",
-          ),
+        TextfFieldComponent(
+          label: "Local onde paciente foi encontrado",
+          maxLines: 3,
+        ),
 
-          DropDownComponent(
-            label: "Está grávida?",
-            items: const [
-              "Sim",
-              "Não",
-              "Não informado",
-            ],
-          ),
+        TextfFieldComponent(label: "Vestes do paciente", maxLines: 3),
 
-          const SectionTitleComponent(
-            title: "Observações Gerais",
-          ),
+        const SectionTitleComponent(title: "Classificação e Gravidade Inicial"),
 
-          TextfFieldComponent(label: 
-            "Outras informações",
-            maxLines: 4,
-          ),
+        DropDownComponent(
+          label: "Classificação de Risco",
+          items: const ["Vermelho", "Laranja", "Amarelo", "Verde", "Azul"],
+        ),
 
-        GestureDetector(
-          onLongPress: () {
-            CRUVM.removePatient(patient);
-          },
-          child: TextButton.icon(
-            onPressed: () {},
-            icon: const Icon(Icons.delete_outline),
-            label: const Text("Excluir paciente"),
+        const SizedBox(height: 8),
+
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            "Está com hemorragia?",
+            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
           ),
         ),
+
+        Row(
+          children: [
+            Radio(value: true, groupValue: null, onChanged: (_) {}),
+            const Text("Sim", style: TextStyle(fontSize: 10)),
+            Radio(value: false, groupValue: null, onChanged: (_) {}),
+            const Text("Não", style: TextStyle(fontSize: 10)),
+          ],
+        ),
+
+        const SectionTitleComponent(title: "Avaliação Neurológica (Glasgow)"),
+
+        DropDownComponent(
+          label: "Abertura ocular (O)",
+          items: const ["4", "3", "2", "1"],
+        ),
+
+        DropDownComponent(
+          label: "Resposta verbal (V)",
+          items: const ["5", "4", "3", "2", "1"],
+        ),
+
+        DropDownComponent(
+          label: "Resposta motora (M)",
+          items: const ["6", "5", "4", "3", "2", "1"],
+        ),
+
+        DropDownComponent(
+          label: "Reatividade pupilar (P)",
+          items: const ["Normal", "Alterada"],
+        ),
+
+        const SectionTitleComponent(title: "Sinais Vitais"),
+
+        TextfFieldComponent(label: "Pressão arterial (mmHg)"),
+        TextfFieldComponent(label: "Pressão de pulso (mmHg)"),
+        TextfFieldComponent(label: "Frequência cardíaca (bpm)"),
+        TextfFieldComponent(label: "Frequência respiratória (rpm)"),
+        TextfFieldComponent(label: "Glicemia capilar (mg/dL)"),
+        TextfFieldComponent(label: "Oximetria de pulso (%)"),
+        TextfFieldComponent(label: "Temperatura (°C)"),
+
+        const SectionTitleComponent(title: "Histórico Clínico"),
+
+        TextfFieldComponent(label: "Doenças pré-existentes"),
+        TextfFieldComponent(label: "Medicamentos usados diariamente"),
+        TextfFieldComponent(label: "Alergias"),
+        TextfFieldComponent(label: "Realiza algum tratamento?"),
+        TextfFieldComponent(label: "Horário da última refeição"),
+
+        const SectionTitleComponent(title: "Condições Específicas"),
+
+        DropDownComponent(
+          label: "Está grávida?",
+          items: const ["Sim", "Não", "Não informado"],
+        ),
+
+        const SectionTitleComponent(title: "Observações Gerais"),
+
+        TextfFieldComponent(label: "Outras informações", maxLines: 4),
       ],
     );
   }
