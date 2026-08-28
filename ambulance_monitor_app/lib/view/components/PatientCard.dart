@@ -6,14 +6,44 @@ import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class Patientcard extends StatelessWidget {
+
+class Patientcard extends StatefulWidget {
   final int index;
   final PatientModel patient;
 
-  const Patientcard({super.key, required this.index, required this.patient});
+  const Patientcard({
+    super.key,
+    required this.index,
+    required this.patient,
+  });
+
+  @override
+  State<Patientcard> createState() => _PatientcardState();
+}
+
+class _PatientcardState  extends State<Patientcard> {
+
+  late final TextEditingController nameController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    nameController = TextEditingController(
+      text: widget.patient.name ?? "",
+    );
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final patient = widget.patient;
+    final index = widget.index;
     final CRUVM = context.read<CRUViewModel>();
     return ExpansionTile(
       tilePadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -42,7 +72,7 @@ class Patientcard extends StatelessWidget {
 
         const SectionTitleComponent(title: "Identificação do Paciente"),
 
-        TextfFieldComponent(label: "Nome"),
+        TextfFieldComponent(label: "Nome",value: ,onChanged: (value){patient.name = value;}),
         TextfFieldComponent(label: "Idade"),
         TextfFieldComponent(label: "Data de nascimento"),
 
@@ -50,6 +80,7 @@ class Patientcard extends StatelessWidget {
           label: "Tipo Sanguíneo",
           items: BloodType.values,
           itemLabel: (type) => type.label,
+          value: patient.bloodType,
           onChanged: (value){
             patient.bloodType = value;
           }
@@ -59,6 +90,7 @@ class Patientcard extends StatelessWidget {
           label: "Sexo biológico",
           items: BiologicalSex.values,
           itemLabel: (type) => type.label,
+          value: patient.biologicalSex,
           onChanged: (value){
             patient.biologicalSex = value;
           }
@@ -69,6 +101,7 @@ class Patientcard extends StatelessWidget {
           label: "Tipo do documento do paciente",
           items: DocumentType.values,
           itemLabel: (type) => type.label,
+          value: patient.documentType,
           onChanged: (value){
             patient.documentType = value;
           }
@@ -80,6 +113,7 @@ class Patientcard extends StatelessWidget {
           label: "Etnia do paciente",
           items: Ethnicity.values,
           itemLabel: (type) => type.label,
+          value: patient.ethnicity,
           onChanged: (value){
             patient.ethnicity = value;
           }
@@ -104,6 +138,7 @@ class Patientcard extends StatelessWidget {
           label: "Classificação de Risco",
           items: RiscClassification.values,
           itemLabel: (type) => type.label,
+          value: patient.riscClassification,
           onChanged: (value){
             patient.riscClassification = value;
           }
@@ -134,6 +169,7 @@ class Patientcard extends StatelessWidget {
           label: "Abertura ocular (O)",
           items: EyeOpening.values,
           itemLabel: (type) => type.label,
+          value: patient.eyeOpening,
           onChanged: (value){
             patient.eyeOpening = value;
           }
@@ -143,6 +179,7 @@ class Patientcard extends StatelessWidget {
           label: "Resposta verbal (V)",
           items: VerbalResponse.values,
           itemLabel: (type) => type.label,
+          value: patient.verbalResponse,
           onChanged: (value){
             patient.verbalResponse = value;
           }
@@ -152,6 +189,7 @@ class Patientcard extends StatelessWidget {
           label: "Resposta motora (M)",
           items: MotorResponse.values,
           itemLabel: (type) => type.label,
+          value: patient.motorResponse,
           onChanged: (value){
             patient.motorResponse = value;
           }
@@ -161,6 +199,7 @@ class Patientcard extends StatelessWidget {
           label: "Reatividade pupilar (P)",
           items: PupillaryReactivity.values,
           itemLabel: (type) => type.label,
+          value: patient.pupillaryReactivity,
           onChanged: (value){
             patient.pupillaryReactivity = value;
           }
@@ -190,6 +229,7 @@ class Patientcard extends StatelessWidget {
           label: "Está grávida?",
           items: Pregnant.values,
           itemLabel: (type) => type.label,
+          value: patient.pregnant,
           onChanged: (value){
             patient.pregnant = value;
           }

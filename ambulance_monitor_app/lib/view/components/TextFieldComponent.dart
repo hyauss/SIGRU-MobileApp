@@ -3,11 +3,15 @@ import 'package:flutter/material.dart';
 class TextfFieldComponent extends StatelessWidget {
     final String label;
     final int maxLines;
+    final TextEditingController? controller;
+    final ValueChanged<String?>? onChanged;
     
     const TextfFieldComponent({
     super.key,
     required this.label,
-    this.maxLines = 1
+    this.maxLines = 1,
+    this.controller,
+    this.onChanged,
     });
 
   @override
@@ -20,13 +24,15 @@ class TextfFieldComponent extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 9,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 4),
           TextField(
+            controller: controller,
             maxLines: maxLines,
+            onChanged: onChanged,
             style: const TextStyle(
               fontSize: 11,
             ),
