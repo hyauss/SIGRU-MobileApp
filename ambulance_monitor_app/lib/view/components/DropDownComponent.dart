@@ -18,16 +18,16 @@ class DropDownComponent<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
 
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
 
           DropdownButtonFormField<T>(
             value: value,
@@ -37,7 +37,7 @@ class DropDownComponent<T> extends StatelessWidget {
                       (item) => DropdownMenuItem<T>(
                         value: item,
                         child: Text(
-                          itemLabel(item), style: const TextStyle(fontSize: 11)),
+                          itemLabel(item), style: const TextStyle(fontSize: 14)),
                       ),
                     )
                     .toList(),

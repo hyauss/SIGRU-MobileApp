@@ -5,6 +5,8 @@ class TextfFieldComponent extends StatelessWidget {
     final int maxLines;
     final TextEditingController? controller;
     final ValueChanged<String?>? onChanged;
+    final TextInputType keyboardType;
+    final String? hintText;
     
     const TextfFieldComponent({
     super.key,
@@ -12,12 +14,14 @@ class TextfFieldComponent extends StatelessWidget {
     this.maxLines = 1,
     this.controller,
     this.onChanged,
+    this.keyboardType = TextInputType.text,
+    this.hintText,
     });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -25,18 +29,19 @@ class TextfFieldComponent extends StatelessWidget {
             label,
             style: const TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           TextField(
             controller: controller,
             maxLines: maxLines,
             onChanged: onChanged,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 14,
             ),
             decoration: InputDecoration(
+              hintText: hintText,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 8,
                 vertical: 8,
