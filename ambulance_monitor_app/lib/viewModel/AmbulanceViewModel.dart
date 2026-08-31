@@ -1,16 +1,18 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/service/AmbulanceService.dart';
 import 'package:flutter/foundation.dart';
 
 class AmbulanceViewModel extends ChangeNotifier {
-  
-  var isAvalible = AmbulanceStatus.available;
+  final AmbulanceService ambulanceService;
+
+  AmbulanceViewModel(this.ambulanceService);
 
   AmbulanceStatus getAvailability() {
-    return isAvalible;
+    return ambulanceService.getAvailability();
   }
 
   void setAvailability(AmbulanceStatus availability){
-    isAvalible = availability;
+    ambulanceService.setAvailability(availability);
     notifyListeners();
   }
 

@@ -10,13 +10,13 @@ class AppDrawer extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            ListTile(
-              leading: Icon(Icons.home),
-              title: Text('Home'),
-              onTap: () {
-                Navigator.of(context).pushReplacementNamed('/home');
-              },
-            ),
+            // ListTile(
+            //   leading: Icon(Icons.home),
+            //   title: Text('Home'),
+            //   onTap: () {
+            //     Navigator.of(context).pushReplacementNamed('/home');
+            //   },
+            // ),
             ListTile(
               leading: Icon(Icons.bluetooth),
               title: Text('Bluetooth'),

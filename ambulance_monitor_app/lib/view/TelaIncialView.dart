@@ -38,9 +38,6 @@ class _TelaincialviewState extends State<Telaincialview> {
             );
         }
       }
-      if(disponivel == AmbulanceStatus.inRoute){
-        Navigator.of(context).pushReplacementNamed('/InRouteView');
-      }
     });
   }
 
@@ -82,12 +79,16 @@ class _TelaincialviewState extends State<Telaincialview> {
                     AmbulanceStatus.available => "Disponível",
                     AmbulanceStatus.notAvailable => "Indisponível",
                     AmbulanceStatus.inRoute => "Em deslocamento até emergência",
+                    AmbulanceStatus.triage => "Realizando triagem",
+                    AmbulanceStatus.awaitingMedicalReguladtor => "Aguardando instruções do Médico Regulador",
                   },
                   style: TextStyle(
                     color: switch (disponivel) {
                       AmbulanceStatus.available => const Color(0xFF3C6C1E),
                       AmbulanceStatus.notAvailable => Colors.red,
                       AmbulanceStatus.inRoute => const Color(0xFF356ABE),
+                      AmbulanceStatus.triage => const Color(0xFF9E35BE),
+                      AmbulanceStatus.awaitingMedicalReguladtor => const Color(0xFFBE8E35),
                     },
                     fontSize: 14,
                   ),
