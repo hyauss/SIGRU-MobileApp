@@ -8,6 +8,7 @@ import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
 import 'package:ambulance_monitor_app/view/InRouteView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
 import 'package:ambulance_monitor_app/view/PerformingTriageView.dart';
+import 'package:ambulance_monitor_app/view/TelaIncialMRView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
           useMaterial3: true,
         ),
-        initialRoute: '/',
+        initialRoute: '/home',
         routes: {
           '/': (context) => LoginView(),
           '/home': (context) => Telaincialview(),
@@ -48,6 +49,7 @@ class MyApp extends StatelessWidget {
           '/vitima': (context) => CadastroVitimaView(),
           '/InRouteView': (context) => InRouteView(),
           '/PerformingTriageView': (context) => PerformingTriageView(),
+          '/TelaIncialMRView': (context) => TelaIncialMRView(),
         },
       ),
     );
