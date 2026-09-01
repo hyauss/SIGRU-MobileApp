@@ -206,7 +206,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                           backgroundColor: Color(0xFF2D418C),
                           foregroundColor: Colors.white,
                           onPressed: () {
-                            // Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
+                            Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
                             ambulanceVM.setAvailability(
                               AmbulanceStatus.awaitingMedicalReguladtor,
                             );
