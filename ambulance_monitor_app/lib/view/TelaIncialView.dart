@@ -1,3 +1,4 @@
+import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStatusComponent.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/NewEmergencyView.dart';
@@ -46,8 +47,6 @@ class _TelaincialviewState extends State<Telaincialview> {
 
   @override
   Widget build(BuildContext context) {
-    final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final disponivel = ambulanceVM.getAvailability();
     return Scaffold(
       backgroundColor: const Color(0xFFE2E1E1),
       appBar: AppBar(
@@ -67,42 +66,7 @@ class _TelaincialviewState extends State<Telaincialview> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Status da ambulância",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-                Padding(padding: const EdgeInsets.only(bottom: 8)),
-                Text(
-                  switch (disponivel) {
-                    AmbulanceStatus.available => "Disponível",
-                    AmbulanceStatus.notAvailable => "Indisponível",
-                    AmbulanceStatus.inRoute => "Em deslocamento até emergência",
-                    AmbulanceStatus.triage => "Realizando triagem",
-                    AmbulanceStatus.awaitingMedicalReguladtor =>
-                      "Aguardando instruções do Médico Regulador",
-                  },
-                  style: TextStyle(
-                    color: switch (disponivel) {
-                      AmbulanceStatus.available => const Color(0xFF3C6C1E),
-                      AmbulanceStatus.notAvailable => Colors.red,
-                      AmbulanceStatus.inRoute => const Color(0xFF356ABE),
-                      AmbulanceStatus.triage => const Color(0xFF9E35BE),
-                      AmbulanceStatus.awaitingMedicalReguladtor => const Color(
-                        0xFFBE8E35,
-                      ),
-                    },
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
+          AmbulanceStatusComponent(),
           Padding(padding: const EdgeInsets.only(bottom: 20)),
 
           Center(
@@ -123,13 +87,16 @@ class _TelaincialviewState extends State<Telaincialview> {
                       height: 148,
                     ),
                     
-                    Text(
-                      'Aguardando nova emergência',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                    SizedBox(
+                      width: 221,
+                      child: Text(
+                        'Aguardando nova emergência',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),
