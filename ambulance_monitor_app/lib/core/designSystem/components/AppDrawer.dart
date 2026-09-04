@@ -1,10 +1,14 @@
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
     return Drawer(
       //padding
       child: SafeArea(
@@ -24,13 +28,19 @@ class AppDrawer extends StatelessWidget {
                 Navigator.of(context).pushNamed('/bluetooth');
               },
             ),
-            ListTile(
-              leading: Icon(Icons.medical_information_outlined),
-              title: Text('Vítima'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/vitima');
-              },
-            ),
+            if (ambulanceVM.getAvailability() != AmbulanceStatus.available &&
+                ambulanceVM.getAvailability() != AmbulanceStatus.inRoute &&
+                ambulanceVM.getAvailability() !=
+                    AmbulanceStatus.notAvailable) ...[
+              ListTile(
+                leading: Icon(Icons.medical_information_outlined),
+                title: Text('Vítima'),
+                onTap: () {
+                  Navigator.of(context).pushNamed('/EditPacientInfoView');
+                },
+              ),
+            ],
+
             ListTile(
               leading: Icon(Icons.logout),
               title: Text('Logout'),
