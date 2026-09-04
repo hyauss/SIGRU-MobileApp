@@ -1,6 +1,7 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:ambulance_monitor_app/view/AbandoningSceneView.dart';
 import 'package:ambulance_monitor_app/view/ReportRiscView.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomTwoComponent.dart';
@@ -114,7 +115,14 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                           backgroundColor: Color(0xFFAA2527),
                           foregroundColor: Colors.white,
                           onPressed: () {
-                            print("asdsad");
+                            showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (context) {
+                            return AbandoningSceneView();
+                          },
+                        );
                           },
                         ),
               
