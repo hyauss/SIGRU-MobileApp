@@ -105,12 +105,19 @@ class MRConclusionView extends StatelessWidget {
             child: Column(
               children: [
                 ButtomOneComponent(
-                    text: "Inicar deslocamento",
+                    text:  occurrence.conclusionType == ConclusionType.inPlace
+                            ?"Iniciar tratamento"
+                            :"Iniciar deslocamento",
                     backgroundColor: Color(0xFF2D418C),
                     foregroundColor: Colors.white,
                     onPressed: () {
-                      Navigator.of(context).pushReplacementNamed('/InRouteView');
+                      if (occurrence.conclusionType == ConclusionType.inPlace) {
+                      Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
+                      ambulanceVM.setAvailability(AmbulanceStatus.localTreatment);
+                      }else{
+                      Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
                       ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
+                      }
                     },
                   ),
               ],
