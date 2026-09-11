@@ -151,6 +151,8 @@ class PatientModel {
   String? lastMealTime;
   Pregnant? pregnant;
   String? otherInformation;
+  bool needsHospital = false;
 
-  PatientModel({required this.id});
+  PatientModel({required this.id, this.name, this.age, this.dateOfBirth, this.bloodType, this.biologicalSex, this.documentNumber, this.ethnicity, this.mainComplaint, this.eventSituation,
+  this.pacientLocWhenFound, this.needsHospital = false});
 }
