@@ -15,6 +15,8 @@ class MRConclusionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final selectedPacients =
+        occurrence.victims.where((pacient) => pacient.needsHospital).toList();
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -40,24 +42,32 @@ class MRConclusionView extends StatelessWidget {
             ),
           ),
 
-          
-            SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: 16),
+                BigTitleAndTextComponent(
+                  title: "Decisão",
+                  value: occurrence.conclusionType?.label ?? "Carregando...",
+                ),
+                if (occurrence.conclusionType != ConclusionType.inPlace) ...[
                   SizedBox(height: 16),
-                  BigTitleAndTextComponent(
-                    title: "Decisão",
-                    value: occurrence.conclusionType?.label ?? "Carregando...",
+                  Text("Paciente que será deslocado",style: TextDesignSystem.title,),
+                  SizedBox(height: 4),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: selectedPacients.length,
+                    itemBuilder: (context, index) {
+                      var patient = selectedPacients[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(patient.name ?? "Nome não informado",style: TextDesignSystem.body),
+                      );
+                    },
                   ),
-                  if (occurrence.conclusionType != ConclusionType.inPlace) ...[
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Pacientes que serão deslocados",
-                    value: occurrence.address,
-                  ),
-                  SizedBox(height: 16),
+                  
                   TitleAndTextComponent(
                     title: "Hospital",
                     value: occurrence.hospital ?? "Carregando...",
@@ -67,37 +77,43 @@ class MRConclusionView extends StatelessWidget {
                     title: "Endereço",
                     value: occurrence.hospitalLocation ?? "Carregando...",
                   ),
-                  ],
                 ],
-              ),
+              ],
             ),
-        
+          ),
 
           if (occurrence.conclusionType != ConclusionType.inPlace) ...[
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 35,right: 25,left: 25),
-                      child: Container(
-                        height: 35,
-                        decoration: BoxDecoration(
-                          color:  occurrence.conclusionType == ConclusionType.hospitalOnlyVagaZero || occurrence.conclusionType == ConclusionType.hospitalManyVagaZero
+            Padding(
+              padding: EdgeInsets.only(bottom: 35, right: 25, left: 25),
+              child: Container(
+                height: 35,
+                decoration: BoxDecoration(
+                  color:
+                      occurrence.conclusionType ==
+                                  ConclusionType.hospitalOnlyVagaZero ||
+                              occurrence.conclusionType ==
+                                  ConclusionType.hospitalManyVagaZero
                           ? const Color(0xFFEBC78E)
                           : const Color(0xFF98CCDC),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: Text(
-                            occurrence.conclusionType == ConclusionType.hospitalOnlyVagaZero || occurrence.conclusionType == ConclusionType.hospitalManyVagaZero
-                            ?"Vaga zero"
-                            :"Vaga comum",
-                            textAlign: TextAlign.center,
-                            style: TextDesignSystem.title,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-          
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    occurrence.conclusionType ==
+                                ConclusionType.hospitalOnlyVagaZero ||
+                            occurrence.conclusionType ==
+                                ConclusionType.hospitalManyVagaZero
+                        ? "Vaga zero"
+                        : "Vaga comum",
+                    textAlign: TextAlign.center,
+                    style: TextDesignSystem.title,
+                  ),
+                ),
+              ),
+            ),
+          ],
+
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(25),
@@ -105,21 +121,30 @@ class MRConclusionView extends StatelessWidget {
             child: Column(
               children: [
                 ButtomOneComponent(
-                    text:  occurrence.conclusionType == ConclusionType.inPlace
-                            ?"Iniciar tratamento"
-                            :"Iniciar deslocamento",
-                    backgroundColor: Color(0xFF2D418C),
-                    foregroundColor: Colors.white,
-                    onPressed: () {
-                      if (occurrence.conclusionType == ConclusionType.inPlace) {
-                      Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
-                      ambulanceVM.setAvailability(AmbulanceStatus.localTreatment);
-                      }else{
-                      Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
-                      ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
-                      }
-                    },
-                  ),
+                  text:
+                      occurrence.conclusionType == ConclusionType.inPlace
+                          ? "Iniciar tratamento"
+                          : "Iniciar deslocamento",
+                  backgroundColor: Color(0xFF2D418C),
+                  foregroundColor: Colors.white,
+                  onPressed: () {
+                    if (occurrence.conclusionType == ConclusionType.inPlace) {
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed('/TelaIncialLocalTreatmentView');
+                      ambulanceVM.setAvailability(
+                        AmbulanceStatus.localTreatment,
+                      );
+                    } else {
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed('/TelaIncialInHospitalRouteView');
+                      ambulanceVM.setAvailability(
+                        AmbulanceStatus.inHospitalRoute,
+                      );
+                    }
+                  },
+                ),
               ],
             ),
           ),
