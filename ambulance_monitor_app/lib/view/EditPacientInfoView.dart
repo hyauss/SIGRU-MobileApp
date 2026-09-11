@@ -152,6 +152,7 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
                           backgroundColor: Color(0xFF2D418C),
                           foregroundColor: Colors.white,
                           onPressed: () {
+                            CRUVM.notifyPatientChanged();
                             Navigator.of(context).pop();
                           },
                         ),
