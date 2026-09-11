@@ -81,7 +81,7 @@ class _TelaIncialLocalTreatmentViewState extends State<TelaIncialLocalTreatmentV
                         padding: EdgeInsets.all(30),
                         child: Column(
                           children:[
-                            ButtomThreeComponent(text: "Editar dados do(s) paciente(s)", backgroundColor: const Color(0xFF255F58), foregroundColor: Colors.white, onPressed: () {
+                            ButtomThreeComponent(text: "Editar dados do paciente", backgroundColor: const Color(0xFF255F58), foregroundColor: Colors.white, onPressed: () {
                             Navigator.of(context).pushNamed('/EditPacientInfoView');
                           },),
                           SizedBox(height: 24),
