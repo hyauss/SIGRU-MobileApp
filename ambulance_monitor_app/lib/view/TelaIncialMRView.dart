@@ -1,7 +1,6 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStatusComponent.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
-import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/view/MRConclusionView.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
@@ -25,55 +24,16 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
       final ambulanceVM = context.read<AmbulanceViewModel>();
       final disponivel = ambulanceVM.getAvailability();
       final occurrence = CRUVM.loadOcorrence();
-      if (occurrence.conclusionType != null && disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
-        switch (occurrence.conclusionType) {
-          case ConclusionType.hospitalManyVagaZero:
-          showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return MRConclusionView(occurrence: occurrence);
-              },
-            );
-          case ConclusionType.hospitalOnlyVagaZero:
-          showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return MRConclusionView(occurrence: occurrence);
-              },
-            );
-          case ConclusionType.hospitalManyVagaNormal:
-          showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return MRConclusionView(occurrence: occurrence);
-              },
-            );
-          case ConclusionType.hospitalOnlyVagaNormal:
-          showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return MRConclusionView(occurrence: occurrence);
-              },
-            );
-          case ConclusionType.inPlace:
-          showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return MRConclusionView(occurrence: occurrence);
-              },
-            );
-          default:
-        }
+      if (occurrence.conclusionType != null &&
+          disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) {
+            return MRConclusionView(occurrence: occurrence);
+          },
+        );
       }
     });
   }
@@ -103,7 +63,7 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
           children: [
             AmbulanceStatusComponent(),
             Padding(padding: const EdgeInsets.only(bottom: 20)),
-      
+
             Center(
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.88,
@@ -121,7 +81,7 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
                         width: 221,
                         height: 148,
                       ),
-      
+
                       SizedBox(
                         width: 221,
                         child: Text(
@@ -136,10 +96,17 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
                       Spacer(),
                       Padding(
                         padding: EdgeInsets.all(30),
-                        child: ButtomThreeComponent(text: "Editar dados do(s) paciente(s)", backgroundColor: const Color(0xFF255F58), foregroundColor: Colors.white, onPressed: () {
-                          Navigator.of(context).pushNamed('/EditPacientInfoView');
-                        },),
-                      )
+                        child: ButtomThreeComponent(
+                          text: "Editar dados do paciente",
+                          backgroundColor: const Color(0xFF255F58),
+                          foregroundColor: Colors.white,
+                          onPressed: () {
+                            Navigator.of(
+                              context,
+                            ).pushNamed('/EditPacientInfoView');
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
