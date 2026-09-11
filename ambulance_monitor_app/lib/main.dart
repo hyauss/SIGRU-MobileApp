@@ -8,6 +8,7 @@ import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
 import 'package:ambulance_monitor_app/view/InRouteView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
 import 'package:ambulance_monitor_app/view/PerformingTriageView.dart';
+import 'package:ambulance_monitor_app/view/TelaIncialInHospitalRouteView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialLocalTreatmentView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialMRView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
@@ -54,6 +55,7 @@ class MyApp extends StatelessWidget {
           '/TelaIncialMRView': (context) => TelaIncialMRView(),
           '/EditPacientInfoView': (context) => EditPacientInfoView(),
           '/TelaIncialLocalTreatmentView': (context) => TelaIncialLocalTreatmentView(),
+          '/TelaIncialInHospitalRouteView': (context) => TelaIncialInHospitalRouteView(),
         },
       ),
     );
