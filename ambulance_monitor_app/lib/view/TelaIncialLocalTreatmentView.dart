@@ -89,7 +89,7 @@ class _TelaIncialLocalTreatmentViewState extends State<TelaIncialLocalTreatmentV
                             ambulanceVM.setAvailability(
                                 AmbulanceStatus.replenishingMaterials,
                               );
-                            Navigator.of(context).pushNamed('/EditPacientInfoView');
+                            Navigator.of(context).pushNamed('/ReplenishingMaterialsView');
                           },),
                           ]
                         ),

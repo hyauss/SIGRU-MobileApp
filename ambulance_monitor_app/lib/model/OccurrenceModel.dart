@@ -5,10 +5,8 @@ enum OccurrenceType {
   ONGOING,
 }
 enum ConclusionType{
-  hospitalManyVagaZero("Transporte imediato"),
-  hospitalOnlyVagaZero("Transporte imediato"),
-  hospitalManyVagaNormal("Transporte imediato"),
-  hospitalOnlyVagaNormal("Transporte imediato"),
+  hospitalVagaZero("Transporte imediato"),
+  hospitalVagaNormal("Transporte imediato"),
   inPlace("Tratamento no local");
   
   final String label;

@@ -1,6 +1,7 @@
 import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStatusComponent.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart';
 import 'package:ambulance_monitor_app/view/components/TitleAndTextComponent.dart';
@@ -75,7 +76,10 @@ class _TelaIncialInHospitalRouteViewState
                             occurrence.hospitalLocation ?? "Não informado...",
                       ),
                       SizedBox(height: 24),
-                      Text("Paciente que será deslocado",style: TextDesignSystem.title,),
+                      Text(
+                        "Paciente que será deslocado",
+                        style: TextDesignSystem.title,
+                      ),
                       ListView.builder(
                         shrinkWrap: true,
                         itemCount: selectedPacients.length,
@@ -83,24 +87,22 @@ class _TelaIncialInHospitalRouteViewState
                           var patient = selectedPacients[index];
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 4),
-                            child: Text(patient.name ?? "Nome não informado",style: TextDesignSystem.body,),
+                            child: Text(
+                              patient.name ?? "Nome não informado",
+                              style: TextDesignSystem.body,
+                            ),
                           );
                         },
                       ),
-                    
+
                       Padding(
-                        padding: EdgeInsets.only(
-                          bottom: 35,
-                        ),
+                        padding: EdgeInsets.only(bottom: 35),
                         child: Container(
                           height: 35,
                           decoration: BoxDecoration(
                             color:
                                 occurrence.conclusionType ==
-                                            ConclusionType
-                                                .hospitalOnlyVagaZero ||
-                                        occurrence.conclusionType ==
-                                            ConclusionType.hospitalManyVagaZero
+                                        ConclusionType.hospitalVagaZero
                                     ? const Color(0xFFEBC78E)
                                     : const Color(0xFF98CCDC),
                             borderRadius: BorderRadius.circular(20),
@@ -109,9 +111,7 @@ class _TelaIncialInHospitalRouteViewState
                             alignment: Alignment.center,
                             child: Text(
                               occurrence.conclusionType ==
-                                          ConclusionType.hospitalOnlyVagaZero ||
-                                      occurrence.conclusionType ==
-                                          ConclusionType.hospitalManyVagaZero
+                                      ConclusionType.hospitalVagaZero
                                   ? "Vaga zero"
                                   : "Vaga comum",
                               textAlign: TextAlign.center,
@@ -139,9 +139,22 @@ class _TelaIncialInHospitalRouteViewState
                         backgroundColor: const Color(0xFF2D418C),
                         foregroundColor: Colors.white,
                         onPressed: () {
-                          Navigator.of(
-                            context,
-                          ).pushNamed('/EditPacientInfoView');
+                          if (occurrence.conclusionType ==
+                              ConclusionType.hospitalVagaZero) {
+                            ambulanceVM.setAvailability(
+                              AmbulanceStatus.caseHandover,
+                            );
+                            Navigator.of(
+                              context,
+                            ).pushNamed('/CaseHandoverView');
+                          } else {
+                            ambulanceVM.setAvailability(
+                              AmbulanceStatus.awaitinHospitalBed,
+                            );
+                            Navigator.of(
+                              context,
+                            ).pushNamed('/AwaitinHospitalBedView');
+                          }
                         },
                       ),
                       SizedBox(height: 24),

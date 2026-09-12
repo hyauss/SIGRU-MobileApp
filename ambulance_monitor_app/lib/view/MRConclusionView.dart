@@ -90,9 +90,7 @@ class MRConclusionView extends StatelessWidget {
                 decoration: BoxDecoration(
                   color:
                       occurrence.conclusionType ==
-                                  ConclusionType.hospitalOnlyVagaZero ||
-                              occurrence.conclusionType ==
-                                  ConclusionType.hospitalManyVagaZero
+                                  ConclusionType.hospitalVagaZero
                           ? const Color(0xFFEBC78E)
                           : const Color(0xFF98CCDC),
                   borderRadius: BorderRadius.circular(10),
@@ -101,9 +99,7 @@ class MRConclusionView extends StatelessWidget {
                   alignment: Alignment.center,
                   child: Text(
                     occurrence.conclusionType ==
-                                ConclusionType.hospitalOnlyVagaZero ||
-                            occurrence.conclusionType ==
-                                ConclusionType.hospitalManyVagaZero
+                                ConclusionType.hospitalVagaZero
                         ? "Vaga zero"
                         : "Vaga comum",
                     textAlign: TextAlign.center,
