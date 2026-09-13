@@ -1,3 +1,4 @@
+import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStatusComponent.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
@@ -34,33 +35,12 @@ class InRouteView extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Status da ambulância",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                  Padding(padding: const EdgeInsets.only(bottom: 8)),
-                  Text(
-                    "Em deslocamento até emergência",
-                    style: TextStyle(
-                      color: const Color(0xFF356ABE),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
+            AmbulanceStatusComponent(),
             Padding(padding: const EdgeInsets.only(bottom: 20)),
-
             Center(
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.91,
-                  height: MediaQuery.of(context).size.height * 0.77,
+                  height: MediaQuery.of(context).size.height * 0.79,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
@@ -116,10 +96,10 @@ class InRouteView extends StatelessWidget {
                           backgroundColor: Color(0xFF2D418C),
                           foregroundColor: Colors.white,
                           onPressed: () {
+                            ambulanceVM.setAvailability(AmbulanceStatus.triage);
                             Navigator.of(
                               context,
                             ).pushReplacementNamed('/PerformingTriageView');
-                            ambulanceVM.setAvailability(AmbulanceStatus.triage);
                           },
                         ),
                       ],
