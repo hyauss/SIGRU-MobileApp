@@ -3,6 +3,7 @@ import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStat
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
+import 'package:ambulance_monitor_app/view/DoesHospitalHaveBedView.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart';
 import 'package:ambulance_monitor_app/view/components/TitleAndTextComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
@@ -23,7 +24,7 @@ class _TelaIncialInHospitalRouteViewState
   @override
   Widget build(BuildContext context) {
     final CRUVM = context.watch<CRUViewModel>();
-    final ambulanceVM = context.read<AmbulanceViewModel>();
+    final ambulanceVM = context.watch<AmbulanceViewModel>();
     final occurrence = CRUVM.loadOcorrence();
     final selectedPacients =
         occurrence.victims.where((pacient) => pacient.needsHospital).toList();
@@ -54,7 +55,7 @@ class _TelaIncialInHospitalRouteViewState
             Center(
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.88,
-                height: MediaQuery.of(context).size.height * 0.80,
+                height: MediaQuery.of(context).size.height * 0.79,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
@@ -148,12 +149,14 @@ class _TelaIncialInHospitalRouteViewState
                               context,
                             ).pushNamed('/CaseHandoverView');
                           } else {
-                            ambulanceVM.setAvailability(
-                              AmbulanceStatus.awaitinHospitalBed,
-                            );
-                            Navigator.of(
-                              context,
-                            ).pushNamed('/AwaitinHospitalBedView');
+                            showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) {
+                              return DoesHospitalHaveBedView();
+                            },
+                          );
                           }
                         },
                       ),
