@@ -81,7 +81,7 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
                         width: 221,
                         height: 148,
                       ),
-
+                      SizedBox(height: 10,),
                       SizedBox(
                         width: 221,
                         child: Text(
