@@ -1,3 +1,4 @@
+import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStatusComponent.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/NewEmergencyView.dart';
@@ -38,13 +39,30 @@ class _TelaincialviewState extends State<Telaincialview> {
             );
         }
       }
+      switch (disponivel) {
+        case AmbulanceStatus.inRoute:
+        Navigator.of(context).pushReplacementNamed('/InRouteView');
+        case AmbulanceStatus.awaitinHospitalBed:
+        Navigator.of(context).pushReplacementNamed('/AwaitingHospitalBedView');
+        case AmbulanceStatus.awaitingMedicalReguladtor:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
+        case AmbulanceStatus.caseHandover:
+        Navigator.of(context).pushReplacementNamed('/CaseHandoverView');
+        case AmbulanceStatus.inHospitalRoute:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialInHospitalRouteView');
+        case AmbulanceStatus.localTreatment:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
+        case AmbulanceStatus.replenishingMaterials:
+        Navigator.of(context).pushReplacementNamed('/ReplenishingMaterialsView');
+        case AmbulanceStatus.triage:
+        Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
+        default:
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final disponivel = ambulanceVM.getAvailability();
     return Scaffold(
       backgroundColor: const Color(0xFFE2E1E1),
       appBar: AppBar(
@@ -64,45 +82,13 @@ class _TelaincialviewState extends State<Telaincialview> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Status da ambulância",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-                Padding(padding: const EdgeInsets.only(bottom: 8)),
-                Text(
-                  switch (disponivel) {
-                    AmbulanceStatus.available => "Disponível",
-                    AmbulanceStatus.notAvailable => "Indisponível",
-                    AmbulanceStatus.inRoute => "Em deslocamento até emergência",
-                    AmbulanceStatus.triage => "Realizando triagem",
-                    AmbulanceStatus.awaitingMedicalReguladtor => "Aguardando instruções do Médico Regulador",
-                  },
-                  style: TextStyle(
-                    color: switch (disponivel) {
-                      AmbulanceStatus.available => const Color(0xFF3C6C1E),
-                      AmbulanceStatus.notAvailable => Colors.red,
-                      AmbulanceStatus.inRoute => const Color(0xFF356ABE),
-                      AmbulanceStatus.triage => const Color(0xFF9E35BE),
-                      AmbulanceStatus.awaitingMedicalReguladtor => const Color(0xFFBE8E35),
-                    },
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
+          AmbulanceStatusComponent(),
           Padding(padding: const EdgeInsets.only(bottom: 20)),
 
           Center(
             child: Container(
               width: MediaQuery.of(context).size.width * 0.88,
-              height: MediaQuery.of(context).size.height * 0.75,
+              height: MediaQuery.of(context).size.height * 0.77,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(30),
@@ -115,6 +101,18 @@ class _TelaincialviewState extends State<Telaincialview> {
                       'assets/imagens/broadcast.png',
                       width: 221,
                       height: 148,
+                    ),
+                    SizedBox(height: 10,),
+                    SizedBox(
+                      width: 221,
+                      child: Text(
+                        'Aguardando nova emergência',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ],
                 ),

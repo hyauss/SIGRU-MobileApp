@@ -83,7 +83,11 @@ flutter:
   - assets/imagens/samu-seeklogo-without-text.png
   - assets/imagens/broadcast.png
   - assets/sounds/beep.mp3
-
+  - assets/imagens/medical-kit.png
+  - assets/imagens/clock-dashed-half.png
+  - assets/imagens/refresh-ccw-filled.png
+  - assets/imagens/arrow-left-right-filled.png
+  
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

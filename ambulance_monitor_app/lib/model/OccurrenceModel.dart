@@ -4,20 +4,31 @@ enum OccurrenceType {
   NEW,
   ONGOING,
 }
+enum ConclusionType{
+  hospitalVagaZero("Transporte imediato"),
+  hospitalVagaNormal("Transporte imediato"),
+  inPlace("Tratamento no local");
+  
+  final String label;
 
+  const ConclusionType(this.label);
+}
 class OccurrenceModel {
   final String id;
   final OccurrenceType occurrenceType;
   final DateTime timeOfOccurrence;
   final String address;
-  int numberOfVictims;
+  final int numberOfVictims;
   final String emergencyMotive;
   final String emergencyNature;
   final String observations;
   List<PatientModel> victims;
+  ConclusionType? conclusionType;
+  String? hospital;
+  String? hospitalLocation;
 
   OccurrenceModel({
-    required this.id,
+   required this.id,
     required this.occurrenceType,
     required this.timeOfOccurrence,
     required this.address,
@@ -26,5 +37,8 @@ class OccurrenceModel {
     required this.emergencyMotive,
     required this.emergencyNature,
     required this.observations,
+    this.conclusionType,
+    this.hospital,
+    this.hospitalLocation,
   });
 }

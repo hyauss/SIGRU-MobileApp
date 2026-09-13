@@ -193,13 +193,13 @@ class _PatientcardState extends State<Patientcard> {
           child: GestureDetector(
             onLongPress: () {
               showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: false,
-                          backgroundColor: Colors.transparent,
-                          builder: (context) {
-                            return DeletePacientConfirmationView(patient: patient);
-                          },
-                        );
+                context: context,
+                isScrollControlled: false,
+                backgroundColor: Colors.transparent,
+                builder: (context) {
+                  return DeletePacientConfirmationView(patient: patient);
+                },
+              );
             },
             child: TextButton.icon(
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
@@ -530,7 +530,7 @@ class _PatientcardState extends State<Patientcard> {
 
         TextfFieldComponent(
           label: "Horário da última refeição",
-          hintText:  "_ _ : _ _",
+          hintText: "_ _ : _ _",
           controller: lastMealTimeController,
           onChanged: (value) {
             patient.lastMealTime = value;

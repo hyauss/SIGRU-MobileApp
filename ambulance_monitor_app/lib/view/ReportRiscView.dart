@@ -79,7 +79,7 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
               child: Column(
                 children: [
                   ButtomOneComponent(
-                    text: "Enviar",
+                    text: "Enviar relato",
                     backgroundColor: Color(0xFFAA2527),
                     foregroundColor: Colors.white,
                     onPressed: () {

@@ -25,4 +25,8 @@ class CRUViewModel extends ChangeNotifier {
     occurrence.victims.remove(patient);
     notifyListeners();
   }
+
+  void notifyPatientChanged() {
+    notifyListeners();
+  }
 }

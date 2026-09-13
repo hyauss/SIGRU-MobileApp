@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
+import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/service/BuildInfoCardService.dart';
 import 'package:ambulance_monitor_app/service/ColetaEenviaDadosService.dart';
 import 'package:flutter/material.dart';
@@ -44,57 +46,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
 
   @override
   Widget build(BuildContext context) {
-    final args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, String>?;
-    rg = args?['rg'] ?? "Não informado";
-    placa = args?['placa'] ?? "Não informado";
-
     return Scaffold(
-      drawer: Drawer(
-        child: Column(
-          children: [
-            UserAccountsDrawerHeader(
-              currentAccountPicture: ClipRRect(
-                borderRadius: BorderRadius.circular(40),
-                child: Image.asset("assets/imagens/ambulancia2_icon.png"),
-              ),
-              accountName: Text(rg),
-              accountEmail: Text(placa),
-            ),
-            ListTile(
-              leading: Icon(Icons.home),
-              title: Text('Home'),
-              onTap: () {
-                Navigator.of(
-                  context,
-                ).pushNamed('/home', arguments: {'rg': rg, 'placa': placa});
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.bluetooth),
-              title: Text('Bluetooth'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/bluetooth');
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.medical_information_outlined),
-              title: Text('Vítima'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/vitima');
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.logout),
-              title: Text('Logout'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/');
-              },
-            ),
-          ],
-        ),
-      ),
-      appBar: AppBar(title: Text('Painel da Ambulância'), centerTitle: true),
+      backgroundColor: const Color(0xFFE2E1E1),
+      drawer: AppDrawer(),
+      appBar: AppBar(title: Text('Dados da ambulância'), centerTitle: true, backgroundColor: const Color(0xFFE2E1E1)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListView(
@@ -106,7 +61,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               elevation: 4,
               child: ListTile(
                 leading: Icon(Icons.location_on, color: Colors.red),
-                title: Text('Localização'),
+                title: Text('Localização',  style: TextDesignSystem.title),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -117,7 +72,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
                     SizedBox(height: 5),
                     Text(
                       'Endereço:',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextDesignSystem.title
                     ),
                     Text(endereco ?? 'Carregando...'),
                   ],

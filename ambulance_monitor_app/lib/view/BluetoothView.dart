@@ -1,4 +1,3 @@
-
 import 'package:ambulance_monitor_app/service/BluetoothService.dart';
 import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +12,8 @@ class BluetoothView extends StatefulWidget {
 
 class _BluetoothViewState extends State<BluetoothView> {
   final BluetoothService _bluetoothService = BluetoothService();
+  final ExpansionTileController _expansionController =
+      ExpansionTileController();
 
   List<BluetoothDevice> _devices = [];
   BluetoothDevice? _selectedDevice;
@@ -98,29 +99,74 @@ class _BluetoothViewState extends State<BluetoothView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Monitor Bluetooth')),
+      appBar: AppBar(
+        title: const Text('Configurações Bluetooth'),
+        backgroundColor: const Color(0xFFE2E1E1),
+      ),
+      backgroundColor: const Color(0xFFE2E1E1),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              DropdownButton<BluetoothDevice>(
-                value: _selectedDevice,
-                hint: const Text('Selecione um dispositivo'),
-                items:
-                    _devices
-                        .map(
-                          (device) => DropdownMenuItem(
-                            value: device,
-                            child: Text(device.name ?? device.address),
-                          ),
-                        )
-                        .toList(),
-                onChanged: (device) {
-                  setState(() {
-                    _selectedDevice = device;
-                  });
-                },
+              ExpansionTile(
+                controller: _expansionController,
+
+                title: Text(
+                  _selectedDevice?.name ??
+                      _selectedDevice?.address ??
+                      'Selecione um dispositivo',
+                ),
+
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: const BorderSide(),
+                ),
+
+                collapsedShape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: const BorderSide(),
+                ),
+
+                children: [
+                  SizedBox(
+                    height: 400,
+                    child: ListView.builder(
+                      itemCount: _devices.length,
+                      itemBuilder: (context, index) {
+                        final device = _devices[index];
+
+                        return Column(
+                          children: [
+                            RadioListTile<BluetoothDevice>(
+                              value: device,
+                              groupValue: _selectedDevice,
+                              title: Text(
+                                device.name ?? 'Dispositivo desconhecido',
+                              ),
+                              subtitle: Text(device.address),
+                              secondary: const Icon(Icons.bluetooth),
+
+                              onChanged: (BluetoothDevice? value) {
+                                setState(() {
+                                  _selectedDevice = value;
+                                });
+
+                                _expansionController.collapse();
+                              },
+                            ),
+
+                            // if (index < _devices.length - 1)
+                            //   const Padding(
+                            //     padding: EdgeInsets.symmetric(horizontal: 16),
+                            //     child: Divider(height: 1),
+                            //   ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Column(
@@ -130,7 +176,7 @@ class _BluetoothViewState extends State<BluetoothView> {
                     onPressed: _connectAndFetchData,
                     child: const Text('Conectar e Ler Dados'),
                   ),
-                
+
                   const SizedBox(height: 8),
                   ElevatedButton(
                     onPressed: _discoverDevices,
@@ -146,20 +192,22 @@ class _BluetoothViewState extends State<BluetoothView> {
                   const SizedBox(height: 16),
                 ],
               ),
-              Text(_status),
-              const SizedBox(height: 16),
-              if (_obdData != null)
-                Expanded(
-                  child: ListView(
-                    children:
-                        _obdData!.entries.map((entry) {
-                          return ListTile(
-                            title: Text(entry.key),
-                            subtitle: Text('${entry.value}'),
-                          );
-                        }).toList(),
-                  ),
-                ),
+              
+              Expanded(child: SingleChildScrollView(child: Text(_status))),
+
+              // const SizedBox(height: 16),
+              // if (_obdData != null)
+              //   Expanded(
+              //     child: ListView(
+              //       children:
+              //           _obdData!.entries.map((entry) {
+              //             return ListTile(
+              //               title: Text(entry.key),
+              //               subtitle: Text('${entry.value}'),
+              //             );
+              //           }).toList(),
+              //     ),
+              //   ),
             ],
           ),
         ),
