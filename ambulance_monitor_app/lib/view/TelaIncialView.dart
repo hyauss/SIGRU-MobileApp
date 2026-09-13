@@ -39,8 +39,24 @@ class _TelaincialviewState extends State<Telaincialview> {
             );
         }
       }
-      if(disponivel == AmbulanceStatus.inRoute){
+      switch (disponivel) {
+        case AmbulanceStatus.inRoute:
         Navigator.of(context).pushReplacementNamed('/InRouteView');
+        case AmbulanceStatus.awaitinHospitalBed:
+        Navigator.of(context).pushReplacementNamed('/AwaitingHospitalBedView');
+        case AmbulanceStatus.awaitingMedicalReguladtor:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
+        case AmbulanceStatus.caseHandover:
+        Navigator.of(context).pushReplacementNamed('/CaseHandoverView');
+        case AmbulanceStatus.inHospitalRoute:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialInHospitalRouteView');
+        case AmbulanceStatus.localTreatment:
+        Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
+        case AmbulanceStatus.replenishingMaterials:
+        Navigator.of(context).pushReplacementNamed('/ReplenishingMaterialsView');
+        case AmbulanceStatus.triage:
+        Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
+        default:
       }
     });
   }
@@ -72,7 +88,7 @@ class _TelaincialviewState extends State<Telaincialview> {
           Center(
             child: Container(
               width: MediaQuery.of(context).size.width * 0.88,
-              height: MediaQuery.of(context).size.height * 0.75,
+              height: MediaQuery.of(context).size.height * 0.77,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(30),
@@ -86,7 +102,7 @@ class _TelaincialviewState extends State<Telaincialview> {
                       width: 221,
                       height: 148,
                     ),
-                    
+                    SizedBox(height: 10,),
                     SizedBox(
                       width: 221,
                       child: Text(
