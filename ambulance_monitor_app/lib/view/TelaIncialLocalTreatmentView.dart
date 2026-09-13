@@ -50,7 +50,7 @@ class _TelaIncialLocalTreatmentViewState extends State<TelaIncialLocalTreatmentV
             Center(
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.88,
-                height: MediaQuery.of(context).size.height * 0.75,
+                height: MediaQuery.of(context).size.height * 0.79,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
@@ -64,7 +64,6 @@ class _TelaIncialLocalTreatmentViewState extends State<TelaIncialLocalTreatmentV
                         width: 221,
                         height: 148,
                       ),
-      
                       SizedBox(
                         width: 221,
                         child: Text(
