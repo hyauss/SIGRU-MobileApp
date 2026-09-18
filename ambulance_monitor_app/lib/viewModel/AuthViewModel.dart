@@ -28,7 +28,7 @@ class AuthViewModel extends ChangeNotifier {
 
       // 🔐 salva o token com segurança
       await SecureStorage.saveToken(response.token);
-      loadUserFromStorage();
+      await loadUserFromStorage();
     } catch (e) {
       error = e.toString();
     } finally {
