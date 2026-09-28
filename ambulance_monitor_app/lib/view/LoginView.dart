@@ -1,6 +1,7 @@
 //Passar nome do Socorrista (resposavel) e placa da ambulancia
 
 import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +23,7 @@ class _LoginViewState extends State<LoginView> {
   Widget _body() {
 
     final authVM = context.watch<AuthViewModel>();
-
+    final CRUVM = context.watch<CRUViewModel>();
     return SingleChildScrollView(
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -135,8 +136,10 @@ class _LoginViewState extends State<LoginView> {
                       return;
                     }
 
-                    await authVM.login(cpf, senha);
+                    await authVM.login(cpf, senha, placa);
                     if (authVM.error == null) {
+                      //TODO PEGAR ID
+                      CRUVM.loadOccurrence(placa);
                       Navigator.of(context).pushReplacementNamed(
                         '/home',
                         // arguments: {'cpf': cpf, 'placa': placa},
