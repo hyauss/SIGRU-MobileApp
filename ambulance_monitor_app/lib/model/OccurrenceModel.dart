@@ -41,4 +41,29 @@ class OccurrenceModel {
     this.hospital,
     this.hospitalLocation,
   });
+
+  factory OccurrenceModel.fromJson(Map<String, dynamic> json) {
+    return OccurrenceModel(
+      id: json['id'],
+      occurrenceType: OccurrenceType.values.byName(
+        json['occurrenceType'],
+      ),
+      timeOfOccurrence: DateTime.parse(
+        json['timeOfOccurrence'],
+      ),
+      address: json['address'],
+      numberOfVictims: json['numberOfVictims'],
+      emergencyMotive: json['emergencyMotive'],
+      emergencyNature: json['emergencyNature'],
+      observations: json['observations'],
+      victims: (json['victims'] as List)
+          .map((victim) => PatientModel.fromJson(victim))
+          .toList(),
+      conclusionType: json['conclusionType'] != null
+          ? ConclusionType.values.byName(json['conclusionType'])
+          : null,
+      hospital: json['hospital'],
+      hospitalLocation: json['hospitalLocation'],
+    );
+  }
 }

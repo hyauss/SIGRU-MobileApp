@@ -153,6 +153,119 @@ class PatientModel {
   String? otherInformation;
   bool needsHospital = false;
 
-  PatientModel({required this.id, this.name, this.age, this.dateOfBirth, this.bloodType, this.biologicalSex, this.documentNumber, this.ethnicity, this.mainComplaint, this.eventSituation,
-  this.pacientLocWhenFound, this.needsHospital = false});
+  PatientModel({
+  required this.id,
+  this.name,
+  this.age,
+  this.dateOfBirth,
+  this.bloodType,
+  this.biologicalSex,
+  this.documentType,
+  this.documentNumber,
+  this.ethnicity,
+  this.mainComplaint,
+  this.eventSituation,
+  this.pacientLocWhenFound,
+  this.pacientClothesWhenFound,
+  this.riscClassification,
+  this.isBleeding,
+  this.eyeOpening,
+  this.verbalResponse,
+  this.motorResponse,
+  this.pupillaryReactivity,
+  this.bloodPressureMmHg,
+  this.pulsePressureMmHg,
+  this.heartRateBpm,
+  this.respiratoryRateMrm,
+  this.capillaryBloodGlucoseMgDL,
+  this.pulseOximetryPercent,
+  this.temperatureC,
+  this.preExistingConditions,
+  this.dailyMedications,
+  this.allergies,
+  this.undergoingTreatment,
+  this.lastMealTime,
+  this.pregnant,
+  this.otherInformation,
+  this.needsHospital = false,
+});
+
+  factory PatientModel.fromJson(Map<String, dynamic> json) {
+  return PatientModel(
+    id: json['id'],
+    name: json['name'],
+    age: json['age'],
+
+    dateOfBirth: json['dateOfBirth'] != null
+        ? DateTime.parse(json['dateOfBirth'])
+        : null,
+
+    bloodType: json['bloodType'] != null
+        ? BloodType.values.byName(json['bloodType'])
+        : null,
+
+    biologicalSex: json['biologicalSex'] != null
+        ? BiologicalSex.values.byName(json['biologicalSex'])
+        : null,
+
+    documentType: json['documentType'] != null
+        ? DocumentType.values.byName(json['documentType'])
+        : null,
+
+    documentNumber: json['documentNumber'],
+
+    ethnicity: json['ethnicity'] != null
+        ? Ethnicity.values.byName(json['ethnicity'])
+        : null,
+
+    mainComplaint: json['mainComplaint'],
+    eventSituation: json['eventSituation'],
+    pacientLocWhenFound: json['pacientLocWhenFound'],
+    pacientClothesWhenFound: json['pacientClothesWhenFound'],
+
+    riscClassification: json['riscClassification'] != null
+        ? RiscClassification.values.byName(json['riscClassification'])
+        : null,
+
+    isBleeding: json['isBleeding'],
+
+    eyeOpening: json['eyeOpening'] != null
+        ? EyeOpening.values.byName(json['eyeOpening'])
+        : null,
+
+    verbalResponse: json['verbalResponse'] != null
+        ? VerbalResponse.values.byName(json['verbalResponse'])
+        : null,
+
+    motorResponse: json['motorResponse'] != null
+        ? MotorResponse.values.byName(json['motorResponse'])
+        : null,
+
+    pupillaryReactivity: json['pupillaryReactivity'] != null
+        ? PupillaryReactivity.values.byName(json['pupillaryReactivity'])
+        : null,
+
+    bloodPressureMmHg: json['bloodPressureMmHg'],
+    pulsePressureMmHg: json['pulsePressureMmHg'],
+    heartRateBpm: json['heartRateBpm'],
+    respiratoryRateMrm: json['respiratoryRateMrm'],
+    capillaryBloodGlucoseMgDL: json['capillaryBloodGlucoseMgDL'],
+    pulseOximetryPercent: json['pulseOximetryPercent'],
+    temperatureC: json['temperatureC'],
+
+    preExistingConditions: json['preExistingConditions'],
+    dailyMedications: json['dailyMedications'],
+    allergies: json['allergies'],
+    undergoingTreatment: json['undergoingTreatment'],
+    lastMealTime: json['lastMealTime'],
+
+    pregnant: json['pregnant'] != null
+        ? Pregnant.values.byName(json['pregnant'])
+        : null,
+
+    otherInformation: json['otherInformation'],
+
+    needsHospital: json['needsHospital'] ?? false,
+  );
+}
 }
