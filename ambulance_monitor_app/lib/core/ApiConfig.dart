@@ -1,3 +1,4 @@
-class ApiConfig {
-  static const String baseUrl = 'http://192.168.15.5:8080';
-}
+  class ApiConfig {
+    static const String baseUrl = 'http://192.168.15.12:8080';
+    static const String wsUrl = 'ws://192.168.15.12:8080';
+  }

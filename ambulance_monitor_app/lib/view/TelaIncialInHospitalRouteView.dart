@@ -25,9 +25,11 @@ class _TelaIncialInHospitalRouteViewState
   Widget build(BuildContext context) {
     final CRUVM = context.watch<CRUViewModel>();
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final occurrence = CRUVM.loadOcorrence();
-    final selectedPacients =
-        occurrence.victims.where((pacient) => pacient.needsHospital).toList();
+    final occurrence = CRUVM.occurrence;
+    if (occurrence == null) {
+    return const SizedBox.shrink();
+    }
+    final selectedPacients = occurrence.victims.where((pacient) => pacient.needsHospital).toList();
     return PopScope(
       canPop: false,
       child: Scaffold(

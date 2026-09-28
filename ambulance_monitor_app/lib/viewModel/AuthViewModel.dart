@@ -16,13 +16,13 @@ class AuthViewModel extends ChangeNotifier {
 
   AuthViewModel(this._loginService, this._tokenService);
 
-  Future<void> login(String cpf, String senha) async {
+  Future<void> login(String cpf, String senha, String placa) async {
     isLoading = true;
     error = null;
     notifyListeners();
 
     try {
-      final response = await _loginService.login(cpf,senha);
+      final response = await _loginService.login(cpf,senha, placa);
 
       loginResponse = response;
 

@@ -32,7 +32,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     final CRUVM = context.watch<CRUViewModel>();
-    final occurrence = CRUVM.loadOcorrence();
+    final occurrence = CRUVM.occurrence;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -115,6 +115,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
+                                  if (occurrence != null)
                                   ListView.builder(
                                     shrinkWrap: true,
                                     physics: const NeverScrollableScrollPhysics(),

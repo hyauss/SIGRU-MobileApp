@@ -27,7 +27,7 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     final CRUVM = context.watch<CRUViewModel>();
-    final occurrence = CRUVM.loadOcorrence();
+    final occurrence = CRUVM.occurrence;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -63,6 +63,7 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
               ),
             ),
             Padding(padding: const EdgeInsets.only(bottom: 20)),
+            if (occurrence != null)
             Expanded(
               child: Center(
                 child: Padding(
