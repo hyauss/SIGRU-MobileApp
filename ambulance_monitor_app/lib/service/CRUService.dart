@@ -1,9 +1,28 @@
+import 'dart:convert';
+
+import 'package:ambulance_monitor_app/core/ApiConfig.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
-import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 class CRUService {
-  var occurence = OccurrenceModel(conclusionType: ConclusionType.hospitalVagaNormal,hospital: "asdasdas",hospitalLocation: "Rua Exemplo, número 123, Bairro, Cidade, Estado - 12345-789",id: "123131", occurrenceType: OccurrenceType.ONGOING, timeOfOccurrence: DateTime.now(), address: "asdsdsadas", numberOfVictims: 2, victims: [PatientModel(name: "Pedro",id: "1",needsHospital: true),PatientModel(name: "Alan",id: "2",needsHospital: true)], emergencyMotive: "asdad", emergencyNature: "asdsadas", observations: "lalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalala");
-  getOccurrence() {
-    return occurence;
+  WebSocketChannel? _channel;
+
+  Stream<OccurrenceModel> connect(String ambulanceId) {
+    _channel = WebSocketChannel.connect(
+      Uri.parse(
+        '${ApiConfig.wsUrl}/ws/ambulance/$ambulanceId',
+      ),
+    );
+
+    return _channel!.stream.map((message) {
+      final json = jsonDecode(message);
+
+      return OccurrenceModel.fromJson(json);
+    });
+  }
+
+  void disconnect() {
+    _channel?.sink.close();
+    _channel = null;
   }
 }
