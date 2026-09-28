@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
-        initialRoute: '/home',
+        initialRoute: '/',
         routes: {
           '/': (context) => LoginView(),
           '/home': (context) => Telaincialview(),
