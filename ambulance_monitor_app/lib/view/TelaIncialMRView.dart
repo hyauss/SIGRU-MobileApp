@@ -23,7 +23,8 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
       final CRUVM = context.read<CRUViewModel>();
       final ambulanceVM = context.read<AmbulanceViewModel>();
       final disponivel = ambulanceVM.getAvailability();
-      final occurrence = CRUVM.loadOcorrence();
+      final occurrence = CRUVM.occurrence;
+      if(occurrence != null){
       if (occurrence.conclusionType != null &&
           disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
         showModalBottomSheet(
@@ -35,6 +36,7 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
           },
         );
       }
+    }
     });
   }
 

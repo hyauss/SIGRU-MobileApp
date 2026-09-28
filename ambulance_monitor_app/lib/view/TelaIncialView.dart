@@ -16,49 +16,113 @@ class Telaincialview extends StatefulWidget {
 }
 
 class _TelaincialviewState extends State<Telaincialview> {
+  final AudioPlayer _audioPlayer = AudioPlayer();
+
+  String? _lastHandledOccurrenceId;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final CRUVM = context.read<CRUViewModel>();
-      final ambulanceVM = context.read<AmbulanceViewModel>();
-      final disponivel = ambulanceVM.getAvailability();
-      final occurrence = CRUVM.loadOcorrence();
-      final audioPlayer = AudioPlayer();
-      if (occurrence != null && disponivel == AmbulanceStatus.available) {
-        await audioPlayer.play(AssetSource('sounds/beep.mp3'));
-        switch (occurrence.occurrenceType) {
-          default:
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) {
-                return NewEmergencyView(occurrence: occurrence);
-              },
-            );
-        }
-      }
-      switch (disponivel) {
-        case AmbulanceStatus.inRoute:
-        Navigator.of(context).pushReplacementNamed('/InRouteView');
-        case AmbulanceStatus.awaitinHospitalBed:
-        Navigator.of(context).pushReplacementNamed('/AwaitingHospitalBedView');
-        case AmbulanceStatus.awaitingMedicalReguladtor:
-        Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
-        case AmbulanceStatus.caseHandover:
-        Navigator.of(context).pushReplacementNamed('/CaseHandoverView');
-        case AmbulanceStatus.inHospitalRoute:
-        Navigator.of(context).pushReplacementNamed('/TelaIncialInHospitalRouteView');
-        case AmbulanceStatus.localTreatment:
-        Navigator.of(context).pushReplacementNamed('/TelaIncialLocalTreatmentView');
-        case AmbulanceStatus.replenishingMaterials:
-        Navigator.of(context).pushReplacementNamed('/ReplenishingMaterialsView');
-        case AmbulanceStatus.triage:
-        Navigator.of(context).pushReplacementNamed('/PerformingTriageView');
-        default:
-      }
+
+    final cruVM = context.read<CRUViewModel>();
+
+    cruVM.addListener(_onOccurrenceChanged);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onOccurrenceChanged();
+      _checkAmbulanceStatus();
     });
+  }
+
+  void _onOccurrenceChanged() {
+    if (!mounted) return;
+
+    final cruVM = context.read<CRUViewModel>();
+    final ambulanceVM = context.read<AmbulanceViewModel>();
+
+    final occurrence = cruVM.occurrence;
+    final disponivel = ambulanceVM.getAvailability();
+
+    if (occurrence == null) return;
+
+    if (disponivel != AmbulanceStatus.available) return;
+
+    // Evita abrir a mesma ocorrência várias vezes
+    if (_lastHandledOccurrenceId == occurrence.id) return;
+
+    _lastHandledOccurrenceId = occurrence.id;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+
+      await _audioPlayer.play(
+        AssetSource('sounds/beep.mp3'),
+      );
+
+      if (!mounted) return;
+
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) {
+          return NewEmergencyView(
+            occurrence: occurrence,
+          );
+        },
+      );
+    });
+  }
+
+  void _checkAmbulanceStatus() {
+    if (!mounted) return;
+
+    final ambulanceVM = context.read<AmbulanceViewModel>();
+    final disponivel = ambulanceVM.getAvailability();
+
+    switch (disponivel) {
+      case AmbulanceStatus.inRoute:
+        Navigator.of(context).pushReplacementNamed('/InRouteView');
+
+      case AmbulanceStatus.awaitinHospitalBed:
+        Navigator.of(context)
+            .pushReplacementNamed('/AwaitingHospitalBedView');
+
+      case AmbulanceStatus.awaitingMedicalReguladtor:
+        Navigator.of(context)
+            .pushReplacementNamed('/TelaIncialMRView');
+
+      case AmbulanceStatus.caseHandover:
+        Navigator.of(context)
+            .pushReplacementNamed('/CaseHandoverView');
+
+      case AmbulanceStatus.inHospitalRoute:
+        Navigator.of(context)
+            .pushReplacementNamed('/TelaIncialInHospitalRouteView');
+
+      case AmbulanceStatus.localTreatment:
+        Navigator.of(context)
+            .pushReplacementNamed('/TelaIncialLocalTreatmentView');
+
+      case AmbulanceStatus.replenishingMaterials:
+        Navigator.of(context)
+            .pushReplacementNamed('/ReplenishingMaterialsView');
+
+      case AmbulanceStatus.triage:
+        Navigator.of(context)
+            .pushReplacementNamed('/PerformingTriageView');
+
+      default:
+        break;
+    }
+  }
+
+  @override
+  void dispose() {
+    context.read<CRUViewModel>().removeListener(_onOccurrenceChanged);
+    _audioPlayer.dispose();
+
+    super.dispose();
   }
 
   @override

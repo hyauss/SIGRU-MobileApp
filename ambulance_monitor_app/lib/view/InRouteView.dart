@@ -12,7 +12,7 @@ class InRouteView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final CRUVM = context.read<CRUViewModel>();
-    final occurrence = CRUVM.loadOcorrence();
+    final occurrence = CRUVM.occurrence;
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     return PopScope(
       canPop: false,
@@ -49,6 +49,7 @@ class InRouteView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
+                        if (occurrence != null)
                         Expanded(
                           child: SingleChildScrollView(
                             padding: const EdgeInsets.all(16),
