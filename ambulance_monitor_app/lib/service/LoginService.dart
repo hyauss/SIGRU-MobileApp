@@ -8,6 +8,7 @@ class LoginService {
   Future<LoginResponseModel> login(
     String cpf,
     String senha,
+    String placa,
   ) async {
     // Codifique a string para evitar problemas com caracteres especiais na URL
 
@@ -20,7 +21,7 @@ class LoginService {
         headers: {
           'Content-Type': 'application/json', // Cabeçalho opcional
         },
-        body: jsonEncode({'senha': senha, 'CPF': cpf}),
+        body: jsonEncode({'senha': senha, 'CPF': cpf, 'placa': placa}),
       );
 
       // Verifique a resposta do servidor
