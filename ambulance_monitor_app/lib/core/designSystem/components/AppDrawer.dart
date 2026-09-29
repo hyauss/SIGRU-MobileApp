@@ -67,10 +67,12 @@ class AppDrawer extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.logout),
               title: Text('Desconectar'),
-              onTap: () {
+              onTap: () async {
                 CRUVM.disconnect();
-                authVM.logout();
-                Navigator.of(context).pushReplacementNamed('/');
+                await authVM.logout();
+                if (context.mounted) {
+                  Navigator.of(context).pushReplacementNamed('/');
+                }
               },
             ),
           ],
