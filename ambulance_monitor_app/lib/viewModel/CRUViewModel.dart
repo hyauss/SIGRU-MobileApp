@@ -43,4 +43,8 @@ class CRUViewModel extends ChangeNotifier {
   void notifyPatientChanged() {
     notifyListeners();
   }
+
+  void disconnect(){
+    cruService.disconnect();
+  }
 }
