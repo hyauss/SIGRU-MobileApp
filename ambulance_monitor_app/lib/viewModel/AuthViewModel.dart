@@ -57,6 +57,7 @@ class AuthViewModel extends ChangeNotifier {
   /// 🚪 logout
   Future<void> logout() async {
     await SecureStorage.deleteToken();
+    user = null;
     loginResponse = null;
     notifyListeners();
   }

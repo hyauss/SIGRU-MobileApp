@@ -1,5 +1,7 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +11,8 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final CRUVM = context.watch<CRUViewModel>();
+    final authVM = context.watch<AuthViewModel>();
     return Drawer(
       //padding
       child: SafeArea(
@@ -63,8 +67,12 @@ class AppDrawer extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.logout),
               title: Text('Desconectar'),
-              onTap: () {
-                Navigator.of(context).pushReplacementNamed('/');
+              onTap: () async {
+                CRUVM.disconnect();
+                await authVM.logout();
+                if (context.mounted) {
+                  Navigator.of(context).pushReplacementNamed('/');
+                }
               },
             ),
           ],

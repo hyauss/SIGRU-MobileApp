@@ -138,7 +138,6 @@ class _LoginViewState extends State<LoginView> {
 
                     await authVM.login(cpf, senha, placa);
                     if (authVM.error == null) {
-                      //TODO PEGAR ID
                       CRUVM.loadOccurrence(placa);
                       Navigator.of(context).pushReplacementNamed(
                         '/home',

@@ -12,14 +12,14 @@ class CRUViewModel extends ChangeNotifier {
 
   CRUViewModel(this.cruService);
 
-  void loadOccurrence(String ambulanceId) {
-    _occurrenceSubscription = cruService.connect(ambulanceId).listen((
-      newOccurrence,
-    ) {
-      occurrence = newOccurrence;
-      notifyListeners();
-    });
-  }
+Future<void> loadOccurrence(String ambulancePlate) async {
+  final stream = await cruService.connect(ambulancePlate);
+
+  _occurrenceSubscription = stream.listen((newOccurrence) {
+    occurrence = newOccurrence;
+    notifyListeners();
+  });
+}
 
   void addPatient(PatientModel patient) {
     if (occurrence == null) {
@@ -41,6 +41,14 @@ class CRUViewModel extends ChangeNotifier {
   }
 
   void notifyPatientChanged() {
+    notifyListeners();
+  }
+
+  void disconnect(){
+    _occurrenceSubscription?.cancel();
+    _occurrenceSubscription = null;
+    cruService.disconnect();
+    occurrence = null;
     notifyListeners();
   }
 }
