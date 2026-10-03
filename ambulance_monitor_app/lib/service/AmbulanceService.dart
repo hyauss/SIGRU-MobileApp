@@ -15,23 +15,22 @@ class AmbulanceService {
   }
 
   Future<void> setAvailability(AmbulanceStatus availability) async {
-    ambulancemodel.isAvalible = availability;
-
-    final url = Uri.parse('${ApiConfig.baseUrl}/ambulance/update');
+    final url = Uri.parse('${ApiConfig.baseUrl}/ambulance/patch');
 
     final token = await SecureStorage.getToken();
 
     try {
-      final response = await http.put(
+      final response = await http.patch(
         url,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({'availability': availability.name}),
+        body: jsonEncode({'status': availability.name}),
       );
 
       if (response.statusCode == 200) {
+        ambulancemodel.isAvalible = availability;
         return;
       }
 

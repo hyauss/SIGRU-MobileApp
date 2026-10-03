@@ -11,6 +11,11 @@ class TokenService {
     );
   }
 
+  String ambulanceTokenfromToken(String token) {
+    final decoded = JwtDecoder.decode(token);
+    return decoded['ambulancePlate'];
+  }
+
   bool isExpired(String token) {
     return JwtDecoder.isExpired(token);
   }

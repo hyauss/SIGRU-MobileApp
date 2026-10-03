@@ -82,9 +82,18 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
                     text: "Enviar",
                     backgroundColor: Color(0xFFAA2527),
                     foregroundColor: Colors.white,
-                    onPressed: () {
-                      ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
-                      Navigator.of(context).pop(true);
+                    onPressed: () async {
+                      try {
+                        await ambulanceVM.setAvailability(
+                          AmbulanceStatus.notAvailable,
+                        );
+
+                        if (!mounted) return;
+
+                        Navigator.of(context).pop(true);
+                      } catch (e) {
+                        print(e);
+                      }
                     },
                   ),
 
