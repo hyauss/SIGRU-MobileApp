@@ -51,4 +51,9 @@ Future<void> loadOccurrence(String ambulancePlate) async {
     occurrence = null;
     notifyListeners();
   }
+
+  Future<void> reportInability(String motive) async {
+    await cruService.reportInability(motive);
+    notifyListeners();
+  }
 }

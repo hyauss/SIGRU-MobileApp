@@ -11,6 +11,7 @@ class AmbulanceService {
   );
 
   AmbulanceStatus getAvailability() {
+    //TODO: service
     return ambulancemodel.isAvalible;
   }
 
