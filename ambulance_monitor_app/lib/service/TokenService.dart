@@ -11,7 +11,7 @@ class TokenService {
     );
   }
 
-  String ambulanceTokenfromToken(String token) {
+  String ambulancePlatefromToken(String token) {
     final decoded = JwtDecoder.decode(token);
     return decoded['ambulancePlate'];
   }

@@ -20,23 +20,25 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
       final CRUVM = context.read<CRUViewModel>();
       final ambulanceVM = context.read<AmbulanceViewModel>();
-      final disponivel = ambulanceVM.getAvailability();
+      final disponivel = await ambulanceVM.getAvailability();
+      if (!mounted) return;
       final occurrence = CRUVM.occurrence;
-      if(occurrence != null){
-      if (occurrence.conclusionType != null &&
-          disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
-        showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          backgroundColor: Colors.transparent,
-          builder: (context) {
-            return MRConclusionView(occurrence: occurrence);
-          },
-        );
+      if (occurrence != null) {
+        if (occurrence.conclusionType != null &&
+            disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) {
+              return MRConclusionView(occurrence: occurrence);
+            },
+          );
+        }
       }
-    }
     });
   }
 

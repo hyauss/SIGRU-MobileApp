@@ -3,16 +3,55 @@ import 'dart:convert';
 import 'package:ambulance_monitor_app/core/ApiConfig.dart';
 import 'package:ambulance_monitor_app/core/SecureStorage.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/service/TokenService.dart';
 import 'package:http/http.dart' as http;
 
 class AmbulanceService {
+  final TokenService tokenService;
+
   Ambulancemodel ambulancemodel = Ambulancemodel(
     isAvalible: AmbulanceStatus.available,
   );
 
-  AmbulanceStatus getAvailability() {
-    //TODO: service
-    return ambulancemodel.isAvalible;
+  AmbulanceService({TokenService? tokenService})
+      : tokenService = tokenService ?? TokenService();
+
+  Future<AmbulanceStatus> getAvailability() async {
+    final token = await SecureStorage.getToken();
+    if (token == null) {
+      throw Exception('Token não encontrado no SecureStorage.');
+    }
+
+    final placa = tokenService.ambulancePlatefromToken(token);
+    final url = Uri.parse('${ApiConfig.baseUrl}/ambulance/byPlaca/$placa');
+
+    try {
+      final response = await http.get(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final statusString = data['status'] ?? data['ambulanceStatus'];
+        if (statusString == null) {
+          throw Exception('Campo status não encontrado na resposta.');
+        }
+
+        final status = AmbulanceStatus.values.byName(statusString);
+        ambulancemodel.isAvalible = status;
+        return status;
+      }
+
+      throw Exception(
+        'Erro ao buscar disponibilidade: ${response.statusCode}',
+      );
+    } catch (e) {
+      throw Exception('Erro ao realizar busca de disponibilidade: $e');
+    }
   }
 
   Future<void> setAvailability(AmbulanceStatus availability) async {

@@ -28,22 +28,23 @@ class _TelaincialviewState extends State<Telaincialview> {
 
     cruVM.addListener(_onOccurrenceChanged);
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _onOccurrenceChanged();
-      _checkAmbulanceStatus();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _onOccurrenceChanged();
+      await _checkAmbulanceStatus();
     });
   }
 
-  void _onOccurrenceChanged() {
+  Future<void> _onOccurrenceChanged() async {
     if (!mounted) return;
 
     final cruVM = context.read<CRUViewModel>();
     final ambulanceVM = context.read<AmbulanceViewModel>();
 
     final occurrence = cruVM.occurrence;
-    final disponivel = ambulanceVM.getAvailability();
-
     if (occurrence == null) return;
+
+    final disponivel = await ambulanceVM.getAvailability();
+    if (!mounted) return;
 
     if (disponivel != AmbulanceStatus.available) return;
 
@@ -74,11 +75,12 @@ class _TelaincialviewState extends State<Telaincialview> {
     });
   }
 
-  void _checkAmbulanceStatus() {
+  Future<void> _checkAmbulanceStatus() async {
     if (!mounted) return;
 
     final ambulanceVM = context.read<AmbulanceViewModel>();
-    final disponivel = ambulanceVM.getAvailability();
+    final disponivel = await ambulanceVM.getAvailability();
+    if (!mounted) return;
 
     switch (disponivel) {
       case AmbulanceStatus.inRoute:
