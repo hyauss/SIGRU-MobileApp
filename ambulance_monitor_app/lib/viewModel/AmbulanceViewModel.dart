@@ -7,12 +7,12 @@ class AmbulanceViewModel extends ChangeNotifier {
 
   AmbulanceViewModel(this.ambulanceService);
 
-  AmbulanceStatus getAvailability() {
-    return ambulanceService.getAvailability();
+  Future<AmbulanceStatus> getAvailability() async {
+    return await ambulanceService.getAvailability();
   }
 
-  void setAvailability(AmbulanceStatus availability){
-    ambulanceService.setAvailability(availability);
+  Future<void>  setAvailability(AmbulanceStatus availability) async {
+    await ambulanceService.setAvailability(availability);
     notifyListeners();
   }
 

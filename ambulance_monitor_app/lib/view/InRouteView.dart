@@ -8,10 +8,29 @@ import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class InRouteView extends StatelessWidget {
+class InRouteView extends StatefulWidget {
+  const InRouteView({super.key});
+
+  @override
+  State<InRouteView> createState() => _InRouteViewState();
+}
+
+class _InRouteViewState extends State<InRouteView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cruVM = context.read<CRUViewModel>();
+      if (cruVM.occurrence == null) {
+        cruVM.fetchOccurrence();
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.read<CRUViewModel>();
+    final CRUVM = context.watch<CRUViewModel>();
     final occurrence = CRUVM.occurrence;
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     return PopScope(
@@ -69,7 +88,7 @@ class InRouteView extends StatelessWidget {
                                 SizedBox(height: 16),
                                 TitleAndTextComponent(
                                   title: "Número de vitímas",
-                                  value: "${occurrence.numberOfVictims}",
+                                  value: "${occurrence.victims.length}",
                                 ),
                                 SizedBox(height: 16),
                                 TitleAndTextComponent(
@@ -89,7 +108,13 @@ class InRouteView extends StatelessWidget {
                               ],
                             ),
                           ),
-                        ),
+                        )
+                        else
+                          const Expanded(
+                            child: Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          ),
                         SizedBox(height: 50),
 
                         ButtomOneComponent(

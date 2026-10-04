@@ -1,6 +1,7 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +23,7 @@ class _AbandoningSceneViewState extends State<AbandoningSceneView> {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final CRUVM = context.watch<CRUViewModel>();
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -82,8 +84,9 @@ class _AbandoningSceneViewState extends State<AbandoningSceneView> {
                     text: "Enviar relato",
                     backgroundColor: Color(0xFFAA2527),
                     foregroundColor: Colors.white,
-                    onPressed: () {
+                    onPressed: () async {
                       ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
+                      await CRUVM.reportInability(motive.text);
                       Navigator.of(context).pushReplacementNamed(
                         '/home',
                       );

@@ -22,6 +22,19 @@ class PerformingTriageView extends StatefulWidget {
 
 class _PerformingTriageViewState extends State<PerformingTriageView> {
   final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cruVM = context.read<CRUViewModel>();
+      if (cruVM.occurrence == null) {
+        cruVM.fetchOccurrence();
+      }
+    });
+  }
+
   @override
   void dispose() {
     scrollController.dispose();

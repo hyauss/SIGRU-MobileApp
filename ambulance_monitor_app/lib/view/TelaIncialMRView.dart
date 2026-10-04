@@ -16,17 +16,36 @@ class TelaIncialMRView extends StatefulWidget {
 }
 
 class _TelaIncialMRViewState extends State<TelaIncialMRView> {
+  bool _modalOpened = false;
+
   @override
   void initState() {
     super.initState();
+    final cruVM = context.read<CRUViewModel>();
+    cruVM.addListener(_checkConclusion);
+
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final CRUVM = context.read<CRUViewModel>();
-      final ambulanceVM = context.read<AmbulanceViewModel>();
-      final disponivel = ambulanceVM.getAvailability();
-      final occurrence = CRUVM.occurrence;
-      if(occurrence != null){
-      if (occurrence.conclusionType != null &&
-          disponivel == AmbulanceStatus.awaitingMedicalReguladtor) {
+      if (!mounted) return;
+      if (cruVM.occurrence == null) {
+        await cruVM.fetchOccurrence();
+      }
+      await _checkConclusion();
+    });
+  }
+
+  Future<void> _checkConclusion() async {
+    if (!mounted || _modalOpened) return;
+
+    final cruVM = context.read<CRUViewModel>();
+    final ambulanceVM = context.read<AmbulanceViewModel>();
+    final occurrence = cruVM.occurrence;
+
+    if (occurrence != null && occurrence.conclusionType != null) {
+      final disponivel = await ambulanceVM.getAvailability();
+      if (!mounted) return;
+
+      if (disponivel == AmbulanceStatus.awaitingMedicalReguladtor && !_modalOpened) {
+        _modalOpened = true;
         showModalBottomSheet(
           context: context,
           isScrollControlled: true,
@@ -34,10 +53,17 @@ class _TelaIncialMRViewState extends State<TelaIncialMRView> {
           builder: (context) {
             return MRConclusionView(occurrence: occurrence);
           },
-        );
+        ).then((_) {
+          _modalOpened = false;
+        });
       }
     }
-    });
+  }
+
+  @override
+  void dispose() {
+    context.read<CRUViewModel>().removeListener(_checkConclusion);
+    super.dispose();
   }
 
   @override

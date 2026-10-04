@@ -1,6 +1,7 @@
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +23,7 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final CRUVM = context.watch<CRUViewModel>();
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -82,9 +84,20 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
                     text: "Enviar",
                     backgroundColor: Color(0xFFAA2527),
                     foregroundColor: Colors.white,
-                    onPressed: () {
-                      ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
-                      Navigator.of(context).pop(true);
+                    onPressed: () async {
+                      try {
+                        await ambulanceVM.setAvailability(
+                          AmbulanceStatus.notAvailable,
+                        );
+
+                        await CRUVM.reportInability(motive.text);
+
+                        if (!mounted) return;
+
+                        Navigator.of(context).pop(true);
+                      } catch (e) {
+                        print(e);
+                      }
                     },
                   ),
 

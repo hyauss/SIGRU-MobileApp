@@ -16,66 +16,69 @@ class AppDrawer extends StatelessWidget {
     return Drawer(
       //padding
       child: SafeArea(
-        child: Column(
-          children: [
-            ListTile(
-              leading: Icon(Icons.menu),
-              onTap: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            
-            ListTile(
-              leading: Icon(Icons.home),
-              title: Text('Home'),
-              onTap: () {
-                Navigator.of(context).pushReplacementNamed('/home');
-              },
-            ),
-            if (ambulanceVM.getAvailability() != AmbulanceStatus.available &&
-                ambulanceVM.getAvailability() != AmbulanceStatus.inRoute &&
-                ambulanceVM.getAvailability() !=
-                    AmbulanceStatus.notAvailable &&
-                ambulanceVM.getAvailability() !=
-                    AmbulanceStatus.caseHandover &&
-                ambulanceVM.getAvailability() !=
-                    AmbulanceStatus.replenishingMaterials) ...[
-              ListTile(
-                leading: Icon(Icons.medical_information_outlined),
-                title: Text('Dados do paciente'),
-                onTap: () {
-                  Navigator.of(context).pushReplacementNamed('/EditPacientInfoView');
-                },
-              ),
-            ],
+        child: FutureBuilder<AmbulanceStatus>(
+          future: ambulanceVM.getAvailability(),
+          builder: (context, snapshot) {
+            final disponivel = snapshot.data;
+            final canShowPatientData = disponivel != null &&
+                disponivel != AmbulanceStatus.available &&
+                disponivel != AmbulanceStatus.inRoute &&
+                disponivel != AmbulanceStatus.notAvailable &&
+                disponivel != AmbulanceStatus.caseHandover &&
+                disponivel != AmbulanceStatus.replenishingMaterials;
 
-            ListTile(
-              leading: Icon(Icons.info_outline),
-              title: Text('Dados da ambulância'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/DadosAmbulanciaView');
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.bluetooth),
-              title: Text('Bluetooth'),
-              onTap: () {
-                Navigator.of(context).pushNamed('/bluetooth');
-              },
-            ),
-
-            ListTile(
-              leading: Icon(Icons.logout),
-              title: Text('Desconectar'),
-              onTap: () async {
-                CRUVM.disconnect();
-                await authVM.logout();
-                if (context.mounted) {
-                  Navigator.of(context).pushReplacementNamed('/');
-                }
-              },
-            ),
-          ],
+            return Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.menu),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.home),
+                  title: const Text('Home'),
+                  onTap: () {
+                    Navigator.of(context).pushReplacementNamed('/home');
+                  },
+                ),
+                if (canShowPatientData) ...[
+                  ListTile(
+                    leading: const Icon(Icons.medical_information_outlined),
+                    title: const Text('Dados do paciente'),
+                    onTap: () {
+                      Navigator.of(context).pushReplacementNamed('/EditPacientInfoView');
+                    },
+                  ),
+                ],
+                ListTile(
+                  leading: const Icon(Icons.info_outline),
+                  title: const Text('Dados da ambulância'),
+                  onTap: () {
+                    Navigator.of(context).pushNamed('/DadosAmbulanciaView');
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.bluetooth),
+                  title: const Text('Bluetooth'),
+                  onTap: () {
+                    Navigator.of(context).pushNamed('/bluetooth');
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.logout),
+                  title: const Text('Desconectar'),
+                  onTap: () async {
+                    CRUVM.disconnect();
+                    await authVM.logout();
+                    if (context.mounted) {
+                      Navigator.of(context).pushReplacementNamed('/');
+                    }
+                  },
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

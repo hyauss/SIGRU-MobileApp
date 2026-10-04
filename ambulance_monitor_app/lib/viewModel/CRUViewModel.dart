@@ -9,39 +9,63 @@ class CRUViewModel extends ChangeNotifier {
   final CRUService cruService;
   StreamSubscription? _occurrenceSubscription;
   OccurrenceModel? occurrence;
+  bool isLoading = false;
 
   CRUViewModel(this.cruService);
 
-Future<void> loadOccurrence(String ambulancePlate) async {
-  final stream = await cruService.connect(ambulancePlate);
-
-  _occurrenceSubscription = stream.listen((newOccurrence) {
-    occurrence = newOccurrence;
+  Future<void> fetchOccurrence([String? ambulancePlate]) async {
+    isLoading = true;
     notifyListeners();
-  });
-}
 
-  void addPatient(PatientModel patient) {
+    try {
+      occurrence = await cruService.getOccurrenceByPlate(ambulancePlate);
+    } catch (e) {
+      debugPrint("Erro ao buscar ocorrência: $e");
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadOccurrence([String? ambulancePlate]) async {
+    try {
+      final stream = await cruService.connect(ambulancePlate);
+      await _occurrenceSubscription?.cancel();
+      _occurrenceSubscription = stream.listen((newOccurrence) {
+        occurrence = newOccurrence;
+        notifyListeners();
+      });
+    } catch (e) {
+      debugPrint("Erro ao conectar WebSocket da CRU: $e");
+    }
+  }
+
+  Future<void> addPatient(PatientModel patient) async {
     if (occurrence == null) {
       return;
     } else {
       occurrence!.victims.add(patient);
       notifyListeners();
+      await cruService.updatePatients(occurrence!.victims);
     }
   }
 
-  void removePatient(PatientModel patient) {
+  Future<void> removePatient(PatientModel patient) async {
     if (occurrence == null) {
       return;
-    }else{
+    } else {
       if (occurrence!.victims.length <= 1) return;
       occurrence!.victims.remove(patient);
       notifyListeners();
+      await cruService.updatePatients(occurrence!.victims);
     }
   }
 
-  void notifyPatientChanged() {
+  Future<void> notifyPatientChanged() async {
     notifyListeners();
+    if (occurrence != null) {
+      await cruService.updatePatients(occurrence!.victims);
+    }
   }
 
   void disconnect(){
@@ -49,6 +73,11 @@ Future<void> loadOccurrence(String ambulancePlate) async {
     _occurrenceSubscription = null;
     cruService.disconnect();
     occurrence = null;
+    notifyListeners();
+  }
+
+  Future<void> reportInability(String motive) async {
+    await cruService.reportInability(motive);
     notifyListeners();
   }
 }
