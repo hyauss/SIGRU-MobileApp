@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ambulance_monitor_app/core/ApiConfig.dart';
 import 'package:ambulance_monitor_app/core/SecureStorage.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
+import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -53,6 +54,35 @@ class CRUService {
       }
     } catch (e) {
       throw Exception('Erro ao realizar atualização de reportInability: $e');
+    }
+  }
+
+  Future<void> updatePatients(List<PatientModel> patients) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/patch');
+
+    final token = await SecureStorage.getToken();
+
+    try {
+      final response = await http.patch(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode({
+          'victims': patients.map((p) => p.toJson()).toList(),
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        return;
+      } else {
+        throw Exception(
+          'Erro ao atualizar pacientes da ocorrência: ${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      throw Exception('Erro ao atualizar pacientes da ocorrência: $e');
     }
   }
 }

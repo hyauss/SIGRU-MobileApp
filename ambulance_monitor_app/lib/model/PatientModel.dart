@@ -268,4 +268,43 @@ class PatientModel {
     needsHospital: json['needsHospital'] ?? false,
   );
 }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'age': age,
+      'dateOfBirth': dateOfBirth?.toIso8601String(),
+      'bloodType': bloodType?.name,
+      'biologicalSex': biologicalSex?.name,
+      'documentType': documentType?.name,
+      'documentNumber': documentNumber,
+      'ethnicity': ethnicity?.name,
+      'mainComplaint': mainComplaint,
+      'eventSituation': eventSituation,
+      'pacientLocWhenFound': pacientLocWhenFound,
+      'pacientClothesWhenFound': pacientClothesWhenFound,
+      'riscClassification': riscClassification?.name,
+      'isBleeding': isBleeding,
+      'eyeOpening': eyeOpening?.name,
+      'verbalResponse': verbalResponse?.name,
+      'motorResponse': motorResponse?.name,
+      'pupillaryReactivity': pupillaryReactivity?.name,
+      'bloodPressureMmHg': bloodPressureMmHg,
+      'pulsePressureMmHg': pulsePressureMmHg,
+      'heartRateBpm': heartRateBpm,
+      'respiratoryRateMrm': respiratoryRateMrm,
+      'capillaryBloodGlucoseMgDL': capillaryBloodGlucoseMgDL,
+      'pulseOximetryPercent': pulseOximetryPercent,
+      'temperatureC': temperatureC,
+      'preExistingConditions': preExistingConditions,
+      'dailyMedications': dailyMedications,
+      'allergies': allergies,
+      'undergoingTreatment': undergoingTreatment,
+      'lastMealTime': lastMealTime,
+      'pregnant': pregnant?.name,
+      'otherInformation': otherInformation,
+      'needsHospital': needsHospital,
+    };
+  }
 }

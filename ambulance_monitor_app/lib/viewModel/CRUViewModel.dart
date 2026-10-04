@@ -21,27 +21,32 @@ Future<void> loadOccurrence(String ambulancePlate) async {
   });
 }
 
-  void addPatient(PatientModel patient) {
+  Future<void> addPatient(PatientModel patient) async {
     if (occurrence == null) {
       return;
     } else {
       occurrence!.victims.add(patient);
       notifyListeners();
+      await cruService.updatePatients(occurrence!.victims);
     }
   }
 
-  void removePatient(PatientModel patient) {
+  Future<void> removePatient(PatientModel patient) async {
     if (occurrence == null) {
       return;
-    }else{
+    } else {
       if (occurrence!.victims.length <= 1) return;
       occurrence!.victims.remove(patient);
       notifyListeners();
+      await cruService.updatePatients(occurrence!.victims);
     }
   }
 
-  void notifyPatientChanged() {
+  Future<void> notifyPatientChanged() async {
     notifyListeners();
+    if (occurrence != null) {
+      await cruService.updatePatients(occurrence!.victims);
+    }
   }
 
   void disconnect(){
