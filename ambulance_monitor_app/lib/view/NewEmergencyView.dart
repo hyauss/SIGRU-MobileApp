@@ -15,6 +15,7 @@ class NewEmergencyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
@@ -77,7 +78,7 @@ class NewEmergencyView extends StatelessWidget {
                   SizedBox(height: 16),
                   TitleAndTextComponent(
                     title: "Número de vitímas",
-                    value: "${occurrence.numberOfVictims}",
+                    value: "${occurrence.victims.length}",
                   ),
                   SizedBox(height: 16),
                   TitleAndTextComponent(

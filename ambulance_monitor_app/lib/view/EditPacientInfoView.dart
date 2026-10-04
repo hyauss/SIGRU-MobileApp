@@ -2,7 +2,6 @@ import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dar
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart';
 import 'package:ambulance_monitor_app/view/components/PatientCard.dart';
-import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +16,19 @@ class EditPacientInfoView extends StatefulWidget {
 
 class _EditPacientInfoViewState extends State<EditPacientInfoView> {
   final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cruVM = context.read<CRUViewModel>();
+      if (cruVM.occurrence == null) {
+        cruVM.fetchOccurrence();
+      }
+    });
+  }
+
   @override
   void dispose() {
     scrollController.dispose();
@@ -25,7 +37,6 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
 
   @override
   Widget build(BuildContext context) {
-    final ambulanceVM = context.watch<AmbulanceViewModel>();
     final CRUVM = context.watch<CRUViewModel>();
     final occurrence = CRUVM.occurrence;
     return PopScope(

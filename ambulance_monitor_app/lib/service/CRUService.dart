@@ -4,17 +4,26 @@ import 'package:ambulance_monitor_app/core/ApiConfig.dart';
 import 'package:ambulance_monitor_app/core/SecureStorage.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:ambulance_monitor_app/service/TokenService.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class CRUService {
+  final TokenService tokenService;
   WebSocketChannel? _channel;
 
-  Future<Stream<OccurrenceModel>> connect(String ambulanceId) async {
+  CRUService({TokenService? tokenService})
+      : tokenService = tokenService ?? TokenService();
+
+  Future<Stream<OccurrenceModel>> connect([String? ambulanceId]) async {
     final token = await SecureStorage.getToken();
+    if (token == null) {
+      throw Exception('Token não encontrado no SecureStorage.');
+    }
+    final placa = ambulanceId ?? tokenService.ambulancePlatefromToken(token);
     _channel = WebSocketChannel.connect(
       Uri.parse(
-        '${ApiConfig.wsUrl}/ws/ambulance/$ambulanceId?token=$token',
+        '${ApiConfig.wsUrl}/ws/ambulance/$placa?token=$token',
       ),
     );
 
@@ -23,6 +32,39 @@ class CRUService {
 
       return OccurrenceModel.fromJson(json);
     });
+  }
+
+  Future<OccurrenceModel?> getOccurrenceByPlate([String? ambulancePlate]) async {
+    final token = await SecureStorage.getToken();
+    if (token == null) {
+      throw Exception('Token não encontrado no SecureStorage.');
+    }
+
+    final placa = ambulancePlate ?? tokenService.ambulancePlatefromToken(token);
+    final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/byPlaca/$placa');
+
+    try {
+      final response = await http.get(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        return OccurrenceModel.fromJson(json);
+      } else if (response.statusCode == 404) {
+        return null;
+      } else {
+        throw Exception(
+          'Erro ao buscar ocorrência pela placa: ${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      throw Exception('Erro ao realizar busca de ocorrência: $e');
+    }
   }
 
   void disconnect() {

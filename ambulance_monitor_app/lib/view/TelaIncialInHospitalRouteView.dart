@@ -22,12 +22,44 @@ class TelaIncialInHospitalRouteView extends StatefulWidget {
 class _TelaIncialInHospitalRouteViewState
     extends State<TelaIncialInHospitalRouteView> {
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cruVM = context.read<CRUViewModel>();
+      if (cruVM.occurrence == null) {
+        cruVM.fetchOccurrence();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final CRUVM = context.watch<CRUViewModel>();
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     final occurrence = CRUVM.occurrence;
     if (occurrence == null) {
-    return const SizedBox.shrink();
+      return PopScope(
+        canPop: false,
+        child: Scaffold(
+          backgroundColor: const Color(0xFFE2E1E1),
+          appBar: AppBar(
+            backgroundColor: const Color(0xFFE2E1E1),
+            title: const Text(''),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(top: 10, right: 20),
+                child: Image.asset(
+                  'assets/imagens/samu-seeklogo-without-text.png',
+                  height: 40,
+                ),
+              ),
+            ],
+          ),
+          drawer: const AppDrawer(),
+          body: const Center(child: CircularProgressIndicator()),
+        ),
+      );
     }
     final selectedPacients = occurrence.victims.where((pacient) => pacient.needsHospital).toList();
     return PopScope(

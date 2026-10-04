@@ -9,17 +9,36 @@ class CRUViewModel extends ChangeNotifier {
   final CRUService cruService;
   StreamSubscription? _occurrenceSubscription;
   OccurrenceModel? occurrence;
+  bool isLoading = false;
 
   CRUViewModel(this.cruService);
 
-Future<void> loadOccurrence(String ambulancePlate) async {
-  final stream = await cruService.connect(ambulancePlate);
-
-  _occurrenceSubscription = stream.listen((newOccurrence) {
-    occurrence = newOccurrence;
+  Future<void> fetchOccurrence([String? ambulancePlate]) async {
+    isLoading = true;
     notifyListeners();
-  });
-}
+
+    try {
+      occurrence = await cruService.getOccurrenceByPlate(ambulancePlate);
+    } catch (e) {
+      debugPrint("Erro ao buscar ocorrência: $e");
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadOccurrence([String? ambulancePlate]) async {
+    try {
+      final stream = await cruService.connect(ambulancePlate);
+      await _occurrenceSubscription?.cancel();
+      _occurrenceSubscription = stream.listen((newOccurrence) {
+        occurrence = newOccurrence;
+        notifyListeners();
+      });
+    } catch (e) {
+      debugPrint("Erro ao conectar WebSocket da CRU: $e");
+    }
+  }
 
   Future<void> addPatient(PatientModel patient) async {
     if (occurrence == null) {

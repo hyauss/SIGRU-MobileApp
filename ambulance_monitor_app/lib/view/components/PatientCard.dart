@@ -4,9 +4,7 @@ import 'package:ambulance_monitor_app/view/components/DatePickerComponent.dart';
 import 'package:ambulance_monitor_app/view/components/DropDownComponent.dart';
 import 'package:ambulance_monitor_app/view/components/SectionTitleComponent.dart';
 import 'package:ambulance_monitor_app/view/components/TextFieldComponent.dart';
-import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class Patientcard extends StatefulWidget {
   final int index;
@@ -163,7 +161,6 @@ class _PatientcardState extends State<Patientcard> {
   Widget build(BuildContext context) {
     final patient = widget.patient;
     final index = widget.index;
-    final cruVM = context.read<CRUViewModel>();
     return ExpansionTile(
       tilePadding: const EdgeInsets.symmetric(horizontal: 16),
       childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
