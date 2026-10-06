@@ -41,7 +41,7 @@ class _TelaincialviewState extends State<Telaincialview> {
     final ambulanceVM = context.read<AmbulanceViewModel>();
 
     final occurrence = cruVM.occurrence;
-    if (occurrence == null) return;
+    if (occurrence == null || occurrence.isCancelled) return;
 
     final disponivel = await ambulanceVM.getAvailability();
     if (!mounted) return;

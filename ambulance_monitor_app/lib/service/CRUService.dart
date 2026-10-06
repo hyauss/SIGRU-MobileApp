@@ -127,4 +127,41 @@ class CRUService {
       throw Exception('Erro ao atualizar pacientes da ocorrência: $e');
     }
   }
+
+  Future<void> cancelarOcorrencia({
+    required String motivo,
+    required String descricao,
+  }) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/patch');
+
+    final token = await SecureStorage.getToken();
+
+    try {
+      final response = await http.patch(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode({
+          'cancelamento': {
+            'motivo': motivo,
+            'descricao': descricao,
+          },
+          'status': 'CANCELADA',
+          'occurrenceType': 'CANCELLED',
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        return;
+      } else {
+        throw Exception(
+          'Erro ao cancelar ocorrência: ${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      throw Exception('Erro ao cancelar ocorrência: $e');
+    }
+  }
 }

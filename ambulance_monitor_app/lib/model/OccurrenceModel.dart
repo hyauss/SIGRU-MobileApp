@@ -3,16 +3,43 @@ import 'package:ambulance_monitor_app/model/PatientModel.dart';
 enum OccurrenceType {
   NEW,
   ONGOING,
+  CANCELLED,
 }
-enum ConclusionType{
+
+enum ConclusionType {
   hospitalVagaZero("Transporte imediato"),
   hospitalVagaNormal("Transporte imediato"),
   inPlace("Tratamento no local");
-  
+
   final String label;
 
   const ConclusionType(this.label);
 }
+
+class CancelamentoModel {
+  final String motivo;
+  final String descricao;
+
+  CancelamentoModel({
+    required this.motivo,
+    required this.descricao,
+  });
+
+  factory CancelamentoModel.fromJson(Map<String, dynamic> json) {
+    return CancelamentoModel(
+      motivo: json['motivo']?.toString() ?? '',
+      descricao: json['descricao']?.toString() ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'motivo': motivo,
+      'descricao': descricao,
+    };
+  }
+}
+
 class OccurrenceModel {
   final String id;
   final OccurrenceType occurrenceType;
@@ -21,10 +48,17 @@ class OccurrenceModel {
   final String emergencyMotive;
   final String emergencyNature;
   final String observations;
+  final String? status;
+  final CancelamentoModel? cancelamento;
   List<PatientModel> victims;
   ConclusionType? conclusionType;
   String? hospital;
   String? hospitalLocation;
+
+  bool get isCancelled =>
+      occurrenceType == OccurrenceType.CANCELLED ||
+      (status != null && status!.toUpperCase() == 'CANCELADA') ||
+      cancelamento != null;
 
   int get numberOfVictims => victims.length;
 
@@ -37,6 +71,8 @@ class OccurrenceModel {
     required this.emergencyMotive,
     required this.emergencyNature,
     required this.observations,
+    this.status,
+    this.cancelamento,
     this.conclusionType,
     this.hospital,
     this.hospitalLocation,
@@ -49,14 +85,41 @@ class OccurrenceModel {
     final rawOccurrenceType = json['occurrenceType'];
     final rawTime = json['timeOfOccurrence'];
     final rawVictims = json['victims'];
+    final rawStatus = json['status'];
+    final rawCancelamento = json['cancelamento'];
+
+    CancelamentoModel? cancelamento;
+    if (rawCancelamento is Map<String, dynamic>) {
+      cancelamento = CancelamentoModel.fromJson(rawCancelamento);
+    } else if (rawCancelamento is Map) {
+      cancelamento =
+          CancelamentoModel.fromJson(Map<String, dynamic>.from(rawCancelamento));
+    }
+
+    OccurrenceType parsedType = OccurrenceType.ONGOING;
+    if (rawOccurrenceType != null) {
+      final str = rawOccurrenceType.toString().trim().toUpperCase();
+      if (str == 'NEW') {
+        parsedType = OccurrenceType.NEW;
+      } else if (str == 'CANCELLED' || str == 'CANCELADA') {
+        parsedType = OccurrenceType.CANCELLED;
+      } else {
+        parsedType = OccurrenceType.values.asNameMap()[rawOccurrenceType.toString()] ??
+            OccurrenceType.ONGOING;
+      }
+    }
+    if (rawStatus != null && rawStatus.toString().trim().toUpperCase() == 'CANCELADA') {
+      parsedType = OccurrenceType.CANCELLED;
+    }
+    if (cancelamento != null) {
+      parsedType = OccurrenceType.CANCELLED;
+    }
 
     return OccurrenceModel(
       id: json['id']?.toString() ?? '',
-      occurrenceType: (rawOccurrenceType != null &&
-              rawOccurrenceType.toString().trim().isNotEmpty)
-          ? (OccurrenceType.values.asNameMap()[rawOccurrenceType.toString()] ??
-              OccurrenceType.ONGOING)
-          : OccurrenceType.ONGOING,
+      status: rawStatus?.toString(),
+      cancelamento: cancelamento,
+      occurrenceType: parsedType,
       timeOfOccurrence: rawTime != null
           ? (DateTime.tryParse(rawTime.toString()) ?? DateTime.now())
           : DateTime.now(),
