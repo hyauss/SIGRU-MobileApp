@@ -1,24 +1,34 @@
 import 'dart:async';
 
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:ambulance_monitor_app/service/AmbulanceService.dart';
 import 'package:ambulance_monitor_app/service/CRUService.dart';
 import 'package:flutter/foundation.dart';
 
 class CRUViewModel extends ChangeNotifier {
   final CRUService cruService;
+  final AmbulanceService? ambulanceService;
   StreamSubscription? _occurrenceSubscription;
   OccurrenceModel? occurrence;
   bool isLoading = false;
 
-  CRUViewModel(this.cruService);
+  void Function(OccurrenceModel cancelledOccurrence)? onOccurrenceCancelled;
+
+  CRUViewModel(this.cruService, {this.ambulanceService});
 
   Future<void> fetchOccurrence([String? ambulancePlate]) async {
     isLoading = true;
     notifyListeners();
 
     try {
-      occurrence = await cruService.getOccurrenceByPlate(ambulancePlate);
+      final fetched = await cruService.getOccurrenceByPlate(ambulancePlate);
+      if (fetched != null && fetched.isCancelled) {
+        await handleCancellation(fetched);
+      } else {
+        occurrence = fetched;
+      }
     } catch (e) {
       debugPrint("Erro ao buscar ocorrência: $e");
     } finally {
@@ -31,12 +41,60 @@ class CRUViewModel extends ChangeNotifier {
     try {
       final stream = await cruService.connect(ambulancePlate);
       await _occurrenceSubscription?.cancel();
-      _occurrenceSubscription = stream.listen((newOccurrence) {
-        occurrence = newOccurrence;
-        notifyListeners();
+      _occurrenceSubscription = stream.listen((newOccurrence) async {
+        if (newOccurrence.isCancelled) {
+          debugPrint("[CRUViewModel] Ocorrência ${newOccurrence.id} foi CANCELADA.");
+          await handleCancellation(newOccurrence);
+        } else {
+          occurrence = newOccurrence;
+          notifyListeners();
+        }
       });
     } catch (e) {
       debugPrint("Erro ao conectar WebSocket da CRU: $e");
+    }
+  }
+
+  Future<void> handleCancellation(OccurrenceModel cancelledOccurrence) async {
+    if (ambulanceService != null) {
+      try {
+        await ambulanceService!.setAvailability(AmbulanceStatus.available);
+      } catch (e) {
+        debugPrint("[CRUViewModel] Erro ao voltar status para available: $e");
+      }
+    }
+
+    occurrence = null;
+    notifyListeners();
+
+    onOccurrenceCancelled?.call(cancelledOccurrence);
+  }
+
+  Future<void> cancelOccurrence({
+    required String motivo,
+    required String descricao,
+  }) async {
+    isLoading = true;
+    notifyListeners();
+
+    try {
+      await cruService.cancelarOcorrencia(motivo: motivo, descricao: descricao);
+      if (ambulanceService != null) {
+        await ambulanceService!.setAvailability(AmbulanceStatus.available);
+      }
+      final cancelled = occurrence;
+      occurrence = null;
+      notifyListeners();
+
+      if (cancelled != null) {
+        onOccurrenceCancelled?.call(cancelled);
+      }
+    } catch (e) {
+      debugPrint("Erro ao cancelar ocorrência: $e");
+      rethrow;
+    } finally {
+      isLoading = false;
+      notifyListeners();
     }
   }
 

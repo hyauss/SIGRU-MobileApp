@@ -54,19 +54,24 @@ class AmbulanceService {
     }
   }
 
-  Future<void> setAvailability(AmbulanceStatus availability) async {
+  Future<void> setAvailability(AmbulanceStatus availability, [String? occurrenceId]) async {
     final url = Uri.parse('${ApiConfig.baseUrl}/ambulance/patch');
 
     final token = await SecureStorage.getToken();
 
     try {
+      final Map<String, dynamic> body = {'status': availability.name};
+      if (availability == AmbulanceStatus.available || occurrenceId != null) {
+        body['occurrenceId'] = occurrenceId ?? '';
+      }
+
       final response = await http.patch(
         url,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({'status': availability.name}),
+        body: jsonEncode(body),
       );
 
       if (response.statusCode == 200) {
