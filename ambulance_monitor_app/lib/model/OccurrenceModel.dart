@@ -79,12 +79,16 @@ class OccurrenceModel {
   });
 
   factory OccurrenceModel.fromJson(Map<String, dynamic> json) {
-    final rawConclusion = json['conclusionType'];
-    final rawHospital = json['hospital'];
-    final rawHospitalLocation = json['hospitalLocation'];
+    final atendimentoMovel =
+        json['atendimentoMovel'] is Map ? json['atendimentoMovel'] as Map : null;
+    final rawConclusion =
+        json['conclusionType'] ?? atendimentoMovel?['conclusionType'];
+    final rawHospital = json['hospital'] ?? atendimentoMovel?['hospital'];
+    final rawHospitalLocation =
+        json['hospitalLocation'] ?? atendimentoMovel?['hospitalLocation'];
     final rawOccurrenceType = json['occurrenceType'];
     final rawTime = json['timeOfOccurrence'];
-    final rawVictims = json['victims'];
+    final rawVictims = json['victims'] ?? atendimentoMovel?['victims'];
     final rawStatus = json['status'];
     final rawCancelamento = json['cancelamento'];
 
@@ -115,6 +119,22 @@ class OccurrenceModel {
       parsedType = OccurrenceType.CANCELLED;
     }
 
+    ConclusionType? parsedConclusion;
+    if (rawConclusion != null && rawConclusion.toString().trim().isNotEmpty) {
+      final str = rawConclusion.toString().trim();
+      parsedConclusion = ConclusionType.values.asNameMap()[str];
+      if (parsedConclusion == null) {
+        final lower = str.toLowerCase();
+        if (lower.contains('vaga zero') || lower.contains('vagazero')) {
+          parsedConclusion = ConclusionType.hospitalVagaZero;
+        } else if (lower.contains('vaga normal') || lower.contains('vaganormal') || lower.contains('transporte')) {
+          parsedConclusion = ConclusionType.hospitalVagaNormal;
+        } else if (lower.contains('local') || lower.contains('inplace')) {
+          parsedConclusion = ConclusionType.inPlace;
+        }
+      }
+    }
+
     return OccurrenceModel(
       id: json['id']?.toString() ?? '',
       status: rawStatus?.toString(),
@@ -134,10 +154,7 @@ class OccurrenceModel {
                   Map<String, dynamic>.from(victim)))
               .toList()
           : [],
-      conclusionType: (rawConclusion != null &&
-              rawConclusion.toString().trim().isNotEmpty)
-          ? ConclusionType.values.asNameMap()[rawConclusion.toString()]
-          : null,
+      conclusionType: parsedConclusion,
       hospital: (rawHospital != null &&
               rawHospital.toString().trim().isNotEmpty)
           ? rawHospital.toString()
