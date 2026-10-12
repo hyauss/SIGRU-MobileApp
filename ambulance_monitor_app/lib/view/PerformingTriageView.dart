@@ -159,11 +159,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                                           );
                                         },
                                         child: TextButton(
-                                          onPressed: () {
-                                            CRUVM.addPatient(
-                                              PatientModel(id: Uuid().v4()),
-                                            );
-                                          },
+                                          onPressed: () {},
                                           child: const Text(
                                             "Cadastrar paciente  +",
                                             style: TextStyle(
