@@ -159,7 +159,11 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                                           );
                                         },
                                         child: TextButton(
-                                          onPressed: () {},
+                                          onPressed: () {
+                                            CRUVM.addPatient(
+                                              PatientModel(id: Uuid().v4()),
+                                            );
+                                          },
                                           child: const Text(
                                             "Cadastrar paciente  +",
                                             style: TextStyle(
@@ -208,11 +212,14 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                             text: "Triagem realizada",
                             backgroundColor: Color(0xFF2D418C),
                             foregroundColor: Colors.white,
-                            onPressed: () {
-                              Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
-                              ambulanceVM.setAvailability(
-                                AmbulanceStatus.awaitingMedicalReguladtor,
-                              );
+                            onPressed: () async {
+                              await CRUVM.notifyPatientChanged();
+                              if (context.mounted) {
+                                Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
+                                ambulanceVM.setAvailability(
+                                  AmbulanceStatus.awaitingMedicalReguladtor,
+                                );
+                              }
                             },
                           ),
                           SizedBox(height: 15),
