@@ -208,11 +208,14 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                             text: "Triagem realizada",
                             backgroundColor: Color(0xFF2D418C),
                             foregroundColor: Colors.white,
-                            onPressed: () {
-                              Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
-                              ambulanceVM.setAvailability(
-                                AmbulanceStatus.awaitingMedicalReguladtor,
-                              );
+                            onPressed: () async {
+                              await CRUVM.notifyPatientChanged();
+                              if (context.mounted) {
+                                Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
+                                ambulanceVM.setAvailability(
+                                  AmbulanceStatus.awaitingMedicalReguladtor,
+                                );
+                              }
                             },
                           ),
                           SizedBox(height: 15),
