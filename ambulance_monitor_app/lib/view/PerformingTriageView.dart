@@ -26,12 +26,22 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+
       final cruVM = context.read<CRUViewModel>();
+
       if (cruVM.occurrence == null) {
-        cruVM.fetchOccurrence();
+          await cruVM.fetchOccurrence();
       }
+
+      if (!mounted) return;
+
+      final quantidadeVitimas =
+          cruVM.occurrence?.quantidadeVitimas ?? 0;
+
+      cruVM.inicializarPacientesPorQuantidade(quantidadeVitimas);
     });
   }
 

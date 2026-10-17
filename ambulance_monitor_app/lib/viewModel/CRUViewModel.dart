@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:uuid/uuid.dart';
+
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
@@ -28,6 +30,11 @@ class CRUViewModel extends ChangeNotifier {
         await handleCancellation(fetched);
       } else {
         occurrence = fetched;
+        if (occurrence != null) {
+          inicializarPacientesPorQuantidade(
+            occurrence!.quantidadeVitimas ?? 0,
+          );
+        }
       }
     } catch (e) {
       debugPrint("Erro ao buscar ocorrência: $e");
@@ -47,6 +54,11 @@ class CRUViewModel extends ChangeNotifier {
           await handleCancellation(newOccurrence);
         } else {
           occurrence = newOccurrence;
+
+          inicializarPacientesPorQuantidade(
+            newOccurrence.quantidadeVitimas ?? 0,
+          );
+
           notifyListeners();
         }
       });
@@ -145,5 +157,27 @@ class CRUViewModel extends ChangeNotifier {
     }
 
     await cruService.completeTriage(occurrence!.victims);
+  }
+
+  void inicializarPacientesPorQuantidade(int quantidadeVitimas) {
+    final currentOccurrence = occurrence;
+
+    if (currentOccurrence == null || quantidadeVitimas <= 0) {
+        return;
+    }
+
+    final quantidadeAtual = currentOccurrence.victims.length;
+
+    if (quantidadeAtual >= quantidadeVitimas) {
+        return;
+    }
+
+    for (int i = quantidadeAtual; i < quantidadeVitimas; i++) {
+        currentOccurrence.victims.add(
+            PatientModel(id: Uuid().v4()),
+        );
+    }
+
+    notifyListeners();
   }
 }
