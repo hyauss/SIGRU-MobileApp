@@ -54,6 +54,7 @@ class OccurrenceModel {
   ConclusionType? conclusionType;
   String? hospital;
   String? hospitalLocation;
+  int? quantidadeVitimas;
 
   bool get isCancelled =>
       occurrenceType == OccurrenceType.CANCELLED ||
@@ -76,6 +77,7 @@ class OccurrenceModel {
     this.conclusionType,
     this.hospital,
     this.hospitalLocation,
+    this.quantidadeVitimas,
   });
 
   factory OccurrenceModel.fromJson(Map<String, dynamic> json) {
@@ -163,6 +165,9 @@ class OccurrenceModel {
               rawHospitalLocation.toString().trim().isNotEmpty)
           ? rawHospitalLocation.toString()
           : null,
+      quantidadeVitimas: int.tryParse(
+          json['triagemTarm']?['quantidadeVitimas']?.toString() ?? '',
+      ),
     );
   }
 }
