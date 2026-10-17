@@ -138,4 +138,12 @@ class CRUViewModel extends ChangeNotifier {
     await cruService.reportInability(motive);
     notifyListeners();
   }
+
+  Future<void> completeTriage() async {
+    if (occurrence == null) {
+      throw Exception('Nenhuma ocorrência em andamento.');
+    }
+
+    await cruService.completeTriage(occurrence!.victims);
+  }
 }
