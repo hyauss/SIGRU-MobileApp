@@ -209,13 +209,43 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                             backgroundColor: Color(0xFF2D418C),
                             foregroundColor: Colors.white,
                             onPressed: () async {
-                              await CRUVM.notifyPatientChanged();
-                              if (context.mounted) {
-                                Navigator.of(context).pushReplacementNamed('/TelaIncialMRView');
-                                ambulanceVM.setAvailability(
+                              try {
+                                await CRUVM.completeTriage();
+                              } catch (e) {
+                                if (!context.mounted) return;
+
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Erro ao finalizar triagem: $e'),
+                                    backgroundColor: Colors.red,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              try {
+                                await ambulanceVM.setAvailability(
                                   AmbulanceStatus.awaitingMedicalReguladtor,
                                 );
+                              } catch (e) {
+                                if (!context.mounted) return;
+
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Triagem salva, mas não foi possível atualizar o status da ambulância: $e',
+                                    ),
+                                    backgroundColor: Colors.red,
+                                  ),
+                                );
+                                return;
                               }
+
+                              if (!context.mounted) return;
+
+                              Navigator.of(context).pushReplacementNamed(
+                                '/TelaIncialMRView',
+                              );
                             },
                           ),
                           SizedBox(height: 15),

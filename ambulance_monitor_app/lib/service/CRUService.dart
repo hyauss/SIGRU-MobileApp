@@ -164,4 +164,30 @@ class CRUService {
       throw Exception('Erro ao cancelar ocorrência: $e');
     }
   }
+
+  Future<void> completeTriage(List<PatientModel> patients) async {
+    final token = await SecureStorage.getToken();
+
+    if (token == null) {
+      throw Exception('Token não encontrado.');
+    }
+
+    final response = await http.patch(
+      Uri.parse('${ApiConfig.baseUrl}/occurrence/patch'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'victims': patients.map((p) => p.toJson()).toList(),
+        'triageCompleted': true,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        'Erro ao finalizar triagem: ${response.statusCode}',
+      );
+    }
+  }
 }
