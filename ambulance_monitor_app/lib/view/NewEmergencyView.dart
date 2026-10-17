@@ -108,12 +108,20 @@ class NewEmergencyView extends StatelessWidget {
             child: Column(
               children: [
                 ButtomOneComponent(
-                    text: "Inicar atendimento",
+                    text: "Iniciar atendimento",
                     backgroundColor: Color(0xFFF99C30),
                     foregroundColor: Colors.black,
-                    onPressed: () {
-                      Navigator.of(context).pushReplacementNamed('/InRouteView');
-                      ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
+                    onPressed: () async {
+
+                        try {
+                            await ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
+
+                            if (!context.mounted) return;
+
+                            Navigator.of(context).pushReplacementNamed('/InRouteView');
+                        } catch (e) {
+                            debugPrint('[SAMU] Erro ao iniciar atendimento: $e');
+                        }
                     },
                   ),
 
