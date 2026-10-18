@@ -74,12 +74,31 @@ class _CaseHandoverViewState extends State<CaseHandoverView> {
                         padding: EdgeInsets.all(30),
                         child: Column(
                           children:[
-                          ButtomThreeComponent(text: "Passagem finalizada", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () {
-                            ambulanceVM.setAvailability(
+                          ButtomThreeComponent(text: "Passagem finalizada", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () async {
+                            try {
+                              await ambulanceVM.finalizarPassagemCaso();
+
+                              await ambulanceVM.setAvailability(
                                 AmbulanceStatus.replenishingMaterials,
                               );
-                            Navigator.of(context).pushNamed('/ReplenishingMaterialsView');
-                          },),
+
+                              if (!context.mounted) return;
+
+                              Navigator.of(context).pushNamed(
+                                '/ReplenishingMaterialsView',
+                              );
+                            } catch (e) {
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Erro ao finalizar passagem do caso: $e',
+                                  ),
+                                ),
+                              );
+                            }
+                        },),
                           ]
                         ),
                       )

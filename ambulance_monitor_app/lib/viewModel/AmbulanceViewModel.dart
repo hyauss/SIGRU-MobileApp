@@ -16,4 +16,8 @@ class AmbulanceViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> finalizarPassagemCaso() async {
+    await ambulanceService.finalizarPassagemCaso();
+  }
+
 }
