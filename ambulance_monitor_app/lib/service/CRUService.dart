@@ -21,17 +21,37 @@ class CRUService {
       throw Exception('Token não encontrado no SecureStorage.');
     }
     final placa = ambulanceId ?? tokenService.ambulancePlatefromToken(token);
+    await _channel?.sink.close();
+    _channel = null;
     _channel = WebSocketChannel.connect(
       Uri.parse(
         '${ApiConfig.wsUrl}/ws/ambulance/$placa?token=$token',
       ),
     );
 
-    return _channel!.stream.map((message) {
-      final json = jsonDecode(message);
+    try {
+      await _channel!.ready;
+    } catch (e) {
+      await _channel?.sink.close();
+      _channel = null;
+      rethrow;
+    }
 
-      return OccurrenceModel.fromJson(json);
-    });
+    return _channel!.stream
+      .map<OccurrenceModel?>((message) {
+        final Map<String, dynamic> json = Map<String, dynamic>.from(
+          jsonDecode(message),
+        );
+
+        if (json['tipo'] == 'AMBULANCIA_LIBERADA_RO') {
+          onAmbulanceReleased?.call();
+          return null;
+        }
+
+        return OccurrenceModel.fromJson(json);
+      })
+      .where((occurrence) => occurrence != null)
+      .cast<OccurrenceModel>();
   }
 
   Future<OccurrenceModel?> getOccurrenceByPlate([String? ambulancePlate]) async {
@@ -71,6 +91,8 @@ class CRUService {
     _channel?.sink.close();
     _channel = null;
   }
+
+  void Function()? onAmbulanceReleased;
 
     //TODO: Tem protocolo quando eu dou report numa inability?
     Future<void> reportInability(String motive) async {

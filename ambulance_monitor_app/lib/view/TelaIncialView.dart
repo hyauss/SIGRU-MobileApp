@@ -98,6 +98,10 @@ class _TelaincialviewState extends State<Telaincialview> {
         Navigator.of(context)
             .pushReplacementNamed('/CaseHandoverView');
 
+      case AmbulanceStatus.awaitingRadioOperator:
+        Navigator.of(context)
+            .pushReplacementNamed('/AwaitingRadioOperatorView');
+
       case AmbulanceStatus.inHospitalRoute:
         Navigator.of(context)
             .pushReplacementNamed('/TelaIncialInHospitalRouteView');

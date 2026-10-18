@@ -1,6 +1,6 @@
 
 
-enum AmbulanceStatus { available, notAvailable, inRoute, triage, awaitingMedicalReguladtor, localTreatment, inHospitalRoute, awaitinHospitalBed, caseHandover, replenishingMaterials
+enum AmbulanceStatus { available, notAvailable, inRoute, triage, awaitingMedicalReguladtor, localTreatment, inHospitalRoute, awaitinHospitalBed, caseHandover, awaitingRadioOperator, replenishingMaterials
 }
 
 class Ambulancemodel {

@@ -15,10 +15,27 @@ class CRUViewModel extends ChangeNotifier {
   StreamSubscription? _occurrenceSubscription;
   OccurrenceModel? occurrence;
   bool isLoading = false;
+  bool ambulanceReleasedByRO = false;
 
   void Function(OccurrenceModel cancelledOccurrence)? onOccurrenceCancelled;
 
-  CRUViewModel(this.cruService, {this.ambulanceService});
+  CRUViewModel(this.cruService, {this.ambulanceService}) {
+    cruService.onAmbulanceReleased = () {
+      ambulanceReleasedByRO = true;
+      occurrence = null;
+      notifyListeners();
+    };
+  }
+
+  void clearAmbulanceReleasedByRO() {
+    ambulanceReleasedByRO = false;
+  }
+
+  void clearOccurrence() {
+    occurrence = null;
+    ambulanceReleasedByRO = false;
+    notifyListeners();
+  }
 
   Future<void> fetchOccurrence([String? ambulancePlate]) async {
     isLoading = true;
@@ -46,24 +63,38 @@ class CRUViewModel extends ChangeNotifier {
 
   Future<void> loadOccurrence([String? ambulancePlate]) async {
     try {
-      final stream = await cruService.connect(ambulancePlate);
       await _occurrenceSubscription?.cancel();
-      _occurrenceSubscription = stream.listen((newOccurrence) async {
-        if (newOccurrence.isCancelled) {
-          debugPrint("[CRUViewModel] Ocorrência ${newOccurrence.id} foi CANCELADA.");
-          await handleCancellation(newOccurrence);
-        } else {
-          occurrence = newOccurrence;
+      _occurrenceSubscription = null;
 
-          inicializarPacientesPorQuantidade(
-            newOccurrence.quantidadeVitimas ?? 0,
-          );
+      final stream = await cruService.connect(ambulancePlate);
 
-          notifyListeners();
-        }
-      });
+      _occurrenceSubscription = stream.listen(
+        (newOccurrence) async {
+          if (newOccurrence.isCancelled) {
+            debugPrint(
+              '[CRUViewModel] Ocorrência ${newOccurrence.id} foi CANCELADA.',
+            );
+
+            await handleCancellation(newOccurrence);
+          } else {
+            occurrence = newOccurrence;
+
+            inicializarPacientesPorQuantidade(
+              newOccurrence.quantidadeVitimas ?? 0,
+            );
+
+            notifyListeners();
+          }
+        },
+        onError: (error) {
+          debugPrint('[CRUViewModel] Erro no WebSocket: $error');
+        },
+        onDone: () {
+          debugPrint('[CRUViewModel] Conexão WebSocket encerrada.');
+        },
+      );
     } catch (e) {
-      debugPrint("Erro ao conectar WebSocket da CRU: $e");
+      debugPrint('Erro ao conectar WebSocket da CRU: $e');
     }
   }
 
@@ -143,6 +174,7 @@ class CRUViewModel extends ChangeNotifier {
     _occurrenceSubscription = null;
     cruService.disconnect();
     occurrence = null;
+    ambulanceReleasedByRO = false;
     notifyListeners();
   }
 

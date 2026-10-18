@@ -69,6 +69,8 @@ class _AmbulanceStatusComponentState extends State<AmbulanceStatusComponent> {
                     "Aguardando vaga no hospital",
                   AmbulanceStatus.caseHandover =>
                     "Realizando passagem do caso",
+                  AmbulanceStatus.awaitingRadioOperator =>
+                    "Aguardando liberação do RO",
                   AmbulanceStatus.replenishingMaterials =>
                     "Reabastecendo materiais",
                 },
@@ -85,6 +87,7 @@ class _AmbulanceStatusComponentState extends State<AmbulanceStatusComponent> {
                     AmbulanceStatus.inHospitalRoute => const Color(0xFF356ABE),
                     AmbulanceStatus.awaitinHospitalBed => const Color(0xFFBE8E35),
                     AmbulanceStatus.caseHandover => const Color(0xFF9E35BE),
+                    AmbulanceStatus.awaitingRadioOperator => const Color(0xFFBE8E35),
                     AmbulanceStatus.replenishingMaterials => const Color(
                       0xFFC7218D,
                     ),

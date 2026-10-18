@@ -79,26 +79,24 @@ class _CaseHandoverViewState extends State<CaseHandoverView> {
                               await ambulanceVM.finalizarPassagemCaso();
 
                               await ambulanceVM.setAvailability(
-                                AmbulanceStatus.replenishingMaterials,
+                                AmbulanceStatus.awaitingRadioOperator,
                               );
 
                               if (!context.mounted) return;
 
-                              Navigator.of(context).pushNamed(
-                                '/ReplenishingMaterialsView',
+                              Navigator.of(context).pushReplacementNamed(
+                                '/AwaitingRadioOperatorView',
                               );
                             } catch (e) {
                               if (!context.mounted) return;
 
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                    'Erro ao finalizar passagem do caso: $e',
-                                  ),
+                                  content: Text('Erro ao finalizar passagem do caso: $e'),
                                 ),
                               );
                             }
-                        },),
+                          },),
                           ]
                         ),
                       )

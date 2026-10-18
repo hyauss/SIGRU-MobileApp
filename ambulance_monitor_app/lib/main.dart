@@ -22,6 +22,7 @@ import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:ambulance_monitor_app/view/AwaitingRadioOperatorView.dart';
 
 void main() {
   runApp(const MyApp());
@@ -155,6 +156,7 @@ class MyApp extends StatelessWidget {
           '/ReplenishingMaterialsView':
               (context) => ReplenishingMaterialsView(),
           '/AwaitingHospitalBedView': (context) => AwaitingHospitalBedView(),
+          '/AwaitingRadioOperatorView': (context) => const AwaitingRadioOperatorView(),
         },
       ),
     );
