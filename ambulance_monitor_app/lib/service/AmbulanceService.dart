@@ -86,4 +86,23 @@ class AmbulanceService {
       throw Exception('Erro ao realizar atualização de disponibilidade: $e');
     }
   }
+
+  Future<void> finalizarPassagemCaso() async {
+    final token = await SecureStorage.getToken();
+
+    final response = await http.patch(
+      Uri.parse('${ApiConfig.baseUrl}/occurrence/passagem-caso'),
+      headers: {
+        'Content-Type': 'application/json',
+        if (token != null && token.isNotEmpty)
+            'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(
+        'Erro ao registrar passagem do caso: ${response.statusCode} - ${response.body}',
+      );
+    }
+  }
 }
