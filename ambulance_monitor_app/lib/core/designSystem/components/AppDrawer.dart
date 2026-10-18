@@ -25,6 +25,7 @@ class AppDrawer extends StatelessWidget {
                 disponivel != AmbulanceStatus.inRoute &&
                 disponivel != AmbulanceStatus.notAvailable &&
                 disponivel != AmbulanceStatus.caseHandover &&
+                disponivel != AmbulanceStatus.awaitingRadioOperator &&
                 disponivel != AmbulanceStatus.replenishingMaterials;
 
             return Column(

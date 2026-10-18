@@ -84,11 +84,26 @@ class _TelaIncialLocalTreatmentViewState extends State<TelaIncialLocalTreatmentV
                             Navigator.of(context).pushNamed('/EditPacientInfoView');
                           },),
                           SizedBox(height: 24),
-                          ButtomThreeComponent(text: "Tratamento finalizado", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () {
-                            ambulanceVM.setAvailability(
-                                AmbulanceStatus.replenishingMaterials,
+                          ButtomThreeComponent(text: "Tratamento finalizado", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () async {
+                            try {
+                              await ambulanceVM.setAvailability(
+                                AmbulanceStatus.awaitingRadioOperator,
                               );
-                            Navigator.of(context).pushNamed('/ReplenishingMaterialsView');
+
+                              if (!context.mounted) return;
+
+                              Navigator.of(context).pushReplacementNamed(
+                                '/AwaitingRadioOperatorView',
+                              );
+                            } catch (e) {
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Erro ao finalizar tratamento: $e'),
+                                ),
+                              );
+                            }
                           },),
                           ]
                         ),

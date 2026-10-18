@@ -5,6 +5,7 @@ import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart'
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 
 class ReplenishingMaterialsView extends StatefulWidget {
   const ReplenishingMaterialsView({super.key});
@@ -74,11 +75,28 @@ class _ReplenishingMaterialsViewState extends State<ReplenishingMaterialsView> {
                         padding: EdgeInsets.all(30),
                         child: Column(
                           children:[
-                          ButtomThreeComponent(text: "Reabastecimento finalizado", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () {
-                            ambulanceVM.setAvailability(
+                          ButtomThreeComponent(text: "Reabastecimento finalizado", backgroundColor: const Color(0xFF2D418C), foregroundColor: Colors.white, onPressed: () async {
+                            try {
+                              await ambulanceVM.setAvailability(
                                 AmbulanceStatus.available,
                               );
-                            Navigator.of(context).pushNamed('/home');
+
+                              if (!context.mounted) return;
+                                context.read<CRUViewModel>().clearOccurrence();
+
+                                Navigator.of(context).pushNamedAndRemoveUntil(
+                                  '/home',
+                                  (route) => false,
+                                );
+                            } catch (e) {
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Erro ao finalizar reabastecimento: $e'),
+                                ),
+                              );
+                            }
                           },),
                           ]
                         ),
