@@ -1,6 +1,4 @@
-import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomOneComponent.dart';
-import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +12,7 @@ class ReportIRiscView extends StatefulWidget {
 
 class _ReportIRiscViewState extends State<ReportIRiscView> {
   final TextEditingController motive = TextEditingController();
+  bool _isSending = false;
   @override
   void dispose() {
     motive.dispose();
@@ -22,7 +21,6 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
 
   @override
   Widget build(BuildContext context) {
-    final ambulanceVM = context.watch<AmbulanceViewModel>();
     final CRUVM = context.watch<CRUViewModel>();
     return Padding(
       padding: EdgeInsets.only(
@@ -85,11 +83,46 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
                     backgroundColor: Color(0xFFAA2527),
                     foregroundColor: Colors.white,
                     onPressed: () async {
-                      ambulanceVM.setAvailability(AmbulanceStatus.notAvailable);
-                      await CRUVM.reportInability(motive.text);
-                      Navigator.of(context).pushReplacementNamed(
-                        '/home',
-                      );
+                      if (_isSending) return;
+
+                      final relato = motive.text.trim();
+
+                      if (relato.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Informe o risco identificado.'),
+                          ),
+                        );
+                        return;
+                      }
+
+                      setState(() => _isSending = true);
+
+                      try {
+                        await CRUVM.reportInability(relato);
+
+                        if (!mounted) return;
+
+                        CRUVM.disconnect();
+
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          '/home',
+                          (route) => false,
+                        );
+                      } catch (e) {
+                        if (!mounted) return;
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Erro ao enviar relato: $e'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      } finally {
+                        if (mounted) {
+                          setState(() => _isSending = false);
+                        }
+                      }
                     },
                   ),
 
@@ -100,6 +133,8 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
                     height: 62,
                     child: GestureDetector(
                       onLongPress: () {
+                        if (_isSending) return;
+
                         Navigator.of(context).pop(false);
                       },
                       child: ElevatedButton(
