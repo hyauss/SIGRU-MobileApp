@@ -1,4 +1,4 @@
   class ApiConfig {
-    static const String baseUrl = 'http://localhost:8080';
-    static const String wsUrl = 'ws://localhost:8080';
+    static const String baseUrl = 'https://ambulancemonitor-877346905271.us-central1.run.app/';
+    static const String wsUrl = 'wss://ambulancemonitor-877346905271.us-central1.run.app';
   }
