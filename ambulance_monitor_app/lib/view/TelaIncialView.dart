@@ -66,6 +66,9 @@ class _TelaincialviewState extends State<Telaincialview> {
         await _audioPlayer.play(
           AssetSource('sounds/beep.mp3'),
         );
+      } catch (e) {
+        debugPrint('Erro ao reproduzir som da emergência: $e');
+      }
 
       if (!mounted) return;
 
