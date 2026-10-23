@@ -103,7 +103,7 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
 
                         if (!mounted) return;
 
-                        CRUVM.disconnect();
+                        CRUVM.clearOccurrence();
 
                         Navigator.of(context).pushNamedAndRemoveUntil(
                           '/home',

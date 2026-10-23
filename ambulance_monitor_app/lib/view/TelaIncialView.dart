@@ -18,18 +18,24 @@ class Telaincialview extends StatefulWidget {
 class _TelaincialviewState extends State<Telaincialview> {
   final AudioPlayer _audioPlayer = AudioPlayer();
 
+  late CRUViewModel _cruVM;
+
   String? _lastHandledOccurrenceId;
 
   @override
   void initState() {
     super.initState();
 
-    final cruVM = context.read<CRUViewModel>();
-
-    cruVM.addListener(_onOccurrenceChanged);
+    _cruVM = context.read<CRUViewModel>();
+    _cruVM.addListener(_onOccurrenceChanged);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+
       await _onOccurrenceChanged();
+
+      if (!mounted) return;
+
       await _checkAmbulanceStatus();
     });
   }
@@ -56,9 +62,10 @@ class _TelaincialviewState extends State<Telaincialview> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
 
-      await _audioPlayer.play(
-        AssetSource('sounds/beep.mp3'),
-      );
+      try {
+        await _audioPlayer.play(
+          AssetSource('sounds/beep.mp3'),
+        );
 
       if (!mounted) return;
 
@@ -125,7 +132,7 @@ class _TelaincialviewState extends State<Telaincialview> {
 
   @override
   void dispose() {
-    context.read<CRUViewModel>().removeListener(_onOccurrenceChanged);
+    _cruVM.removeListener(_onOccurrenceChanged);
     _audioPlayer.dispose();
 
     super.dispose();

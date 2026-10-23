@@ -94,7 +94,7 @@ class CRUViewModel extends ChangeNotifier {
         },
       );
     } catch (e) {
-      debugPrint('Erro ao conectar WebSocket da CRU: $e');
+      debugPrint('[CRUViewModel] Erro ao conectar WebSocket da CRU: $e');
     }
   }
 
