@@ -94,7 +94,7 @@ class CRUViewModel extends ChangeNotifier {
         },
       );
     } catch (e) {
-      debugPrint('Erro ao conectar WebSocket da CRU: $e');
+      debugPrint('[CRUViewModel] Erro ao conectar WebSocket da CRU: $e');
     }
   }
 
@@ -181,6 +181,44 @@ class CRUViewModel extends ChangeNotifier {
   Future<void> reportInability(String motive) async {
     await cruService.reportInability(motive);
     notifyListeners();
+  }
+
+  /// Registra o abandono de cena pela vítima.
+  ///
+  /// Encerra a ocorrência no backend e disponibiliza a ambulância,
+  /// exigindo a descrição do acontecimento.
+  Future<void> abandonScene(String descricao) async {
+    if (occurrence == null) {
+      throw Exception('Nenhuma ocorrência em andamento.');
+    }
+
+    if (descricao.trim().isEmpty) {
+      throw Exception('Explique o acontecimento.');
+    }
+
+    if (isLoading) {
+      throw StateError('Já existe uma operação em andamento.');
+    }
+
+    isLoading = true;
+    notifyListeners();
+
+    try {
+      await cruService.abandonScene(
+        occurrenceId: occurrence!.id,
+        motivo: descricao.trim(),
+      );
+
+      occurrence = null;
+      ambulanceReleasedByRO = false;
+      notifyListeners();
+    } catch (e) {
+      debugPrint('[CRUViewModel] Erro ao registrar abandono: $e');
+      rethrow;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> completeTriage() async {

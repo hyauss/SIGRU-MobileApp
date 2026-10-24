@@ -138,11 +138,11 @@ class _LoginViewState extends State<LoginView> {
 
                     await authVM.login(cpf, senha, placa);
                     if (authVM.error == null) {
-                      CRUVM.loadOccurrence(placa);
-                      Navigator.of(context).pushReplacementNamed(
-                        '/home',
-                        // arguments: {'cpf': cpf, 'placa': placa},
-                      );
+                      await CRUVM.loadOccurrence(placa);
+
+                      if (!mounted) return;
+
+                      Navigator.of(context).pushReplacementNamed('/home');
                     } else {
                       showDialog(
                         context: context,
