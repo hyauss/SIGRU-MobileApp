@@ -212,4 +212,47 @@ class CRUService {
       );
     }
   }
+
+  /// Registra o abandono de cena pela vítima.
+  ///
+  /// Envia a descrição obrigatória ao backend, que encerra
+  /// a ocorrência e disponibiliza a ambulância.
+  Future<void> abandonScene({
+    required String occurrenceId,
+    required String motivo,
+  }) async {
+    final token = await SecureStorage.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Token não encontrado.');
+    }
+
+    final descricao = motivo.trim();
+
+    if (descricao.isEmpty) {
+      throw Exception('Explique o acontecimento.');
+    }
+
+    final url = Uri.parse(
+      '${ApiConfig.baseUrl}/occurrence/$occurrenceId/abandonar-cena',
+    );
+
+    final response = await http.patch(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'descricao': descricao,
+      }),
+    );
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(
+        'Erro ao registrar abandono de cena: '
+        '${response.statusCode} - ${response.body}',
+      );
+    }
+  }
 }
