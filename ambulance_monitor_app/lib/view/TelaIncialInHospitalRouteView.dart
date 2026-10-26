@@ -49,9 +49,13 @@ class _TelaIncialInHospitalRouteViewState
             actions: [
               Padding(
                 padding: const EdgeInsets.only(top: 10, right: 20),
-                child: Image.asset(
-                  'assets/imagens/samu-seeklogo-without-text.png',
-                  height: 40,
+                child: Text(
+                  'SIGRU',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                  ),
                 ),
               ),
             ],
@@ -72,9 +76,13 @@ class _TelaIncialInHospitalRouteViewState
           actions: [
             Padding(
               padding: const EdgeInsets.only(top: 10, right: 20),
-              child: Image.asset(
-                'assets/imagens/samu-seeklogo-without-text.png',
-                height: 40,
+              child: Text(
+                'SIGRU',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
               ),
             ),
           ],
