@@ -7,6 +7,7 @@ import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:ambulance_monitor_app/view/components/TarmInformationCard.dart';
 
 class InRouteView extends StatefulWidget {
   const InRouteView({super.key});
@@ -16,6 +17,8 @@ class InRouteView extends StatefulWidget {
 }
 
 class _InRouteViewState extends State<InRouteView> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -26,6 +29,12 @@ class _InRouteViewState extends State<InRouteView> {
         cruVM.fetchOccurrence();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -73,52 +82,184 @@ class _InRouteViewState extends State<InRouteView> {
                     child: Column(
                       children: [
                         if (occurrence != null)
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Horário da ocorrência",
-                                  value: "${occurrence.timeOfOccurrence}",
+                          Expanded(
+                            child: ScrollbarTheme(
+                              data: ScrollbarThemeData(
+                                thumbColor: WidgetStateProperty.all(
+                                  const Color(0xFF00BCD4),
                                 ),
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Endereço",
-                                  value: occurrence.address,
+                              ),
+                              child: Scrollbar(
+                                controller: _scrollController,
+                                thumbVisibility: true,
+                                thickness: 6,
+                                radius: const Radius.circular(12),
+                                child: SingleChildScrollView(
+                                  controller: _scrollController,
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (occurrence.tem3S) ...[
+                                        Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.all(16),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFEDCA91),
+                                            borderRadius: BorderRadius.circular(12),
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              const Text(
+                                                '3S detectado',
+                                                style: TextStyle(
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Colors.black,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 8),
+
+                                              if (occurrence.forteValenciaSocial)
+                                                const Text('• Forte Valência Social'),
+
+                                              if (occurrence.etiologiaPotencialmenteGrave)
+                                                const Text('• Etiologia potencialmente grave'),
+
+                                              if (occurrence.semiologiaPotencialmenteGrave)
+                                                const Text('• Semiologia potencialmente grave'),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(height: 20),
+                                      ],
+
+                                      if (occurrence.observations.trim().isNotEmpty) ...[
+                                        TitleAndTextComponent(
+                                          title: "Descrição da ocorrência",
+                                          value: occurrence.observations,
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      TitleAndTextComponent(
+                                        title: "Horário da ocorrência",
+                                        value: (() {
+                                          final data = DateTime.tryParse(
+                                            occurrence.timeOfOccurrence.toString(),
+                                          );
+
+                                          if (data == null) return 'Não informado';
+
+                                          final dia = data.day.toString().padLeft(2, '0');
+                                          final mes = data.month.toString().padLeft(2, '0');
+                                          final ano = data.year;
+                                          final hora = data.hour.toString().padLeft(2, '0');
+                                          final minuto = data.minute.toString().padLeft(2, '0');
+
+                                          return '$dia/$mes/$ano às $hora:$minuto';
+                                        })(),
+                                      ),
+
+                                      SizedBox(height: 16),
+
+                                      TitleAndTextComponent(
+                                        title: "Apelido",
+                                        value: occurrence.emergencyMotive,
+                                      ),
+
+                                      SizedBox(height: 16),
+
+                                      TitleAndTextComponent(
+                                        title: "Município",
+                                        value: occurrence.municipio,
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      if (occurrence.bairro.trim().isNotEmpty) ...[
+                                        TitleAndTextComponent(
+                                          title: "Bairro",
+                                          value: occurrence.bairro,
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      TitleAndTextComponent(
+                                        title: "Logradouro",
+                                        value: occurrence.logradouro,
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      if (occurrence.numero.trim().isNotEmpty) ...[
+                                        TitleAndTextComponent(
+                                          title: "Número",
+                                          value: occurrence.numero,
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      TitleAndTextComponent(
+                                        title: "Ponto de referência",
+                                        value: occurrence.referenciaLocal,
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      if (occurrence.avenidaProxima.trim().isNotEmpty) ...[
+                                        TitleAndTextComponent(
+                                          title: "Avenida próxima conhecida",
+                                          value: occurrence.avenidaProxima,
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      if (occurrence.referenciaAvenida.trim().isNotEmpty) ...[
+                                        TitleAndTextComponent(
+                                          title: "Ponto de referência na avenida para acessar o local",
+                                          value: occurrence.referenciaAvenida,
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      if (occurrence.quantidadeVitimas != null) ...[
+                                        TitleAndTextComponent(
+                                          title: "Número de vítimas",
+                                          value: "${occurrence.quantidadeVitimas}",
+                                        ),
+                                        const SizedBox(height: 16),
+                                      ],
+
+                                      TitleAndTextComponent(
+                                        title: "Gravidade",
+                                        value: occurrence.classificacaoRisco,
+                                      ),
+
+                                      TitleAndTextComponent(
+                                        title: "Gravidade",
+                                        value: occurrence.classificacaoRisco,
+                                      ),
+
+                                      const SizedBox(height: 24),
+
+                                      TarmInformationCard(
+                                        occurrence: occurrence,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Número de vitímas",
-                                  value: "${occurrence.victims.length}",
-                                ),
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Motivo da emergência",
-                                  value: occurrence.emergencyMotive,
-                                ),
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Natureza da emergência",
-                                  value: occurrence.emergencyNature,
-                                ),
-                                SizedBox(height: 16),
-                                TitleAndTextComponent(
-                                  title: "Observações",
-                                  value: occurrence.observations,
-                                ),
-                              ],
+                              ),
                             ),
-                          ),
-                        )
+                          )
                         else
                           const Expanded(
                             child: Center(
                               child: CircularProgressIndicator(),
                             ),
                           ),
+
                         SizedBox(height: 50),
 
                         ButtomOneComponent(

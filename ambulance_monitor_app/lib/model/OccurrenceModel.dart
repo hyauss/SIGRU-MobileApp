@@ -48,6 +48,9 @@ class OccurrenceModel {
   final String emergencyMotive;
   final String emergencyNature;
   final String observations;
+  final bool forteValenciaSocial;
+  final bool etiologiaPotencialmenteGrave;
+  final bool semiologiaPotencialmenteGrave;
   final String? status;
   final CancelamentoModel? cancelamento;
   List<PatientModel> victims;
@@ -55,6 +58,30 @@ class OccurrenceModel {
   String? hospital;
   String? hospitalLocation;
   int? quantidadeVitimas;
+  final String municipio;
+  final String bairro;
+  final String logradouro;
+  final String numero;
+  final String referenciaLocal;
+  final String avenidaProxima;
+  final String referenciaAvenida;
+  final String classificacaoRisco;
+
+  // Dados do paciente coletados pelo TARM
+  final String falaDoPaciente;
+  final String consegueFalar;
+  final String mexeOsBracos;
+  final String mexeAsPernas;
+  final String respiracaoPaciente;
+  final String estaComFaltaDeAr;
+  final String corPeleNormal;
+  final String peleQuenteOuFria;
+  final String estaSangrando;
+  final String quantoOndeSangrando;
+  final String queixasAdicionais;
+
+  // Perguntas específicas da triagem TARM
+  final Map<String, dynamic> respostasEspecificas;
 
   bool get isCancelled =>
       occurrenceType == OccurrenceType.CANCELLED ||
@@ -62,6 +89,11 @@ class OccurrenceModel {
       cancelamento != null;
 
   int get numberOfVictims => victims.length;
+
+  bool get tem3S =>
+    forteValenciaSocial ||
+    etiologiaPotencialmenteGrave ||
+    semiologiaPotencialmenteGrave;
 
   OccurrenceModel({
     required this.id,
@@ -71,13 +103,36 @@ class OccurrenceModel {
     required this.victims,
     required this.emergencyMotive,
     required this.emergencyNature,
-    required this.observations,
+    this.observations = '',
+    this.municipio = '',
+    this.bairro = '',
+    this.logradouro = '',
+    this.numero = '',
+    this.referenciaLocal = '',
+    this.avenidaProxima = '',
+    this.referenciaAvenida = '',
+    this.forteValenciaSocial = false,
+    this.etiologiaPotencialmenteGrave = false,
+    this.semiologiaPotencialmenteGrave = false,
     this.status,
     this.cancelamento,
     this.conclusionType,
     this.hospital,
     this.hospitalLocation,
     this.quantidadeVitimas,
+    required this.classificacaoRisco,
+    this.falaDoPaciente = '',
+    this.consegueFalar = '',
+    this.mexeOsBracos = '',
+    this.mexeAsPernas = '',
+    this.respiracaoPaciente = '',
+    this.estaComFaltaDeAr = '',
+    this.corPeleNormal = '',
+    this.peleQuenteOuFria = '',
+    this.estaSangrando = '',
+    this.quantoOndeSangrando = '',
+    this.queixasAdicionais = '',
+    this.respostasEspecificas = const {},
   });
 
   factory OccurrenceModel.fromJson(Map<String, dynamic> json) {
@@ -93,6 +148,10 @@ class OccurrenceModel {
     final rawVictims = json['victims'] ?? atendimentoMovel?['victims'];
     final rawStatus = json['status'];
     final rawCancelamento = json['cancelamento'];
+    final triagemTarm = json['triagemTarm'] is Map ? json['triagemTarm'] as Map : null;
+    final localizacao = json['localizacao'] is Map
+        ? json['localizacao'] as Map
+        : null;
 
     CancelamentoModel? cancelamento;
     if (rawCancelamento is Map<String, dynamic>) {
@@ -168,6 +227,37 @@ class OccurrenceModel {
       quantidadeVitimas: int.tryParse(
           json['triagemTarm']?['quantidadeVitimas']?.toString() ?? '',
       ),
+      forteValenciaSocial:
+          triagemTarm?['forteValenciaSocial'] == true,
+      etiologiaPotencialmenteGrave:
+          triagemTarm?['etiologiaPotencialmenteGrave'] == true,
+      semiologiaPotencialmenteGrave:
+          triagemTarm?['semiologiaPotencialmenteGrave'] == true,
+      municipio: localizacao?['municipio']?.toString() ?? '',
+      bairro: localizacao?['bairro']?.toString() ?? '',
+      logradouro: localizacao?['logradouro']?.toString() ?? '',
+      numero: localizacao?['numero']?.toString() ?? '',
+      referenciaLocal: localizacao?['referenciaLocal']?.toString() ?? '',
+      avenidaProxima: localizacao?['avenidaProxima']?.toString() ?? '',
+      referenciaAvenida: localizacao?['referenciaAvenida']?.toString() ?? '',
+      classificacaoRisco:
+          json['regulacaoMedica']?['classificacaoRisco']?.toString() ?? '',
+      falaDoPaciente: triagemTarm?['falaDoPaciente']?.toString() ?? '',
+      consegueFalar: triagemTarm?['consegueFalar']?.toString() ?? '',
+      mexeOsBracos: triagemTarm?['mexeOsBracos']?.toString() ?? '',
+      mexeAsPernas: triagemTarm?['mexeAsPernas']?.toString() ?? '',
+      respiracaoPaciente: triagemTarm?['respiracaoPaciente']?.toString() ?? '',
+      estaComFaltaDeAr: triagemTarm?['estaComFaltaDeAr']?.toString() ?? '',
+      corPeleNormal: triagemTarm?['corPeleNormal']?.toString() ?? '',
+      peleQuenteOuFria: triagemTarm?['peleQuenteOuFria']?.toString() ?? '',
+      estaSangrando: triagemTarm?['estaSangrando']?.toString() ?? '',
+      quantoOndeSangrando: triagemTarm?['quantoOndeSangrando']?.toString() ?? '',
+      queixasAdicionais: triagemTarm?['queixasAdicionais']?.toString() ?? '',
+      respostasEspecificas: triagemTarm?['respostasEspecificas'] is Map
+          ? Map<String, dynamic>.from(
+              triagemTarm!['respostasEspecificas'] as Map,
+            )
+          : <String, dynamic>{},
     );
   }
 }
