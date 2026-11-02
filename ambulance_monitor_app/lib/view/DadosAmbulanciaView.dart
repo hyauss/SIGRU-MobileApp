@@ -48,100 +48,272 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFE2E1E1),
-      drawer: AppDrawer(),
-      appBar: AppBar(title: Text('Dados da ambulância'), centerTitle: true, backgroundColor: const Color(0xFFE2E1E1)),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView(
+      drawer: const AppDrawer(),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFE2E1E1),
+        title: const Text(''),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(top: 10, right: 20),
+            child: Text(
+              'SIGRU',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: Colors.black,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              elevation: 4,
-              child: ListTile(
-                leading: Icon(Icons.location_on, color: Colors.red),
-                title: Text('Localização',  style: TextDesignSystem.title),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Latitude: ${latitude?.toStringAsFixed(6) ?? '...'}'),
-                    Text(
-                      'Longitude: ${longitude?.toStringAsFixed(6) ?? '...'}',
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      'Endereço:',
-                      style: TextDesignSystem.title
-                    ),
-                    Text(endereco ?? 'Carregando...'),
-                  ],
-                ),
+            const Text(
+              'Dados da ambulância',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
-            Text(
-              'Dados do Veículo',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            SizedBox(height: 8),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                WidgetService.buildInfoCard('RPM', rpm?.toString() ?? '...'),
-                WidgetService.buildInfoCard(
-                  'Velocidade',
-                  '${velocidade ?? 0} km/h',
-                ),
-                WidgetService.buildInfoCard(
-                  'Combustível',
-                  '${nivelDeCombustivel?.toStringAsFixed(1) ?? '...'}%',
-                ),
-                WidgetService.buildInfoCard(
-                  'Fluxo ar de entrada',
-                  '${fluxoDeArEntrada?.toStringAsFixed(1) ?? '...'}g/s',
-                ),
-                WidgetService.buildInfoCard(
-                  'Temp. Arref.',
-                  '${temperaturaLiqArrefecimento ?? 0} ºC',
-                ),
-                WidgetService.buildInfoCard(
-                  'Temp. Óleo',
-                  '${temperaturaOleo ?? 0} ºC',
-                ),
-                WidgetService.buildInfoCard(
-                  'Bateria',
-                  '${tensaoBateria?.toStringAsFixed(1) ?? '...'} V',
-                ),
-                WidgetService.buildInfoCard(
-                  'Pressão Coletor',
-                  '${pressaoColetorAdmissao ?? 0} kPa',
-                ),
-                WidgetService.buildInfoCard(
-                  'Pressão Comb.',
-                  '${pressaoCombustivel ?? 0} kPa',
-                ),
-                WidgetService.buildInfoCard(
-                  'Acelerador',
-                  '${posicaoAcelerador?.toStringAsFixed(1) ?? '...'}%',
-                ),
-                WidgetService.buildInfoCard('VIN', numeroIdentificacao?.toString() ?? '...'),
-                WidgetService.buildInfoCard('Testes', indicadorTestes?.toString() ?? '...'),
-                WidgetService.buildInfoCard('Emissão', '${nivelEmissao?.toStringAsFixed(1) ?? '...'}%'),
-                WidgetService.buildInfoCard('Falhas', falhas?.toString() ?? '...'),
-                WidgetService.buildInfoCard(
-                  'Airbag',
-                  airbag != null ? airbag! : 'Inativo',
-                ),
-                WidgetService.buildInfoCard(
-                  'Estabilidade',
-                  controleEstabilidade != null ? controleEstabilidade! : 'Desligado',
-                ),
-              ],
+            const SizedBox(height: 16),
+
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildSection(
+                    'Localização',
+                    [
+                      _buildDataCard(
+                        'Latitude',
+                        latitude?.toStringAsFixed(6) ?? '...',
+                      ),
+                      _buildDataCard(
+                        'Longitude',
+                        longitude?.toStringAsFixed(6) ?? '...',
+                      ),
+                    ],
+                    fullWidthCard: _buildDataCard(
+                      'Endereço',
+                      endereco ?? 'Carregando...',
+                    ),
+                  ),
+
+                  _buildSection(
+                    'Identificação do Veículo',
+                    [
+                      _buildDataCard(
+                        'VIN',
+                        numeroIdentificacao ?? '...',
+                      ),
+                      _buildDataCard(
+                        'Placa',
+                        placa.isNotEmpty ? placa : '...',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Desempenho do Motor',
+                    [
+                      _buildDataCard(
+                        'RPM',
+                        rpm?.toString() ?? '...',
+                      ),
+                      _buildDataCard(
+                        'Velocidade',
+                        '${velocidade ?? 0} km/h',
+                      ),
+                      _buildDataCard(
+                        'Fluxo ar de entrada',
+                        '${fluxoDeArEntrada?.toStringAsFixed(1) ?? '...'} g/s',
+                      ),
+                      _buildDataCard(
+                        'Acelerador',
+                        '${posicaoAcelerador?.toStringAsFixed(1) ?? '...'}%',
+                      ),
+                      _buildDataCard(
+                        'Pressão coletor',
+                        '${pressaoColetorAdmissao ?? 0} kPa',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Combustível e Alimentação',
+                    [
+                      _buildDataCard(
+                        'Combustível',
+                        '${nivelDeCombustivel?.toStringAsFixed(1) ?? '...'}%',
+                      ),
+                      _buildDataCard(
+                        'Pressão Comb.',
+                        '${pressaoCombustivel ?? 0} kPa',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Condições e Temperaturas',
+                    [
+                      _buildDataCard(
+                        'Temp. Arref.',
+                        '${temperaturaLiqArrefecimento ?? 0} ºC',
+                      ),
+                      _buildDataCard(
+                        'Temp. Óleo',
+                        '${temperaturaOleo ?? 0} ºC',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Sistema Elétrico',
+                    [
+                      _buildDataCard(
+                        'Bateria',
+                        '${tensaoBateria?.toStringAsFixed(1) ?? '...'} V',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Segurança do Veículo',
+                    [
+                      _buildDataCard(
+                        'Airbag',
+                        airbag ?? 'Inativo',
+                      ),
+                      _buildDataCard(
+                        'Estabilidade',
+                        controleEstabilidade ?? 'Desligado',
+                      ),
+                    ],
+                  ),
+
+                  _buildSection(
+                    'Diagnóstico e Monitoramento',
+                    [
+                      _buildDataCard(
+                        'Falhas',
+                        falhas ?? '...',
+                      ),
+                      _buildDataCard(
+                        'Testes',
+                        indicadorTestes ?? '...',
+                      ),
+                      _buildDataCard(
+                        'Emissão',
+                        '${nivelEmissao?.toStringAsFixed(1) ?? '...'}%',
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSection(
+    String title,
+    List<Widget> cards, {
+    Widget? fullWidthCard,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE8E8E8),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.black,
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const spacing = 8.0;
+              final cardWidth =
+                  (constraints.maxWidth - spacing) / 2;
+
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (final card in cards)
+                    SizedBox(
+                      width: cardWidth,
+                      child: card,
+                    ),
+                ],
+              );
+            },
+          ),
+
+          if (fullWidthCard != null) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: fullWidthCard,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDataCard(String label, String value) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 65),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              color: Color(0xFF777777),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.black,
+            ),
+            softWrap: true,
+          ),
+        ],
       ),
     );
   }
