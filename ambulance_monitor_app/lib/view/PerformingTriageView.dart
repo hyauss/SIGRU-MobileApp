@@ -223,6 +223,21 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                             backgroundColor: Color(0xFF2D418C),
                             foregroundColor: Colors.white,
                             onPressed: () async {
+                              final occurrence = CRUVM.occurrence;
+
+                              if (occurrence == null || occurrence.victims.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'É necessário cadastrar pelo menos um paciente antes de finalizar a triagem.',
+                                    ),
+                                    backgroundColor: Colors.red,
+                                    duration: Duration(seconds: 4),
+                                  ),
+                                );
+                                return;
+                              }
+
                               try {
                                 await CRUVM.completeTriage();
                               } catch (e) {
