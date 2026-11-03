@@ -70,10 +70,36 @@ class AppDrawer extends StatelessWidget {
                   leading: const Icon(Icons.logout),
                   title: const Text('Desconectar'),
                   onTap: () async {
-                    CRUVM.disconnect();
-                    await authVM.logout();
-                    if (context.mounted) {
-                      Navigator.of(context).pushReplacementNamed('/');
+                    try {
+                      final statusAtual = await ambulanceVM.getAvailability();
+
+                      if (statusAtual == AmbulanceStatus.available) {
+                        await ambulanceVM.setAvailability(
+                          AmbulanceStatus.notAvailable,
+                        );
+                      }
+
+                      CRUVM.disconnect();
+                      await authVM.logout();
+
+                      if (context.mounted) {
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          '/',
+                          (route) => false,
+                        );
+                      }
+                    } catch (e) {
+                      debugPrint('[AppDrawer] Erro ao desconectar: $e');
+
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Não foi possível desconectar. Tente novamente.',
+                            ),
+                          ),
+                        );
+                      }
                     }
                   },
                 ),
