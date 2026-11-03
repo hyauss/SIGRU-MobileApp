@@ -1,10 +1,10 @@
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:ambulance_monitor_app/view/DeletePacientConfirmationView.dart';
-import 'package:ambulance_monitor_app/view/components/DatePickerComponent.dart';
 import 'package:ambulance_monitor_app/view/components/DropDownComponent.dart';
 import 'package:ambulance_monitor_app/view/components/SectionTitleComponent.dart';
 import 'package:ambulance_monitor_app/view/components/TextFieldComponent.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class Patientcard extends StatefulWidget {
   final int index;
@@ -157,6 +157,41 @@ class _PatientcardState extends State<Patientcard> {
     super.dispose();
   }
 
+  DateTime? _parseBirthDate(String value) {
+    if (value.length != 10) return null;
+
+    try {
+      final partes = value.split('/');
+
+      if (partes.length != 3) return null;
+
+      final dia = int.parse(partes[0]);
+      final mes = int.parse(partes[1]);
+      final ano = int.parse(partes[2]);
+
+      if (ano < 1900 || ano > DateTime.now().year) {
+        return null;
+      }
+
+      final data = DateTime(ano, mes, dia);
+
+      // Impede datas inválidas, como 31/02/2000.
+      if (data.day != dia ||
+          data.month != mes ||
+          data.year != ano) {
+        return null;
+      }
+
+      if (data.isAfter(DateTime.now())) {
+        return null;
+      }
+
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final patient = widget.patient;
@@ -235,15 +270,26 @@ class _PatientcardState extends State<Patientcard> {
           },
         ),
 
-        DatePickerComponent(
+        TextfFieldComponent(
           label: "Data de nascimento",
-          hintText: "_ _ / _ _ / _ _ _ _",
+          hintText: "dd/MM/aaaa",
           controller: dateOfBirthController,
-          initialDate: patient.dateOfBirth,
-          firstDate: DateTime(1900),
-          lastDate: DateTime.now(),
-          onDateChanged: (date) {
-            patient.dateOfBirth = date;
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            _DateInputFormatter(),
+          ],
+          validator: (value) {
+            if (value == null || value.isEmpty) return null;
+
+            if (_parseBirthDate(value) == null) {
+              return 'Informe uma data válida';
+            }
+
+            return null;
+          },
+          onChanged: (value) {
+            patient.dateOfBirth = _parseBirthDate(value ?? "");
           },
         ),
 
@@ -347,37 +393,56 @@ class _PatientcardState extends State<Patientcard> {
 
         const SizedBox(height: 8),
 
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            "Está com hemorragia?",
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "Está com hemorragia?",
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Radio<bool>(
+                    value: true,
+                    groupValue: patient.isBleeding,
+                    activeColor: const Color(0xFF29B6F6),
+                    visualDensity: VisualDensity.compact,
+                    onChanged: (value) {
+                      setState(() {
+                        patient.isBleeding = value;
+                      });
+                    },
+                  ),
+                  const Text(
+                    "Sim",
+                    style: TextStyle(fontSize: 14),
+                  ),
+                  const SizedBox(width: 16),
+                  Radio<bool>(
+                    value: false,
+                    groupValue: patient.isBleeding,
+                    activeColor: const Color(0xFF29B6F6),
+                    visualDensity: VisualDensity.compact,
+                    onChanged: (value) {
+                      setState(() {
+                        patient.isBleeding = value;
+                      });
+                    },
+                  ),
+                  const Text(
+                    "Não",
+                    style: TextStyle(fontSize: 14),
+                  ),
+                ],
+              ),
+            ],
           ),
-        ),
-
-        Row(
-          children: [
-            Radio(
-              value: true,
-              groupValue: patient.isBleeding,
-              onChanged: (_) {
-                setState(() {
-                  patient.isBleeding = true;
-                });
-              },
-            ),
-            const Text("Sim", style: TextStyle(fontSize: 10)),
-            Radio(
-              value: false,
-              groupValue: patient.isBleeding,
-              onChanged: (_) {
-                setState(() {
-                  patient.isBleeding = false;
-                });
-              },
-            ),
-            const Text("Não", style: TextStyle(fontSize: 10)),
-          ],
         ),
 
         const SectionTitleComponent(title: "Avaliação Neurológica (Glasgow)"),
@@ -527,8 +592,22 @@ class _PatientcardState extends State<Patientcard> {
 
         TextfFieldComponent(
           label: "Horário da última refeição",
-          hintText: "_ _ : _ _",
+          hintText: "HH:mm",
           controller: lastMealTimeController,
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            _TimeInputFormatter(),
+          ],
+          validator: (value) {
+            if (value == null || value.isEmpty) return null;
+
+            if (!RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(value)) {
+              return 'Informe um horário válido (00:00 a 23:59)';
+            }
+
+            return null;
+          },
           onChanged: (value) {
             patient.lastMealTime = value;
           },
@@ -557,6 +636,62 @@ class _PatientcardState extends State<Patientcard> {
           },
         ),
       ],
+    );
+  }
+}
+
+class _DateInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
+
+    if (digits.length > 8) return oldValue;
+
+    final buffer = StringBuffer();
+
+    for (int i = 0; i < digits.length; i++) {
+      if (i == 2 || i == 4) buffer.write('/');
+      buffer.write(digits[i]);
+    }
+
+    final formatted = buffer.toString();
+
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(
+        offset: formatted.length,
+      ),
+    );
+  }
+}
+
+class _TimeInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
+
+    if (digits.length > 4) return oldValue;
+
+    final buffer = StringBuffer();
+
+    for (int i = 0; i < digits.length; i++) {
+      if (i == 2) buffer.write(':');
+      buffer.write(digits[i]);
+    }
+
+    final formatted = buffer.toString();
+
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(
+        offset: formatted.length,
+      ),
     );
   }
 }

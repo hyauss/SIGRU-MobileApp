@@ -88,7 +88,7 @@ flutter:
   - assets/imagens/clock-dashed-half.png
   - assets/imagens/refresh-ccw-filled.png
   - assets/imagens/arrow-left-right-filled.png
-  
+  - assets/imagens/ambulance.png
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

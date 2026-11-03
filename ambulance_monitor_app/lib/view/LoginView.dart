@@ -36,10 +36,25 @@ class _LoginViewState extends State<LoginView> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: 160,
-                  height: 90,
-                  child: Image.asset('assets/imagens/samu-seeklogo.png'),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/imagens/ambulance.png',
+                      width: 50,
+                      height: 50,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(width: 12),
+                    const Text(
+                      'SIGRU',
+                      style: TextStyle(
+                        fontSize: 50,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ],
                 ),
                 Padding(padding: const EdgeInsets.only(bottom: 53)),
                 Text("Faça o login", style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),),

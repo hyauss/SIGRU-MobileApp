@@ -4,6 +4,8 @@ import 'package:ambulance_monitor_app/model/UserModel.dart';
 import 'package:ambulance_monitor_app/service/LoginService.dart';
 import 'package:ambulance_monitor_app/service/TokenService.dart';
 import 'package:flutter/foundation.dart';
+import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
+import 'package:ambulance_monitor_app/service/AmbulanceService.dart';
 
 class AuthViewModel extends ChangeNotifier {
   final LoginService _loginService;
@@ -29,6 +31,26 @@ class AuthViewModel extends ChangeNotifier {
       // 🔐 salva o token com segurança
       await SecureStorage.saveToken(response.token);
       await loadUserFromStorage();
+
+      // Consulta o status atual da ambulância no backend.
+      final ambulanceService = AmbulanceService(
+        tokenService: _tokenService,
+      );
+
+      try {
+        final statusAtual = await ambulanceService.getAvailability();
+
+        // Só altera para disponível se estava indisponível.
+        if (statusAtual == AmbulanceStatus.notAvailable) {
+          await ambulanceService.setAvailability(
+            AmbulanceStatus.available,
+          );
+        }
+      } catch (e) {
+        debugPrint(
+          '[AuthViewModel] Erro ao atualizar disponibilidade no login: $e',
+        );
+      }
     } catch (e) {
       error = e.toString();
     } finally {
