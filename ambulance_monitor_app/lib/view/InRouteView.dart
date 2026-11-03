@@ -237,11 +237,6 @@ class _InRouteViewState extends State<InRouteView> {
                                         value: occurrence.classificacaoRisco,
                                       ),
 
-                                      TitleAndTextComponent(
-                                        title: "Gravidade",
-                                        value: occurrence.classificacaoRisco,
-                                      ),
-
                                       const SizedBox(height: 24),
 
                                       TarmInformationCard(
