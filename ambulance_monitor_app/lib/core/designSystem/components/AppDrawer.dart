@@ -27,6 +27,18 @@ class AppDrawer extends StatelessWidget {
                 disponivel != AmbulanceStatus.caseHandover &&
                 disponivel != AmbulanceStatus.awaitingRadioOperator &&
                 disponivel != AmbulanceStatus.replenishingMaterials;
+            final canShowCRUData = disponivel != null &&
+              [
+                AmbulanceStatus.inRoute,
+                AmbulanceStatus.triage,
+                AmbulanceStatus.awaitingMedicalReguladtor,
+                AmbulanceStatus.localTreatment,
+                AmbulanceStatus.inHospitalRoute,
+                AmbulanceStatus.awaitinHospitalBed,
+                AmbulanceStatus.caseHandover,
+                AmbulanceStatus.awaitingRadioOperator,
+              ].contains(disponivel) &&
+              !CRUVM.ambulanceReleasedByRO;
 
             return Column(
               children: [
@@ -59,6 +71,15 @@ class AppDrawer extends StatelessWidget {
                     Navigator.of(context).pushNamed('/DadosAmbulanciaView');
                   },
                 ),
+                if (canShowCRUData) ...[
+                  ListTile(
+                    leading: const Icon(Icons.sync_alt),
+                    title: const Text('Dados coletados pelo CRU'),
+                    onTap: () {
+                      Navigator.of(context).pushNamed('/DadosCRUView');
+                    },
+                  ),
+                ],
                 ListTile(
                   leading: const Icon(Icons.bluetooth),
                   title: const Text('Bluetooth'),
