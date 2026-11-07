@@ -12,8 +12,57 @@ class TarmInformationCard extends StatelessWidget {
     required this.occurrence,
   });
 
+  bool _hasValue(dynamic value) {
+    if (value == null) return false;
+
+    if (value is String) {
+      final text = value.trim().toLowerCase();
+
+      return text.isNotEmpty &&
+          text != '-' &&
+          text != 'null';
+    }
+
+    if (value is List) {
+      return value.any(_hasValue);
+    }
+
+    if (value is Map) {
+      return value.values.any(_hasValue);
+    }
+
+    if (value is bool) return true;
+
+    return value.toString().trim().isNotEmpty;
+  }
+
+  bool get _hasPatientData {
+    return [
+      occurrence.falaDoPaciente,
+      occurrence.consegueFalar,
+      occurrence.mexeOsBracos,
+      occurrence.mexeAsPernas,
+      occurrence.estaSangrando,
+      occurrence.quantoOndeSangrando,
+      occurrence.respiracaoPaciente,
+      occurrence.estaComFaltaDeAr,
+      occurrence.corPeleNormal,
+      occurrence.peleQuenteOuFria,
+      occurrence.queixasAdicionais,
+    ].any(_hasValue);
+  }
+
+  bool get _hasSpecificAnswers {
+    return occurrence.respostasEspecificas.values.any(_hasValue);
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Não exibe o acordeão se todos os dados estiverem vazios.
+    if (!_hasPatientData && !_hasSpecificAnswers) {
+      return const SizedBox.shrink();
+    }
+
     return ExpansionTile(
       tilePadding: const EdgeInsets.symmetric(horizontal: 16),
       childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -40,8 +89,15 @@ class TarmInformationCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TarmPatientDataSection(occurrence: occurrence),
-                TarmSpecificQuestionsSection(occurrence: occurrence),
+                if (_hasPatientData)
+                  TarmPatientDataSection(
+                    occurrence: occurrence,
+                  ),
+
+                if (_hasSpecificAnswers)
+                  TarmSpecificQuestionsSection(
+                    occurrence: occurrence,
+                  ),
               ],
             ),
           ),

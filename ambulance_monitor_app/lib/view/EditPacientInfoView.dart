@@ -62,140 +62,141 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
             ),
           ],
         ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Dados do paciente",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                ],
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Dados do paciente',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            Padding(padding: const EdgeInsets.only(bottom: 20)),
-            if (occurrence != null)
-            Expanded(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 30),
+
+              const SizedBox(height: 16),
+
+              if (occurrence != null)
+                Expanded(
                   child: Container(
-                    width: MediaQuery.of(context).size.width * 0.91,
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        children: [
-                          SizedBox(height: 10),
-                          Expanded(
-                            child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: ScrollbarTheme(
+                            data: ScrollbarThemeData(
+                              thumbColor: WidgetStateProperty.all(
+                                const Color(0xFF00BCD4),
+                              ),
+                              trackColor: WidgetStateProperty.all(
+                                const Color(0xFFE2E1E1),
+                              ),
+                              trackBorderColor: WidgetStateProperty.all(
+                                Colors.transparent,
+                              ),
+                            ),
+                            child: Scrollbar(
                               controller: scrollController,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  ListView.builder(
-                                    shrinkWrap: true,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    itemCount: occurrence.victims.length,
-                                    itemBuilder: (context, index) {
-                                      var patient = occurrence.victims[index];
-                                      return Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 24,
-                                        ),
-                                        child: Patientcard(
-                                          key: ValueKey(patient.id),
-                                          index: index,
-                                          patient: patient,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                  
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: 8,
-                                      bottom: 12,
-                                    ),
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: GestureDetector(
-                                        onLongPress: () {
-                                          CRUVM.addPatient(
-                                            PatientModel(id: Uuid().v4()),
-                                          );
-                                        },
-                                        child: TextButton(
-                                          onPressed: () {},
-                                          child: const Text(
-                                            "Cadastrar paciente  +",
-                                            style: TextStyle(
-                                              color: Color(0xFF29439A),
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                              thumbVisibility: true,
+                              trackVisibility: true,
+                              thickness: 6,
+                              radius: const Radius.circular(12),
+                              child: SingleChildScrollView(
+                                controller: scrollController,
+                                padding: const EdgeInsets.only(
+                                  right: 16,
+                                  bottom: 8,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: occurrence.victims.length,
+                                      itemBuilder: (context, index) {
+                                        final patient =
+                                            occurrence.victims[index];
+
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 24,
                                           ),
-                                        ),
-                                      ),
+                                          child: Patientcard(
+                                            key: ValueKey(patient.id),
+                                            index: index,
+                                            patient: patient,
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                          ElevatedButton.icon(
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStateProperty.all(
-                                Color.fromARGB(255, 107, 110, 122),
-                              ),
-                              minimumSize: WidgetStateProperty.all(
-                                Size(double.infinity, 30),
-                              ),
+                        ),
+
+                        const SizedBox(height: 15),
+
+                        ElevatedButton.icon(
+                          style: ButtonStyle(
+                            backgroundColor: WidgetStateProperty.all(
+                              const Color.fromARGB(255, 107, 110, 122),
                             ),
-                            onPressed: () {
-                              if (scrollController.hasClients) {
-                                scrollController.animateTo(
-                                  0,
-                                  duration: const Duration(milliseconds: 500),
-                                  curve: Curves.easeInOut,
-                                );
-                              }
-                            },
-                            icon: const Icon(
-                              Icons.arrow_upward,
-                              color: Colors.white,
-                            ),
-                            label: const Text(
-                              "Voltar ao topo",
-                              style: TextStyle(color: Colors.white),
+                            minimumSize: WidgetStateProperty.all(
+                              const Size(double.infinity, 30),
                             ),
                           ),
-                          SizedBox(height: 15),
-                          ButtomThreeComponent(
-                            text: "Edição realizada",
-                            backgroundColor: Color(0xFF255F58),
-                            foregroundColor: Colors.white,
-                            onPressed: () {
-                              CRUVM.notifyPatientChanged();
-                              Navigator.of(context).pushReplacementNamed("/home");
-                            },
+                          onPressed: () {
+                            if (scrollController.hasClients) {
+                              scrollController.animateTo(
+                                0,
+                                duration: const Duration(milliseconds: 500),
+                                curve: Curves.easeInOut,
+                              );
+                            }
+                          },
+                          icon: const Icon(
+                            Icons.arrow_upward,
+                            color: Colors.white,
                           ),
-                          SizedBox(height: 15),
-                        ],
-                      ),
+                          label: const Text(
+                            'Voltar ao topo',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+
+                        const SizedBox(height: 15),
+
+                        ButtomThreeComponent(
+                          text: 'Edição realizada',
+                          backgroundColor: const Color(0xFF255F58),
+                          foregroundColor: Colors.white,
+                          onPressed: () {
+                            CRUVM.notifyPatientChanged();
+
+                            Navigator.of(context).pushReplacementNamed(
+                              '/home',
+                            );
+                          },
+                        ),
+
+                        const SizedBox(height: 15),
+                      ],
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

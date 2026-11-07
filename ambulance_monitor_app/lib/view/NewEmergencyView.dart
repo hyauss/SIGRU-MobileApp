@@ -1,4 +1,4 @@
-import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
+
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/view/ReportInabilityView.dart';
@@ -8,95 +8,269 @@ import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class NewEmergencyView extends StatelessWidget {
+class NewEmergencyView extends StatefulWidget {
   final OccurrenceModel occurrence;
-  const NewEmergencyView({super.key, required this.occurrence});
+
+  const NewEmergencyView({
+    super.key,
+    required this.occurrence,
+  });
+
+  @override
+  State<NewEmergencyView> createState() => _NewEmergencyViewState();
+}
+
+class _NewEmergencyViewState extends State<NewEmergencyView> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
+    final occurrence = widget.occurrence;
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
       ),
       child: Column(
         children: [
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFEE0BD),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFEE0BD),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
               ),
             ),
             child: const Text(
-              "NOVA EMERGÊNCIA RECEBIDA",
+              'NOVA EMERGÊNCIA RECEBIDA',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: Colors.black,
+              ),
             ),
           ),
 
+          // INFORMAÇÕES DA OCORRÊNCIA
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (occurrence.occurrenceType == OccurrenceType.ONGOING) ...[
-                    Container(
-                      height: 35,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF98CCDC),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Text(
-                          "Emergência em andamento",
-                          textAlign: TextAlign.center,
-                          style: TextDesignSystem.title,
-                        ),
-                      ),
-                    ),
-                  ],
+            child: ScrollbarTheme(
+              data: ScrollbarThemeData(
+                thumbColor: WidgetStateProperty.all(
+                  const Color(0xFF00BCD4),
+                ),
+                trackColor: WidgetStateProperty.all(
+                  const Color(0xFFE2E1E1),
+                ),
+                trackBorderColor: WidgetStateProperty.all(
+                  Colors.transparent,
+                ),
+              ),
+              child: Scrollbar(
+                controller: _scrollController,
+                thumbVisibility: true,
+                trackVisibility: true,
+                thickness: 6,
+                radius: const Radius.circular(12),
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.only(
+                    left: 16,
+                    right: 28,
+                    top: 16,
+                    bottom: 16,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // ALERTA 3S
+                      if (occurrence.tem3S) ...[
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEDCA91),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '3S detectado',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black,
+                                ),
+                              ),
 
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Horário da ocorrência",
-                    value: "${occurrence.timeOfOccurrence}",
+                              const SizedBox(height: 8),
+
+                              if (occurrence.forteValenciaSocial)
+                                const Text(
+                                  '• Forte Valência Social',
+                                ),
+
+                              if (occurrence.etiologiaPotencialmenteGrave)
+                                const Text(
+                                  '• Etiologia potencialmente grave',
+                                ),
+
+                              if (occurrence.semiologiaPotencialmenteGrave)
+                                const Text(
+                                  '• Semiologia potencialmente grave',
+                                ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 20),
+                      ],
+
+                      // DESCRIÇÃO DA OCORRÊNCIA
+                      if (occurrence.observations.trim().isNotEmpty) ...[
+                        TitleAndTextComponent(
+                          title: 'Descrição da ocorrência',
+                          value: occurrence.observations,
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // HORÁRIO DA OCORRÊNCIA
+                      TitleAndTextComponent(
+                        title: 'Horário da ocorrência',
+                        value: (() {
+                          final data = DateTime.tryParse(
+                            occurrence.timeOfOccurrence.toString(),
+                          );
+
+                          if (data == null) {
+                            return 'Não informado';
+                          }
+
+                          final dia =
+                              data.day.toString().padLeft(2, '0');
+                          final mes =
+                              data.month.toString().padLeft(2, '0');
+                          final ano = data.year;
+                          final hora =
+                              data.hour.toString().padLeft(2, '0');
+                          final minuto =
+                              data.minute.toString().padLeft(2, '0');
+
+                          return '$dia/$mes/$ano às $hora:$minuto';
+                        })(),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // APELIDO
+                      TitleAndTextComponent(
+                        title: 'Apelido',
+                        value: occurrence.emergencyMotive,
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // MUNICÍPIO
+                      TitleAndTextComponent(
+                        title: 'Município',
+                        value: occurrence.municipio,
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // BAIRRO
+                      if (occurrence.bairro.trim().isNotEmpty) ...[
+                        TitleAndTextComponent(
+                          title: 'Bairro',
+                          value: occurrence.bairro,
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // LOGRADOURO
+                      TitleAndTextComponent(
+                        title: 'Logradouro',
+                        value: occurrence.logradouro,
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // NÚMERO
+                      if (occurrence.numero.trim().isNotEmpty) ...[
+                        TitleAndTextComponent(
+                          title: 'Número',
+                          value: occurrence.numero,
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // PONTO DE REFERÊNCIA
+                      TitleAndTextComponent(
+                        title: 'Ponto de referência',
+                        value: occurrence.referenciaLocal,
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // AVENIDA PRÓXIMA CONHECIDA
+                      if (occurrence.avenidaProxima.trim().isNotEmpty) ...[
+                        TitleAndTextComponent(
+                          title: 'Avenida próxima conhecida',
+                          value: occurrence.avenidaProxima,
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // REFERÊNCIA NA AVENIDA
+                      if (occurrence.referenciaAvenida.trim().isNotEmpty) ...[
+                        TitleAndTextComponent(
+                          title:
+                              'Ponto de referência na avenida para acessar o local',
+                          value: occurrence.referenciaAvenida,
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // NÚMERO DE VÍTIMAS
+                      if (occurrence.quantidadeVitimas != null) ...[
+                        TitleAndTextComponent(
+                          title: 'Número de vítimas',
+                          value: '${occurrence.quantidadeVitimas}',
+                        ),
+
+                        const SizedBox(height: 16),
+                      ],
+
+                      // GRAVIDADE
+                      TitleAndTextComponent(
+                        title: 'Gravidade',
+                        value: occurrence.classificacaoRisco,
+                      ),
+
+                      const SizedBox(height: 16),
+                    ],
                   ),
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Endereço",
-                    value: occurrence.address,
-                  ),
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Número de vitímas",
-                    value: "${occurrence.victims.length}",
-                  ),
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Motivo da emergência",
-                    value: occurrence.emergencyMotive,
-                  ),
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Natureza da emergência",
-                    value: occurrence.emergencyNature,
-                  ),
-                  SizedBox(height: 16),
-                  TitleAndTextComponent(
-                    title: "Observações",
-                    value: occurrence.observations,
-                  ),
-                  SizedBox(height: 16),
-                ],
+                ),
               ),
             ),
           ),
@@ -104,46 +278,55 @@ class NewEmergencyView extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(25),
-            decoration: BoxDecoration(color: const Color(0xFFFEE0BD)),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFEE0BD),
+            ),
             child: Column(
               children: [
                 ButtomOneComponent(
-                    text: "Iniciar atendimento",
-                    backgroundColor: Color(0xFFF99C30),
-                    foregroundColor: Colors.black,
-                    onPressed: () async {
+                  text: 'Iniciar atendimento',
+                  backgroundColor: const Color(0xFFF99C30),
+                  foregroundColor: Colors.black,
+                  onPressed: () async {
+                    try {
+                      await ambulanceVM.setAvailability(
+                        AmbulanceStatus.inRoute,
+                      );
 
-                        try {
-                            await ambulanceVM.setAvailability(AmbulanceStatus.inRoute);
+                      if (!context.mounted) return;
 
-                            if (!context.mounted) return;
-
-                            Navigator.of(context).pushReplacementNamed('/InRouteView');
-                        } catch (e) {
-                            debugPrint('[SAMU] Erro ao iniciar atendimento: $e');
-                        }
-                    },
-                  ),
+                      Navigator.of(context).pushReplacementNamed(
+                        '/InRouteView',
+                      );
+                    } catch (e) {
+                      debugPrint(
+                        '[SAMU] Erro ao iniciar atendimento: $e',
+                      );
+                    }
+                  },
+                ),
 
                 const SizedBox(height: 10),
+
                 ButtomOneComponent(
-                    text: "Informar impossibilidade",
-                    backgroundColor: Color(0xFFAA2527),
-                    foregroundColor: Colors.white,
-                    onPressed: () async {
+                  text: 'Informar impossibilidade',
+                  backgroundColor: const Color(0xFFAA2527),
+                  foregroundColor: Colors.white,
+                  onPressed: () async {
                     final result = await showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return ReportInabilityView();
-                        },
-                      );
-                      if (result == true && context.mounted) {
-                        Navigator.of(context).pop(true);
-                      }
-                    },
-                  ),
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) {
+                        return ReportInabilityView();
+                      },
+                    );
+
+                    if (result == true && context.mounted) {
+                      Navigator.of(context).pop(true);
+                    }
+                  },
+                ),
               ],
             ),
           ),
