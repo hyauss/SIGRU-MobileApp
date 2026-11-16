@@ -17,6 +17,10 @@ class CRUViewModel extends ChangeNotifier {
   bool isLoading = false;
   bool ambulanceReleasedByRO = false;
 
+  bool _isManuallyDisconnected = false;
+  Timer? _reconnectTimer;
+  int _reconnectDelaySeconds = 2;
+
   void Function(OccurrenceModel cancelledOccurrence)? onOccurrenceCancelled;
 
   CRUViewModel(this.cruService, {this.ambulanceService}) {
@@ -61,12 +65,26 @@ class CRUViewModel extends ChangeNotifier {
     }
   }
 
+  void _scheduleReconnect([String? ambulancePlate]) {
+    if (_isManuallyDisconnected) return;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = Timer(Duration(seconds: _reconnectDelaySeconds), () {
+      debugPrint('[CRUViewModel] Tentando reconectar WebSocket da CRU (intervalo: ${_reconnectDelaySeconds}s)...');
+      loadOccurrence(ambulancePlate);
+    });
+    _reconnectDelaySeconds = (_reconnectDelaySeconds * 2).clamp(2, 30);
+  }
+
   Future<void> loadOccurrence([String? ambulancePlate]) async {
+    _isManuallyDisconnected = false;
+    _reconnectTimer?.cancel();
+
     try {
       await _occurrenceSubscription?.cancel();
       _occurrenceSubscription = null;
 
       final stream = await cruService.connect(ambulancePlate);
+      _reconnectDelaySeconds = 2; // Conexão estabelecida, reseta o intervalo de retry
 
       _occurrenceSubscription = stream.listen(
         (newOccurrence) async {
@@ -88,13 +106,16 @@ class CRUViewModel extends ChangeNotifier {
         },
         onError: (error) {
           debugPrint('[CRUViewModel] Erro no WebSocket: $error');
+          _scheduleReconnect(ambulancePlate);
         },
         onDone: () {
           debugPrint('[CRUViewModel] Conexão WebSocket encerrada.');
+          _scheduleReconnect(ambulancePlate);
         },
       );
     } catch (e) {
       debugPrint('[CRUViewModel] Erro ao conectar WebSocket da CRU: $e');
+      _scheduleReconnect(ambulancePlate);
     }
   }
 
@@ -170,6 +191,9 @@ class CRUViewModel extends ChangeNotifier {
   }
 
   void disconnect(){
+    _isManuallyDisconnected = true;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
     _occurrenceSubscription?.cancel();
     _occurrenceSubscription = null;
     cruService.disconnect();

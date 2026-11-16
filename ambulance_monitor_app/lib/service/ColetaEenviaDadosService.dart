@@ -1,11 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:ambulance_monitor_app/core/database/app_database.dart';
 import 'package:ambulance_monitor_app/globals.dart' as globals;
-import 'package:ambulance_monitor_app/globals.dart';
 import 'package:ambulance_monitor_app/service/LocalizacaoService.dart';
 import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
+import 'package:ambulance_monitor_app/service/SyncManagerService.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:http/http.dart' as http;
 
 //TODO resolver variaveis idVictim, situacaoEmergencia e prioridade
 
@@ -14,7 +15,7 @@ Future<Map<String, dynamic>> coletaEenviaDados(placa, String rg) async {
   final latitude = posicao.latitude;
   final longitude = posicao.longitude;
 
-  //Fazer o parse dos dados
+  // Fazer o parse dos dados
   try {
     final parses = await parseOBDII();
     final rpm = parses['rpm'];
@@ -38,7 +39,7 @@ Future<Map<String, dynamic>> coletaEenviaDados(placa, String rg) async {
       "placaAmbulance": placa,
       "rgSocorrista": rg,
       "idVictim": globals.idVitima,
-      "dataHora": DateTime.now().toIso8601String(),
+      "dataHora": DateTime.now().toUtc().toIso8601String(),
       "rpm": rpm,
       "velocidade": velocidade,
       "nivelDeCombustivel": nivelDeCombustivel,
@@ -59,24 +60,12 @@ Future<Map<String, dynamic>> coletaEenviaDados(placa, String rg) async {
       "longitude": longitude,
       "situacaoEmergencia": 0,
     };
-    final url = Uri.parse("http://$ip:8080/ambulanceTracking");
 
-    try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(dados),
-      );
+    // 1. Salva imediatamente no banco local Drift com política de retenção de 24h
+    await AppDatabase.instance.enqueueTelemetry(jsonEncode(dados));
 
-      if (response.body == "true") {
-        print('Dados enviados com sucesso!');
-      } else {
-        print('Erro ao enviar dados: ${response.statusCode}');
-        print('Resposta: ${response.body}');
-      }
-    } catch (e) {
-      print('Erro na requisição: $e');
-    }
+    // 2. Dispara a sincronização em background caso haja conexão ativa
+    unawaited(SyncManagerService.instance.flushPendingTelemetry());
 
     return dados;
   } catch (e) {

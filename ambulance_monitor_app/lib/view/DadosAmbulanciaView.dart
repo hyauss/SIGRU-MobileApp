@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
-import 'package:ambulance_monitor_app/service/BuildInfoCardService.dart';
 import 'package:ambulance_monitor_app/service/ColetaEenviaDadosService.dart';
+import 'package:ambulance_monitor_app/view/components/SyncStatusBadge.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -53,6 +52,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
         backgroundColor: const Color(0xFFE2E1E1),
         title: const Text(''),
         actions: [
+          const Padding(
+            padding: EdgeInsets.only(top: 10, right: 12),
+            child: SyncStatusBadge(),
+          ),
           Padding(
             padding: const EdgeInsets.only(top: 10, right: 20),
             child: Text(

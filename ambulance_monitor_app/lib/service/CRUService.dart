@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:ambulance_monitor_app/core/ApiConfig.dart';
 import 'package:ambulance_monitor_app/core/SecureStorage.dart';
+import 'package:ambulance_monitor_app/core/database/app_database.dart';
 import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
+import 'package:ambulance_monitor_app/service/SyncManagerService.dart';
 import 'package:ambulance_monitor_app/service/TokenService.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -45,9 +49,12 @@ class CRUService {
 
         if (json['tipo'] == 'AMBULANCIA_LIBERADA_RO') {
           onAmbulanceReleased?.call();
+          SecureStorage.clearOccurrence();
           return null;
         }
 
+        // Salva cache da ocorrência para uso offline
+        SecureStorage.saveOccurrence(message);
         return OccurrenceModel.fromJson(json);
       })
       .where((occurrence) => occurrence != null)
@@ -70,12 +77,14 @@ class CRUService {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-      );
+      ).timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {
+        await SecureStorage.saveOccurrence(response.body);
         final json = jsonDecode(response.body);
         return OccurrenceModel.fromJson(json);
       } else if (response.statusCode == 404) {
+        await SecureStorage.clearOccurrence();
         return null;
       } else {
         throw Exception(
@@ -83,7 +92,14 @@ class CRUService {
         );
       }
     } catch (e) {
-      throw Exception('Erro ao realizar busca de ocorrência: $e');
+      debugPrint('[CRUService] Erro de rede ao buscar ocorrência: $e. Consultando cache local...');
+      final cached = await SecureStorage.getCachedOccurrence();
+      if (cached != null) {
+        try {
+          return OccurrenceModel.fromJson(jsonDecode(cached));
+        } catch (_) {}
+      }
+      return null;
     }
   }
 
@@ -94,49 +110,56 @@ class CRUService {
 
   void Function()? onAmbulanceReleased;
 
-    //TODO: Tem protocolo quando eu dou report numa inability?
-    Future<void> reportInability(String motive) async {
+  Future<void> reportInability(String motive) async {
     final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/patch');
-
     final token = await SecureStorage.getToken();
+    final bodyJson = jsonEncode({'inability': motive});
 
     try {
       final response = await http.patch(
         url,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({'inability': motive}),
-      );
+        body: bodyJson,
+      ).timeout(const Duration(seconds: 6));
+
       if (response.statusCode == 200) {
         return;
-      }else{
+      } else {
         throw Exception(
-        'Erro ao atualizar reportInability: ${response.statusCode}',
-      );
+          'Erro ao atualizar reportInability: ${response.statusCode}',
+        );
       }
     } catch (e) {
-      throw Exception('Erro ao realizar atualização de reportInability: $e');
+      debugPrint('[CRUService] Falha ao reportar incapacidade. Enfileirando offline: $e');
+      await AppDatabase.instance.enqueueAction(
+        actionType: 'REPORT_INABILITY',
+        endpoint: '/occurrence/patch',
+        httpMethod: 'PATCH',
+        payload: bodyJson,
+      );
+      unawaited(SyncManagerService.instance.flushPendingActions());
     }
   }
 
   Future<void> updatePatients(List<PatientModel> patients) async {
     final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/patch');
-
     final token = await SecureStorage.getToken();
+    final bodyJson = jsonEncode({
+      'victims': patients.map((p) => p.toJson()).toList(),
+    });
 
     try {
       final response = await http.patch(
         url,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({
-          'victims': patients.map((p) => p.toJson()).toList(),
-        }),
-      );
+        body: bodyJson,
+      ).timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
         return;
@@ -146,7 +169,14 @@ class CRUService {
         );
       }
     } catch (e) {
-      throw Exception('Erro ao atualizar pacientes da ocorrência: $e');
+      debugPrint('[CRUService] Falha de rede ao atualizar pacientes. Enfileirando offline: $e');
+      await AppDatabase.instance.enqueueAction(
+        actionType: 'UPDATE_PATIENTS',
+        endpoint: '/occurrence/patch',
+        httpMethod: 'PATCH',
+        payload: bodyJson,
+      );
+      unawaited(SyncManagerService.instance.flushPendingActions());
     }
   }
 
@@ -155,27 +185,28 @@ class CRUService {
     required String descricao,
   }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}/occurrence/patch');
-
     final token = await SecureStorage.getToken();
+    final bodyJson = jsonEncode({
+      'cancelamento': {
+        'motivo': motivo,
+        'descricao': descricao,
+      },
+      'status': 'CANCELADA',
+      'occurrenceType': 'CANCELLED',
+    });
 
     try {
       final response = await http.patch(
         url,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({
-          'cancelamento': {
-            'motivo': motivo,
-            'descricao': descricao,
-          },
-          'status': 'CANCELADA',
-          'occurrenceType': 'CANCELLED',
-        }),
-      );
+        body: bodyJson,
+      ).timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
+        await SecureStorage.clearOccurrence();
         return;
       } else {
         throw Exception(
@@ -183,50 +214,58 @@ class CRUService {
         );
       }
     } catch (e) {
-      throw Exception('Erro ao cancelar ocorrência: $e');
+      debugPrint('[CRUService] Falha de rede ao cancelar ocorrência. Enfileirando offline: $e');
+      await AppDatabase.instance.enqueueAction(
+        actionType: 'CANCEL_OCCURRENCE',
+        endpoint: '/occurrence/patch',
+        httpMethod: 'PATCH',
+        payload: bodyJson,
+      );
+      await SecureStorage.clearOccurrence();
+      unawaited(SyncManagerService.instance.flushPendingActions());
     }
   }
 
   Future<void> completeTriage(List<PatientModel> patients) async {
     final token = await SecureStorage.getToken();
+    final bodyJson = jsonEncode({
+      'victims': patients.map((p) => p.toJson()).toList(),
+      'triageCompleted': true,
+    });
 
-    if (token == null) {
-      throw Exception('Token não encontrado.');
-    }
+    try {
+      final response = await http.patch(
+        Uri.parse('${ApiConfig.baseUrl}/occurrence/patch'),
+        headers: {
+          'Content-Type': 'application/json',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+        },
+        body: bodyJson,
+      ).timeout(const Duration(seconds: 6));
 
-    final response = await http.patch(
-      Uri.parse('${ApiConfig.baseUrl}/occurrence/patch'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-      body: jsonEncode({
-        'victims': patients.map((p) => p.toJson()).toList(),
-        'triageCompleted': true,
-      }),
-    );
-
-    if (response.statusCode != 200) {
-      throw Exception(
-        'Erro ao finalizar triagem: ${response.statusCode}',
+      if (response.statusCode != 200) {
+        throw Exception(
+          'Erro ao finalizar triagem: ${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      debugPrint('[CRUService] Falha de rede ao finalizar triagem. Enfileirando offline: $e');
+      await AppDatabase.instance.enqueueAction(
+        actionType: 'COMPLETE_TRIAGE',
+        endpoint: '/occurrence/patch',
+        httpMethod: 'PATCH',
+        payload: bodyJson,
       );
+      unawaited(SyncManagerService.instance.flushPendingActions());
     }
   }
 
   /// Registra o abandono de cena pela vítima.
-  ///
-  /// Envia a descrição obrigatória ao backend, que encerra
-  /// a ocorrência e disponibiliza a ambulância.
   Future<void> abandonScene({
     required String occurrenceId,
     required String motivo,
   }) async {
     final token = await SecureStorage.getToken();
-
-    if (token == null || token.isEmpty) {
-      throw Exception('Token não encontrado.');
-    }
-
     final descricao = motivo.trim();
 
     if (descricao.isEmpty) {
@@ -236,23 +275,37 @@ class CRUService {
     final url = Uri.parse(
       '${ApiConfig.baseUrl}/occurrence/$occurrenceId/abandonar-cena',
     );
+    final bodyJson = jsonEncode({
+      'descricao': descricao,
+    });
 
-    final response = await http.patch(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-      body: jsonEncode({
-        'descricao': descricao,
-      }),
-    );
+    try {
+      final response = await http.patch(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+        },
+        body: bodyJson,
+      ).timeout(const Duration(seconds: 6));
 
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception(
-        'Erro ao registrar abandono de cena: '
-        '${response.statusCode} - ${response.body}',
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw Exception(
+          'Erro ao registrar abandono de cena: '
+          '${response.statusCode} - ${response.body}',
+        );
+      }
+      await SecureStorage.clearOccurrence();
+    } catch (e) {
+      debugPrint('[CRUService] Falha de rede ao abandonar cena. Enfileirando offline: $e');
+      await AppDatabase.instance.enqueueAction(
+        actionType: 'ABANDON_SCENE',
+        endpoint: '/occurrence/$occurrenceId/abandonar-cena',
+        httpMethod: 'PATCH',
+        payload: bodyJson,
       );
+      await SecureStorage.clearOccurrence();
+      unawaited(SyncManagerService.instance.flushPendingActions());
     }
   }
 }
