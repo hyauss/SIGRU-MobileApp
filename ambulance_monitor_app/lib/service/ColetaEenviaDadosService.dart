@@ -11,7 +11,22 @@ import 'package:geolocator/geolocator.dart';
 
 //TODO resolver variaveis idVictim, situacaoEmergencia e prioridade
 
-Future<Map<String, dynamic>> coletaEenviaDados(dynamic placa, String rg) async {
+/// Resultado da coleta que separa os dados do payload da API dos alertas internos
+class TelemetriaResult {
+  final Map<String, dynamic> dados;
+  final bool obdiiFalhou;
+  final bool gpsFalhou;
+
+  TelemetriaResult({
+    required this.dados,
+    this.obdiiFalhou = false,
+    this.gpsFalhou = false,
+  });
+
+  bool get hasWarning => obdiiFalhou || gpsFalhou;
+}
+
+Future<TelemetriaResult> coletaEenviaDados(dynamic placa, String rg) async {
   double? latitude;
   double? longitude;
   bool gpsFalhou = false;
@@ -61,7 +76,9 @@ Future<Map<String, dynamic>> coletaEenviaDados(dynamic placa, String rg) async {
   final airbag = parses['airbag'];
   final controleEstabilidade = parses['controleEstabilidade'];
 
-  final dados = {
+  // 3. Payload estritamente compatível com o backend (/ambulanceTracking)
+  // NENHUM campo adicional é inserido neste Map para garantir compatibilidade total
+  final dados = <String, dynamic>{
     "placaAmbulance": placa,
     "rgSocorrista": rg,
     "idVictim": globals.idVitima,
@@ -85,12 +102,9 @@ Future<Map<String, dynamic>> coletaEenviaDados(dynamic placa, String rg) async {
     "latitude": latitude,
     "longitude": longitude,
     "situacaoEmergencia": 0,
-    "hasWarning": obdiiFalhou || gpsFalhou,
-    "obdiiError": obdiiFalhou,
-    "gpsError": gpsFalhou,
   };
 
-  // 3. Salva SEMPRE no banco local Drift, garantindo que mesmo sem OBDII a localização é registrada
+  // 4. Salva SEMPRE no banco local Drift apenas o payload oficial esperado pelo servidor
   try {
     await AppDatabase.instance.enqueueTelemetry(jsonEncode(dados));
     unawaited(SyncManagerService.instance.flushPendingTelemetry());
@@ -98,5 +112,10 @@ Future<Map<String, dynamic>> coletaEenviaDados(dynamic placa, String rg) async {
     debugPrint("[ColetaEenviaDados] Erro ao enfileirar telemetria no Drift: $e");
   }
 
-  return dados;
+  // Retorna os dados e as flags de aviso separadamente para uso da UI
+  return TelemetriaResult(
+    dados: dados,
+    obdiiFalhou: obdiiFalhou,
+    gpsFalhou: gpsFalhou,
+  );
 }

@@ -371,9 +371,9 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
 
   iniciarEnvioPeriodico() {
     if (mounted) {
-      debugPrint('iniciarEnvioPeriodico chamado (intervalo: 10s)');
+      debugPrint('iniciarEnvioPeriodico chamado (intervalo: 15s)');
       timer?.cancel();
-      timer = Timer.periodic(const Duration(seconds: 10), (Timer t) async {
+      timer = Timer.periodic(const Duration(seconds: 15), (Timer t) async {
         debugPrint("Timer de coleta disparado");
         try {
           LocationPermission permission = await Geolocator.checkPermission();
@@ -382,7 +382,8 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
           }
 
           // A coleta SEMPRE salva no banco local Drift, independente de falhas no OBDII
-          final dados = await coletaEenviaDados(placa, rg);
+          final resultado = await coletaEenviaDados(placa, rg);
+          final dados = resultado.dados;
 
           // Geocodificação reversa segura (evita crash se offline ou sem dados)
           String? enderecoFormatado;
@@ -431,7 +432,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
           }
 
           // Notificação de dados incompletos ou falha no OBDII (sem bloquear a coleta periódica)
-          if (dados['hasWarning'] == true && mounted && !_isWarningDialogShowing) {
+          if (resultado.hasWarning && mounted && !_isWarningDialogShowing) {
             if (ModalRoute.of(context)?.isCurrent == true) {
               _isWarningDialogShowing = true;
               showDialog(
@@ -440,7 +441,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
                     (ctx) => AlertDialog(
                       title: const Text('⚠️ OBDII Desconectado'),
                       content: Text(
-                        dados['obdiiError'] == true
+                        resultado.obdiiFalhou
                             ? 'Não foi possível ler os dados do veículo pelo OBDII. A localização e outros dados continuam sendo registrados normalmente.'
                             : 'Atenção: alguns dados não puderam ser coletados.',
                       ),
@@ -448,7 +449,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
                         TextButton(
                           onPressed: () {
                             Navigator.of(ctx).pop();
-                            if (dados['obdiiError'] == true) {
+                            if (resultado.obdiiFalhou) {
                               Navigator.of(context).pushNamed('/bluetooth');
                             }
                           },
