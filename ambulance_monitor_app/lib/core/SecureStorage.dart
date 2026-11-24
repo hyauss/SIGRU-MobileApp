@@ -4,6 +4,7 @@ class SecureStorage {
   static const _storage = FlutterSecureStorage();
 
   static const _tokenKey = 'auth_token';
+  static const _occurrenceKey = 'cached_occurrence';
 
   static Future<void> saveToken(String token) async {
     await _storage.write(
@@ -18,6 +19,21 @@ class SecureStorage {
 
   static Future<void> deleteToken() async {
     await _storage.delete(key: _tokenKey);
+  }
+
+  static Future<void> saveOccurrence(String occurrenceJson) async {
+    await _storage.write(
+      key: _occurrenceKey,
+      value: occurrenceJson,
+    );
+  }
+
+  static Future<String?> getCachedOccurrence() async {
+    return await _storage.read(key: _occurrenceKey);
+  }
+
+  static Future<void> clearOccurrence() async {
+    await _storage.delete(key: _occurrenceKey);
   }
 
   static Future<void> clearAll() async {
