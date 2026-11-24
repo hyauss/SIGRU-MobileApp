@@ -1,2 +1,5 @@
 String? idVitima;
-String? ip = "192.168.1.5";
+String? ip = const String.fromEnvironment(
+  'API_HOST',
+  defaultValue: 'localhost',
+);

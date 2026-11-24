@@ -24,7 +24,9 @@ Cross-platform mobile application for emergency responders and ambulance crews, 
 
 ## About
 
-**Plataforma Inteligente Mobile App** is the mobile client for emergency responders and paramedics (SAMU / Emergency Fleet). Developed with Flutter, the application connects directly to the vehicle's onboard diagnostics port using Bluetooth Serial OBD-II readers to monitor real-time mechanical health, streams live GPS tracking data to the central dispatch console via WebSockets, and alerts paramedics of new emergency dispatches with audible audio cues and visual banners.
+**Plataforma Inteligente Mobile App** is the mobile client for emergency responders and ambulance crews, developed as an academic capstone project (TCC) under the Mackenzie Smart Cities initiative. Built with Flutter, the application connects directly to the vehicle's onboard diagnostics port using Bluetooth Serial OBD-II readers to monitor real-time mechanical health, streams live GPS tracking data to the central dispatch console via WebSockets, and alerts paramedics of new emergency dispatches with audible audio cues and visual banners.
+
+> **Academic Disclaimer:** This project is an academic prototype inspired by Brazilian public emergency response workflows (SAMU 192). Any SAMU visual assets included in `assets/imagens/` and `handoff_app/` are used exclusively for academic demonstration purposes and are not covered by the MIT License; this project has no official affiliation with SAMU or the Brazilian Ministry of Health.
 
 The application also streamlines the final leg of emergency response by providing a digital handoff interface to transfer vital victim signs and incident context directly to the receiving hospital team upon arrival.
 
@@ -64,18 +66,31 @@ flutter pub get
 flutter run
 ```
 
+By default, the app connects to `http://localhost:8080` (`ws://localhost:8080`). To point to a custom backend server or LAN host, pass `--dart-define` flags:
+
+```bash
+flutter run \
+  --dart-define=API_BASE_URL=https://your-backend-host \
+  --dart-define=WS_BASE_URL=wss://your-backend-host \
+  --dart-define=API_HOST=your-lan-or-backend-host
+```
+
 ## Project Structure
 
 ```
 PlataformaInteligenteMobileApp/
 ├── ambulance_monitor_app/          Flutter mobile codebase
 │   ├── lib/
-│   │   ├── services/               WebSocket client, OBD-II Bluetooth reader, geolocation
-│   │   ├── providers/              Authentication and emergency state management
-│   │   ├── views/                  Dispatch notifications, victim handoff, telemetry dashboard
+│   │   ├── controller/             OBD-II hardware controller
+│   │   ├── core/                   API config (dart-define), secure storage, design system
+│   │   ├── model/                  Ambulance, Occurrence, Patient, User, Login models
+│   │   ├── service/                WebSocket client, OBD-II Bluetooth reader, geolocation, HTTP services
+│   │   ├── view/                   Login, dispatch notifications, victim handoff, telemetry screens
+│   │   ├── viewModel/              CRU reactive state management
+│   │   ├── globals.dart            Runtime host and session helpers
 │   │   └── main.dart               Flutter entry point and route setup
 │   ├── assets/
-│   │   ├── imagens/                SAMU branding, vehicle status icons, medical kit assets
+│   │   ├── imagens/                Vehicle status icons, medical kit and prototype branding assets
 │   │   └── sounds/                 Emergency audio alert beeps (.mp3)
 │   └── pubspec.yaml                Dependencies and asset declarations
 └── handoff_app/                    UI prototypes and graphic assets for hospital handoff screens
