@@ -21,7 +21,7 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
 
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.watch<CRUViewModel>();
+    final cruVM = context.watch<CRUViewModel>();
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -99,18 +99,18 @@ class _ReportIRiscViewState extends State<ReportIRiscView> {
                       setState(() => _isSending = true);
 
                       try {
-                        await CRUVM.reportInability(relato);
+                        await cruVM.reportInability(relato);
 
-                        if (!mounted) return;
+                        if (!context.mounted) return;
 
-                        CRUVM.clearOccurrence();
+                        cruVM.clearOccurrence();
 
                         Navigator.of(context).pushNamedAndRemoveUntil(
                           '/home',
                           (route) => false,
                         );
                       } catch (e) {
-                        if (!mounted) return;
+                        if (!context.mounted) return;
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(

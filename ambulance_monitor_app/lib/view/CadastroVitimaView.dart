@@ -174,6 +174,7 @@ class _CadastroVitimaViewState extends State<CadastroVitimaView> {
                           alarmeFrequenciaRespiratoria!,
                           alarmeSaturacaoOxigenio!,
                         ).then((id) {
+                          if (!context.mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Atendimento iniciado'),
@@ -195,8 +196,8 @@ class _CadastroVitimaViewState extends State<CadastroVitimaView> {
                       ),
                     ),
                     onPressed: () {
-                      if (_formKey.currentState?.validate() ??
-                          false && globals.idVitima != null) {
+                      if ((_formKey.currentState?.validate() ?? false) &&
+                          globals.idVitima != null) {
                         _formKey.currentState?.save();
                         vitimaServiceUpdate(
                           globals.idVitima!,

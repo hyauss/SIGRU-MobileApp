@@ -39,8 +39,8 @@ class _InRouteViewState extends State<InRouteView> {
 
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.watch<CRUViewModel>();
-    final occurrence = CRUVM.occurrence;
+    final cruVM = context.watch<CRUViewModel>();
+    final occurrence = cruVM.occurrence;
     final ambulanceVM = context.watch<AmbulanceViewModel>();
     return PopScope(
       canPop: false,

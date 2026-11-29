@@ -1,4 +1,5 @@
 import 'package:ambulance_monitor_app/controller/obdii_controller.dart';
+import 'package:flutter/foundation.dart';
 
 /// Função principal que coleta e interpreta os dados do OBDII
 Future<Map<String, dynamic>> parseOBDII() async {
@@ -12,7 +13,7 @@ Future<Map<String, dynamic>> parseOBDII() async {
     try {
       final raw = await getter();
       if (raw == 'NO_DATA') return null;
-      print('[PARSER] Dado obtido "$nome');
+      debugPrint('[PARSER] Dado obtido "$nome');
       return parser(raw);
     } catch (e) {
       throw Exception('[OBDII] Erro ao obter "$nome": $e');

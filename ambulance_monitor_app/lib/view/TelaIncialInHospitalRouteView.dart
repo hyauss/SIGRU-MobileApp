@@ -35,9 +35,9 @@ class _TelaIncialInHospitalRouteViewState
 
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.watch<CRUViewModel>();
+    final cruVM = context.watch<CRUViewModel>();
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final occurrence = CRUVM.occurrence;
+    final occurrence = cruVM.occurrence;
     if (occurrence == null) {
       return PopScope(
         canPop: false,

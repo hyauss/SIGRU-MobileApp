@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -72,11 +73,11 @@ class BluetoothService {
         ); // pequeno delay de segurança
       }
       _connection = await BluetoothConnection.toAddress(address);
-      print('✅ Conectado a $address');
+      debugPrint('✅ Conectado a $address');
       setBluetoothAdress(address);
       return _connection;
     } catch (e) {
-      print('❌ Falha na conexão com $address: $e');
+      debugPrint('❌ Falha na conexão com $address: $e');
       throw Exception('❌ Falha na conexão com $address: $e');
     }
   }
@@ -85,7 +86,7 @@ class BluetoothService {
     try {
         await _connection!.close();
         await _connection!.finish(); // Aguarda o encerramento completo
-        print('🔌 Dispositivo desconectado.');
+        debugPrint('🔌 Dispositivo desconectado.');
     } catch (e) {
       throw Exception('⚠️ Erro ao desconectar: $e');
     } finally {

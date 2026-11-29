@@ -14,8 +14,8 @@ class BluetoothView extends StatefulWidget {
 
 class _BluetoothViewState extends State<BluetoothView> {
   final BluetoothService _bluetoothService = BluetoothService();
-  final ExpansionTileController _expansionController =
-      ExpansionTileController();
+  final ExpansibleController _expansionController =
+      ExpansibleController();
 
   final ScrollController _scrollController = ScrollController();
 
@@ -231,50 +231,50 @@ class _BluetoothViewState extends State<BluetoothView> {
                             children: [
                               SizedBox(
                                 height: 300,
-                                child: ListView.builder(
-                                  itemCount: _devices.length,
-                                  itemBuilder: (context, index) {
-                                    final device = _devices[index];
+                                child: RadioGroup<BluetoothDevice>(
+                                  groupValue: _selectedDevice,
+                                  onChanged: (BluetoothDevice? value) {
+                                    setState(() {
+                                      _selectedDevice = value;
+                                    });
 
-                                    return Column(
-                                      children: [
-                                        RadioListTile<BluetoothDevice>(
-                                          value: device,
-                                          groupValue: _selectedDevice,
-                                          activeColor:
-                                              const Color(0xFF29439A),
-
-                                          title: Text(
-                                            device.name ??
-                                                'Dispositivo desconhecido',
-                                            style: const TextStyle(
-                                              fontSize: 14,
-                                            ),
-                                          ),
-
-                                          subtitle: Text(
-                                            device.address,
-                                            style: const TextStyle(
-                                              fontSize: 12,
-                                            ),
-                                          ),
-
-                                          secondary: const Icon(
-                                            Icons.bluetooth,
-                                          ),
-
-                                          onChanged:
-                                              (BluetoothDevice? value) {
-                                            setState(() {
-                                              _selectedDevice = value;
-                                            });
-
-                                            _expansionController.collapse();
-                                          },
-                                        ),
-                                      ],
-                                    );
+                                    _expansionController.collapse();
                                   },
+                                  child: ListView.builder(
+                                    itemCount: _devices.length,
+                                    itemBuilder: (context, index) {
+                                      final device = _devices[index];
+
+                                      return Column(
+                                        children: [
+                                          RadioListTile<BluetoothDevice>(
+                                            value: device,
+                                            activeColor:
+                                                const Color(0xFF29439A),
+
+                                            title: Text(
+                                              device.name ??
+                                                  'Dispositivo desconhecido',
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                              ),
+                                            ),
+
+                                            subtitle: Text(
+                                              device.address,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                              ),
+                                            ),
+
+                                            secondary: const Icon(
+                                              Icons.bluetooth,
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                             ],
