@@ -1,12 +1,16 @@
+import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/service/AmbulanceService.dart';
 import 'package:ambulance_monitor_app/service/CRUService.dart';
 import 'package:ambulance_monitor_app/service/LoginService.dart';
+import 'package:ambulance_monitor_app/service/SyncManagerService.dart';
 import 'package:ambulance_monitor_app/service/TokenService.dart';
 import 'package:ambulance_monitor_app/view/AwaitingHospitalBedView.dart';
+import 'package:ambulance_monitor_app/view/AwaitingRadioOperatorView.dart';
 import 'package:ambulance_monitor_app/view/BluetoothView.dart';
 import 'package:ambulance_monitor_app/view/CadastroVitimaView.dart';
 import 'package:ambulance_monitor_app/view/CaseHandoverView.dart';
 import 'package:ambulance_monitor_app/view/DadosAmbulanciaView.dart';
+import 'package:ambulance_monitor_app/view/DadosCRUView.dart';
 import 'package:ambulance_monitor_app/view/InRouteView.dart';
 import 'package:ambulance_monitor_app/view/LoginView.dart';
 import 'package:ambulance_monitor_app/view/PerformingTriageView.dart';
@@ -17,16 +21,18 @@ import 'package:ambulance_monitor_app/view/TelaIncialMRView.dart';
 import 'package:ambulance_monitor_app/view/TelaIncialView.dart';
 import 'package:ambulance_monitor_app/view/editPacientInfoView.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
-import 'package:ambulance_monitor_app/model/OccurrenceModel.dart';
 import 'package:ambulance_monitor_app/viewModel/AuthViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ambulance_monitor_app/view/AwaitingRadioOperatorView.dart';
-import 'package:ambulance_monitor_app/view/DadosCRUView.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
+  // Inicializa o SyncManager logo após o primeiro frame para abertura instantânea da tela
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    SyncManagerService.instance.initialize();
+  });
 }
 
 class MyApp extends StatelessWidget {

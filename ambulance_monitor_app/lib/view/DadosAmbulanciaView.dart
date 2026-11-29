@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/service/ColetaEenviaDadosService.dart';
+import 'package:ambulance_monitor_app/view/components/SyncStatusBadge.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -23,6 +24,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
   String? endereco;
   Timer? timer;
   bool temTimer = false;
+  bool _isWarningDialogShowing = false;
   int? rpm;
   int? velocidade;
   double? nivelDeCombustivel;
@@ -51,6 +53,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
         backgroundColor: const Color(0xFFE2E1E1),
         title: const Text(''),
         actions: [
+          const Padding(
+            padding: EdgeInsets.only(top: 10, right: 12),
+            child: SyncStatusBadge(),
+          ),
           Padding(
             padding: const EdgeInsets.only(top: 10, right: 20),
             child: Text(
@@ -375,21 +381,35 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
           if (permission == LocationPermission.denied) {
             permissao();
           }
-          //Pegando Dados
-          final dados = await coletaEenviaDados(placa, rg);
 
-          List<Placemark>? lugares;
+          // A coleta SEMPRE salva no banco local Drift, independente de falhas no OBDII
+          final resultado = await coletaEenviaDados(placa, rg);
+          final dados = resultado.dados;
 
+          // Geocodificação reversa segura (evita crash se offline ou sem dados)
+          String? enderecoFormatado;
           if (dados['latitude'] != null && dados['longitude'] != null) {
-            lugares = await placemarkFromCoordinates(
-              dados['latitude'],
-              dados['longitude'],
-            );
+            try {
+              final lugares = await placemarkFromCoordinates(
+                dados['latitude'],
+                dados['longitude'],
+              );
+              if (lugares.isNotEmpty) {
+                final l = lugares.first;
+                enderecoFormatado = '${l.street ?? ''}, ${l.subLocality ?? ''} - ${l.subAdministrativeArea ?? ''}';
+              }
+            } catch (_) {
+              // Em modo offline a geocodificação reversa falha, mantém o último endereço conhecido
+            }
           }
+
+          if (mounted) {
             setState(() {
-              latitude = dados['latitude'];
-              longitude = dados['longitude'];
-              endereco = lugares![0].toString();
+              latitude = dados['latitude'] ?? latitude;
+              longitude = dados['longitude'] ?? longitude;
+              if (enderecoFormatado != null) {
+                endereco = enderecoFormatado;
+              }
               rpm = dados['rpm'];
               velocidade = dados['velocidade'];
               nivelDeCombustivel = dados['nivelDeCombustivel'];
@@ -415,25 +435,36 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
           // Verificação de erro do OBDII
           if (mounted) {
             if (ModalRoute.of(context)?.isCurrent == true) {
+              _isWarningDialogShowing = true;
               showDialog(
                 context: context,
                 builder:
-                    (context) => AlertDialog(
-                      title: Text('⚠️ OBDII Desconectado'),
+                    (ctx) => AlertDialog(
+                      title: const Text('⚠️ OBDII Desconectado'),
                       content: Text(
-                        'Não foi possível ler determinado(s) dado(s) do veículo. Verifique a conexão com o OBDII.',
+                        resultado.obdiiFalhou
+                            ? 'Não foi possível ler os dados do veículo pelo OBDII. A localização e outros dados continuam sendo registrados normalmente.'
+                            : 'Atenção: alguns dados não puderam ser coletados.',
                       ),
                       actions: [
                         TextButton(
                           onPressed: () {
-                            Navigator.of(context).pop();
-                            Navigator.of(context).pushNamed('/bluetooth');
+                            Navigator.of(ctx).pop();
+                            if (resultado.obdiiFalhou) {
+                              Navigator.of(context).pushNamed('/bluetooth');
+                            }
                           },
-                          child: Text('OK'),
+                          child: const Text('Verificar Conexão'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(ctx).pop(),
+                          child: const Text('Continuar'),
                         ),
                       ],
                     ),
-              );
+              ).then((_) {
+                _isWarningDialogShowing = false;
+              });
             }
           }
           debugPrint("Erro no Timer: $e");

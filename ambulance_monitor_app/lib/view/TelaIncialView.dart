@@ -2,6 +2,7 @@ import 'package:ambulance_monitor_app/core/designSystem/components/AmbulanceStat
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
 import 'package:ambulance_monitor_app/model/AmbulanceModel.dart';
 import 'package:ambulance_monitor_app/view/NewEmergencyView.dart';
+import 'package:ambulance_monitor_app/view/components/SyncStatusBadge.dart';
 import 'package:ambulance_monitor_app/viewModel/AmbulanceViewModel.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -149,6 +150,10 @@ class _TelaincialviewState extends State<Telaincialview> {
         backgroundColor: const Color(0xFFE2E1E1),
         title: const Text(''),
         actions: [
+          const Padding(
+            padding: EdgeInsets.only(top: 10, right: 12),
+            child: SyncStatusBadge(),
+          ),
           Padding(
             padding: const EdgeInsets.only(top: 10, right: 20),
             child: Text(

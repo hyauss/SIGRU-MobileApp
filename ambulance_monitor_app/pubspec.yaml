@@ -48,10 +48,15 @@ dependencies:
   audioplayers: ^6.5.1
   uuid: ^4.5.1
   web_socket_channel: ^3.0.3
+  drift: ^2.20.0
+  drift_flutter: ^0.2.0
+  connectivity_plus: ^6.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  drift_dev: ^2.20.0
+  build_runner: ^2.4.9
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
