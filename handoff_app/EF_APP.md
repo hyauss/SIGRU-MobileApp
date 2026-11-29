@@ -1,0 +1,430 @@
+﻿# **Especificação Funcional do Aplicativo Interno da Ambulância**
+
+Esse documento especifica o funcionamento do fluxo do aplicativo interno da ambulância, passando por todos os possíveis cenários e telas, para auxiliar o desenvolvimento.
+
+<br>
+
+## **Login**
+**Descrição**: tela inicial ao acessar o aplicativo.
+
+**Requisitos:**
+- O campo "CPF" aceita apenas números e deve ter o place holder "_ _ _ . _ _ _ . _ _ _ - _ _".
+- O campo "Placa da ambulância" deve converter automáticamente letras para maiúsculo e validar o inserido ao sair do campo.
+  - Para validação do campo, considerar os seguintes padrões de placas:
+    - Modelo antigo: ABC-1234
+    - Modelo mercosul: ABC1D23
+  - Caso não seja válido, exibe a mensagem de erro "Formato de placa inválido. Ex: ABC-1234 ou ABC1D23.".
+- No campo de senha deve ser possível ocultar e mostrar o que está digitado, como padrão o digitado é inicialmente ocultado.
+
+**Print da tela:**<br>
+<img src="image.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=207-8&t=FEG6gKXRXLPUEcL0-4
+
+<br><br>
+
+## **Tela inicial - status “Disponível”**
+
+**Descrição:** quando uma ambulância está disponível para ser designada para uma emergência, ela está com o status "disponível". É nesse momento que ela está apta a receber o modal "Nova emergência recebida", indicando um atendimento que ela foi designada pelo Rádio Operador via CRU.
+
+**Requisitos:**
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados da ambulância", "Configurações Bluetooth" e "Desconectar".
+- Não é possível executar nenhuma ação na "Tela Inicial", apenas aguardar para receber uma nova ocorrência.
+
+**Print da tela:**<br>
+<img src="image-1.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=2-185&t=FEG6gKXRXLPUEcL0-4
+
+
+### **Nova emergência recebida**
+
+**Descrição:** quando o Rádio Operador designa a ambulância para uma emergência é exibido um modal com as informações da ocorrência.
+
+**Requisitos:**
+- Esse modal deve ter um som de alerta ao ser recebido.
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- As informações exibidas são as informações coletadas pelo Técnico Auxiliar, no CRU, as que estão no print são ilustrativas, caso o Técnico consiga extrair apenas o Endereço, então apenas Endereço é exibido.
+- O horário da ocorrência é o horário que o Técnico Auxiliar abriu a ocorrência no CRU.
+- Caso a emergência já esteja em andamento, isso é, outra(s) ambulância(s) já foram designadas anteriormente, é exibido a tag de "Emergência em andamento".
+- Caso o usuário opte por informar impossibilidade será necessário explicar o motivo e enviar para o CRU, para que o Rádio Operador designe outra ambulância.
+- Ao informar impossibilidade o modal é fechado e volta para a mesma tela anterior, com status "Disponível".
+ 
+**Print da tela:**
+| Nova ocorrência, primeira ambulância solicitada | Nova ocorrência, que já está em andamento | Informar impossibilidade |
+|--|--|--|
+| <img src="image-2.png" width="90%"> | <img src="image-3.png" width="90%"> | <img src="image-5.png" width="80%">
+
+**Link para protótipo:**
+- Nova ocorrência, primeira ambulância solicitada: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=193-45&t=SY424tPzP9rRT1w0-4
+- Nova ocorrência, que já está em andamento: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=217-730&t=SY424tPzP9rRT1w0-4
+- Informar impossibilidade: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=222-6&t=SY424tPzP9rRT1w0-4
+
+<br><br>
+
+## **Tela inicial - status “Em deslocamento até emergência”**
+
+**Descrição:** após iniciar o atendimento a ambulância passa para esse status, até que o usuário indique "Chegou no local".
+
+**Requisitos:**
+- O botão "Chegou no local" é do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Devem ser exibidas todas as informações contidas no modal "Nova emergência recebida".
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados da ambulância" e "Configurações Bluetooth".
+- Ao selecionar que chegou no local, a tela muda para o status “Realizando triagem”.
+
+**Print da tela:** <br>
+<img src="image-4.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=3-139&t=SY424tPzP9rRT1w0-4
+
+<br><br>
+
+## **Tela inicial - status “Realizando triagem”**
+
+**Descrição:**
+
+**Requisitos:**
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados da ambulância" e "Configurações Bluetooth".
+- É preciso ter um botão "Voltar ao topo" quando o usuário abrir um acordeão e scrollar a tela, esse botão leva o usuário até o topo da tela.
+- Quando um acordeão é aberto, caso outro já estiver aberto, é fechado. Ou seja, apenas um acordeão pode ser aberto por vez.
+- Caso o Técnico Auxiliar já tenha preenchido, no primeiro atendimento, alguma das informações de dentro do acordeão, essa informação já vem preenchida.
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Ao selecionar "Relatar risco" é aberto o respectivo modal.
+- Ao selecionar abandono de cena a notificação vai para o CRU e a ambulância volta para o status "Disponível".
+- Inicialmente vêm com a quantidade de acordeões referente a quantidade de vítimas que foi informado para o Técnico Auxiliar no CRU. Caso não tenha sido informada, vêm com 1 acordeão, caso tenha sido informada X vítimas, vêm com X acordeões.
+- Ao clicar em "Cadastrar paciente" é adicionado um acordeão e atualizada a quantidade de vítimas.
+- Ao clicar em "Excluir paciente" é exibido o respectivo modal, caso o usuário confirme a exclusão o respectivo acordeão é removido e atualiza a quantiade de vítimas.
+- Opções do select "Classificação de risco":
+  - Azul
+  - Verde
+  - Amarela
+  - Laranja
+  - Vermelha
+- Opções do select "Sexo biológico":
+  - Masculino
+  - Feminino
+- Opções do select "Tipo sanguíneo":
+  - A+
+  - A-
+  - B+
+  - B-
+  - AB+
+  - AB-
+  - O+
+  - O-
+- Opções do select "Tipo do documento do paciente": 
+  - CIN
+  - RG
+  - CPF
+  - Passaporte
+  - Carteira de trabalho
+- Opções do select "Etnia":
+  - Branca
+  - Preta
+  - Parda
+  - Amarela
+  - Indígena
+- Opções do select "Abertura ocular (O)":
+  - (4) Espontâneo
+  - (3) Para soar
+  - (2) Pressionar
+  - (1) Nenhum
+  - (NT) Não testável
+- Opções do select "Resposta verbal (V)":
+  - (5) Orientado
+  - (4) Conversa confusa
+  - (3) Palavras
+  - (2) Sons
+  - (1) Nenhum
+  - (NT) Não testável
+- Opções do select "Resposta motora (M)":
+  - (6) Obedece a comandos
+  - (5) Localizando
+  - (4) Flexão normal
+  - (3) Flexão anormal
+  - (2) Extensão
+  - (1) Nenhum
+  - (NT) Não testável
+- Opções do select "Reatividade pupilar (P)":
+  - (0) Ambas reagem
+  - (1) Uma não reage
+  - (2) Nenhuma reage
+- Opções do select "Reatividade pupilar (P)":
+  - Sim
+  - Talvez
+  - Não
+- Os campos "Pressão arterial (mmHg)", "Pressão de pulso (mmHg)", "Frequência cardíaca (bpm)", "Frequência respiratória (mrm)", "Glicemia capilar (mg/dL)", "Oximetria de pulso (%)", "Temperatura (°C)", "Horário da última refeição", "Data de nascimento" e "Idade" devem aceitar apenas números, e exibem o teclado numérico apenas.
+- O campo "Horário da última refeição" deve exibir um placeholder _ _ : _ _
+- O campo "Data de nascimento" exibe um placeholder _ _ / _ _ / _ _ _ _
+- Ao preencher o campo "Nome" de um paciente o texto título do acordeão é alterado para conter, entre parênteses, o nome desse paciente.
+- Ao selecionar "Triagem realizada" o status da ambulância passa a ser "Aguardando instruções do Médico Regulador”.
+- Após selecionar "Triagem realizada" os dados do(s) paciente(s) é salvo e, no menu lateral, passa a ser exibido o "Dados do paciente".
+
+**Print da tela:**
+| Tela de triagem com 1 paciente - select fechado | Tela de triagem com 1 paciente - select aberto | Tela de triagem com 1 paciente - nome preenchido | Tela de triagem com 2 pacientes - selects fechados |
+|--|--|--|--|
+| <img src="image-6.png" width="90%"> | <img src="image-10.png" width="90%"> | <img src="image-8.png" width="90%"> | <img src="image-9.png" width="90%"> |
+
+**Link para o protótipo:**
+- Link tela de triagem com 1 paciente - select fechado | Tela de triagem com 1 paciente - select aberto: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=174-65&t=SY424tPzP9rRT1w0-4
+- Link tela de triagem com 1 paciente - select aberto: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=174-96&t=SY424tPzP9rRT1w0-4
+- Link tela de triagem com 1 paciente - nome preenchido: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=199-252&t=SY424tPzP9rRT1w0-4
+- Link tela de triagem com 2 pacientes - selects fechados: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=231-2&t=SY424tPzP9rRT1w0-4
+
+### **Relatar risco**
+
+**Descrição:** esse modal é aberto quando o usuário seleciona a opção "Relatar risco" na tela de "Realizando triagem".
+
+**Requisitos:**
+- Deve exibir um input para que seja relatado o que está acontecendo, esse relato será enviado para o Médico Regulador, no CRU, para que ele possa acionar o órgão responsável.
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Ao clicar no "Voltar" o modal é fechado.
+- Deve ter um placeholder no input com o texto "Explique o ocorrido aqui..."
+
+**Print da tela:** <br>
+<img src="image-7.png" width="40%">
+
+**Link para protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=236-120&t=SY424tPzP9rRT1w0-4
+
+
+### **Confirmação de exclusão do paciente**
+
+**Descrição:** esse modal é aberto quando o usuário clica no botão "Excluir paciente" em qualquer acordeão.
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Ao clicar no "Voltar" o modal é fechado.
+- Ao clicar em "Sim" o respectivo acordeão é removido e atualiza a quantiade de vítimas.
+
+**Print da tela:** <br>
+<img src="image-11.png" width="40%">
+
+
+**Link para protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=236-118&t=SY424tPzP9rRT1w0-4
+
+<br><br>
+
+## **Tela inicial - status “Aguardando instruções do Médico Regulador”**
+
+**Descrição:** após realizar a triagem a equipe de atendimento precisa aguardar qual será a decisão do médico regulador, que pode ser tratamento no local ou deslocamento até o hospital.
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados do paciente", "Dados da ambulância" e "Configurações Bluetooth".
+- No caso da decisão de deslocamento até o hospital, a parte de "Dados do paciente" passa a apresentar apenas o(s) paciente(s) que serão deslocados. No caso de tratamento no local, continua mostrando todos os pacientes cadastrados.
+
+**Print da tela:**
+| Tela inicial com o status "aguardando instruções do Médico Regulador" | Conclusão: deslocamento até o hospital, múltiplos pacientes, vaga zero | Conclusão: deslocamento até o hospital, único paciente, vaga zero | Conclusão: deslocamento até o hospital, múltiplos pacientes, vaga normal | Conclusão: deslocamento até o hospital, único paciente, vaga normal | Conclusão: tratamento no local |
+|--|--|--|--|--|--|
+| ![alt text](image-12.png) | ![alt text](image-13.png) | ![alt text](image-14.png) | ![alt text](image-15.png) | ![alt text](image-16.png) | ![](image-17.png) |
+ 
+**Link para o protótipo:**
+- Link tela inicial: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=177-3&t=APlDsU5ftki2HcBu-4
+- Link conclusão - deslocamento até o hospital, múltiplos pacientes, vaga zero: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=240-7&t=APlDsU5ftki2HcBu-4
+- Link conclusão - deslocamento até o hospital, único paciente, vaga zero: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=184-125&t=APlDsU5ftki2HcBu-4
+- Link conclusão - deslocamento até o hospital, múltiplos pacientes, vaga normal: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=184-262&t=APlDsU5ftki2HcBu-4
+- Link conclusão - deslocamento até o hospital, único paciente, vaga normal: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=184-194&t=APlDsU5ftki2HcBu-4
+- Link conclusão - tratamento no local: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=184-331&t=APlDsU5ftki2HcBu-4
+
+<br><br>
+
+## **Tela inicial - status “Realizando tratamento no local”**
+
+**Descrição:** essa tela é alcançável quando, no status "aguardando instruções do Médico Regulador" o MR opta pelo tratamento no local. A tela é exibida após o usuário selecionar a opção "Iniciar atendimento" no modal de "Conclusão após triagem".
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados do paciente", "Dados da ambulância" e "Configurações Bluetooth".
+- O botão "Editar dados do paciente" leva para a tela de "Dados do paciente".
+- Ao clicar em "Tratamento realizado" o status da ambulância passa para "Reabastecendo materiais".
+
+**Print da tela:** <br>
+<img src="image-18.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=198-192&t=APlDsU5ftki2HcBu-4
+
+<br><br>
+
+## **Tela inicial - status “Em deslocamento até o hospital”
+**
+**Descrição:** essa tela é alcançável quando, no status "aguardando instruções do Médico Regulador" o MR opta pelo deslocamento até o hospital. A tela é exibida após o usuário selecionar a opção "Iniciar atendimento" no modal de "Conclusão após triagem".
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados do paciente", "Dados da ambulância" e "Configurações Bluetooth".
+- Caso, na etapa de "aguardando instruções do médico regulador" a resposta seja deslocamento até o hospital com vaga zero, ao clicar em "Chegou no hospital" já, automaticamente, passa para o status "Realizando passagem do caso", já que nesse caso não é preciso aguardar disponibilidade de macas.
+- Caso, na etapa de "aguardando instruções do médico regulador" a resposta seja deslocamento até o hospital com vaga normal, ao clicar em "Chegou no hospital" é exibido um modal para informar se existe uma vaga disponível nesse hospital.
+  - Caso usuário responda "Sim", passa para o status "Realizando passagem do caso".
+  - Caso usuário responda "Não", passa para o status "Aguardando vaga no hospital"
+- O botão "Editar dados do paciente" leva para a tela de "Dados do paciente".
+- São exibidos os dados do modal "Conclusão após triagem", exceto o item "Decisão".
+
+**Print da tela:** <br>
+| Caso seja vaga zero | Caso seja vaga normal | Ao chegar no hospital, caso seja vaga normal |
+|--|--|--|
+| ![alt text](image-19.png) | ![alt text](image-20.png) | ![alt text](image-21.png) |
+
+**Link para o protótipo:**
+- Link para caso seja vaga zero: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=30-8&t=CUKRXZ3cNTkPUQKn-4
+- Link para caso seja vaga normal: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=30-45&t=CUKRXZ3cNTkPUQKn-4
+- Link para ao chegar no hospital, caso seja vaga normal: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=30-79&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Tela inicial - status “Aguardando vaga no hospital”**
+
+**Descrição:** essa tela é alcançável caso, na conclusão após triagem o MR decida que o(s) paciente(s) deve(m) ser levado(s) para o hospital com vaga normal, e ao chegar nesse hospital não tenha uma vaga disponível. Nesse caso a equipe da ambulância precisa aguardar uma maca ser disponibilizada para então realizar a passagem de caso.
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados do paciente", "Dados da ambulância" e "Configurações Bluetooth".
+- O botão "Editar dados do paciente" leva para a tela de "Dados do paciente".
+- Ao vagar a maca, e o usuário clicar em "Vaga disponibilizada", o status da ambulância vai para "Realizando passagem do caso"
+
+**Print da tela:**<br>
+<img src="image-22.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=30-198&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Tela inicial - status “Realizando passagem do caso”**
+
+**Descrição:** essa tela pode ser alcançada de três maneiras, as duas dependem de que o MR tenha decidido que 1 ou mais pacientes sejam levados para o hospital. Caso tenha sido decidido a vaga zero, no status "Em deslocamento até o hospital" ao clicar em "Chegou no hospital" o status passa direto para "Realizando passagegem do caso". Caso tenha sido decidido uma vaga normal, ao chegar no hospital caso tenha vaga imediatamente, passa para esse status. Caso não haja, o usuário espera no status "Aguardando vaga no hospital" e, após essa vaga ser disponibilizada, passa para o status "Realizando passagem de caso".
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados da ambulância" e "Configurações Bluetooth".
+- Ao clicar em "Passagem finalizada" o status da ambulância vai para "Reabastecendo materiais".
+
+**Print da tela:** <br>
+<img src="image-23.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=30-146&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Tela inicial - status “Reabastecendo materiais”**
+
+**Descrição:** esse status é alcançado de duas maneiras. Caso o MR tenha decidido o tratamento no local, após finalizar o tratamento a ambulância passa para esse status. Caso o MR tenha decidido o deslocamento até o hospital, após realizar a passagem do caso, a ambulância passa para esse status.
+
+**Requisitos:**
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Usuário pode acessar o menu lateral, que disponibilizará as opções "Tela Inicial", "Dados da ambulância" e "Configurações Bluetooth".
+- Ao clicar no botão "Reabastecimento finalizado" o status da ambulância passa para "Disponível".
+
+**Print da tela:** <br>
+<img src="image-24.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=31-256&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Menu lateral**
+
+**Descrição:** esse menu pode ser aberto em qualquer momento após o login, e em qualquer tela.
+
+**Requisitos:**
+- Os itens exibidos variam de acordo com o status da ambulância. As regras são:
+  - (1) Exibe "Tela inicial", "Dados da ambulância", "Configurações Bluetooth" e "Desconectar" no status: DISPONÍVEL
+  - (2) Exibe "Tela inicial" , "Dados da ambulância", "Dados do paciente" e "Configurações Bluetooth" nos status: AGUARDANDO INSTRUÇÕES DO MÉDICO REGULADOR, EM DESLOCAMENTO ATÉ O HOSPITAL, REALIZANDO TRATAMENTO NO LOCAL, AGUARDANDO VAGA NO HOSPITAL
+  - (3) Exibe "Tela inicial", "Dados da ambulância" e "Configurações Bluetooth" nos status: EM DESLOCAMENTO ATÉ EMERGÊNCIA, REALIZANDO TRIAGEM, REALIZANDO PASSAGEM DO CASO, REABASTECENDO MATERIAIS
+
+**Print da tela:**
+| (1) | (2) | (3) |
+|--|--|--|
+| ![alt text](image-25.png) | ![alt text](image-26.png) | ![alt text](image-27.png) |
+
+**Link para o protótipo:**
+- Link (1): https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=31-324&t=CUKRXZ3cNTkPUQKn-4
+- Link (2): https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=33-671&t=CUKRXZ3cNTkPUQKn-4
+- Link (3): https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=249-2&t=CUKRXZ3cNTkPUQKn-4
+
+
+<br><br>
+
+## **Dados da ambulância**
+
+**Descrição:** essa tela exibe os dados capturados em tempo real da ambulância, é possível acessá-la pelo menu lateral.
+
+**Requisitos:**
+- Os dados devem estar sendo atualizados em tempo real a partir da captura via OBDII.
+- Os dados são agrupados por:
+  - Localização:
+    - Latitude
+    - Longitude
+    - Endereço
+  - Identificação do Veículo:
+    - VIN
+    - Placa
+  - Desempenho do Motor:
+    - RPM
+    - Velocidade
+    - Fluxo ar de entrada
+    - Acelerador
+    - Pressão do coletor
+  - Combustível e Alimentação:
+    - Combustível
+    - Pressão Comb.
+  - Condições e Temperaturas:
+    - Temp. Arref.
+    - Temp. Óleo
+  - Sitema Elétrico:
+    - Bateria
+  - Segurança do Veículo:
+    - Airbag
+    - Estabilidade
+  - Diagnóstico e Monitoramento:
+    - Falhas
+    - Testes
+    - Emissão
+
+**Print da tela:** <br>
+<img src="image-28.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=199-835&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Configurações Bluetooth**
+
+**Descrição:** essa tela possibilita configurar o bluetooth, é possível acessá-la pelo menu lateral.
+
+**Requisitos:**
+- Usuário pode escolher o dispositivo Bluetooth para se conectar.
+- Usuário pode buscar novos dispositivos.
+- Usuário pode abrir configurações Bluetooth do seu dispositivo.
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+
+**Print da tela:** <br>
+<img src="image-29.png" width="40%">
+
+**Link para o protótipo:** https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=41-729&t=CUKRXZ3cNTkPUQKn-4
+
+<br><br>
+
+## **Dados do paciente**
+
+**Descrição:** essa tela exibe os dados do(s) pacientes que estão sendo tratados ou deslocados até o hospital.
+
+**Requisitos:**
+- Só é exibido esse link no menu após a triagem.
+- Caso o tratamento seja feito no local, aqui é exibido todos os pacientes cadastrados no momento da triagem.
+- Caso precise ser feito um deslocamento até o hospital aqui é exibido apenas o(s) paciente(s) que serão deslocados.
+- É preciso ter um botão "Voltar ao topo" quando o usuário abrir um acordeão e scrollar a tela, esse botão leva o usuário até o topo da tela.
+- Quando um acordeão é aberto, caso outro já estiver aberto, é fechado. Ou seja, apenas um acordeão pode ser aberto por vez.
+- Todos os botões são do tipo _press and hold_, ou seja, é necessário clicar e segurar para então soltar e efetivar o click, para evitar clicks errados.
+- Caso o campo "Nome" de um paciente esteja preenchido o texto título do acordeão é alterado para conter, entre parênteses, o nome desse paciente.
+- É possível alterar todas as informações de cada paciente.
+- Ao clicar no "Voltar para a tela inicial" o usuário é direcionado para a tela inicial no status atual da ambulância.
+
+ 
+**Print da tela:**
+| 1 paciente | Multi pacientes | Select aberto |
+|--|--|--|
+| ![alt text](image-30.png) | ![alt text](image-31.png) | ![alt text](image-32.png) |
+
+**Link para o protótipo:** 
+- Link 1 paciente: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=199-960&t=CUKRXZ3cNTkPUQKn-4
+- Link multi pacientes: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=199-1097&t=CUKRXZ3cNTkPUQKn-4
+- Link select aberto: https://www.figma.com/design/80EA0Q9ICNRhG2DLRX9hZf/TCC?node-id=216-454&t=CUKRXZ3cNTkPUQKn-4
