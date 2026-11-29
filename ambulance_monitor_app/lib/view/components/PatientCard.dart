@@ -406,40 +406,36 @@ class _PatientcardState extends State<Patientcard> {
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Radio<bool>(
-                    value: true,
-                    groupValue: patient.isBleeding,
-                    activeColor: const Color(0xFF29B6F6),
-                    visualDensity: VisualDensity.compact,
-                    onChanged: (value) {
-                      setState(() {
-                        patient.isBleeding = value;
-                      });
-                    },
-                  ),
-                  const Text(
-                    "Sim",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                  const SizedBox(width: 16),
-                  Radio<bool>(
-                    value: false,
-                    groupValue: patient.isBleeding,
-                    activeColor: const Color(0xFF29B6F6),
-                    visualDensity: VisualDensity.compact,
-                    onChanged: (value) {
-                      setState(() {
-                        patient.isBleeding = value;
-                      });
-                    },
-                  ),
-                  const Text(
-                    "Não",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ],
+              RadioGroup<bool>(
+                groupValue: patient.isBleeding,
+                onChanged: (value) {
+                  setState(() {
+                    patient.isBleeding = value;
+                  });
+                },
+                child: Row(
+                  children: [
+                    Radio<bool>(
+                      value: true,
+                      activeColor: const Color(0xFF29B6F6),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    const Text(
+                      "Sim",
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    const SizedBox(width: 16),
+                    Radio<bool>(
+                      value: false,
+                      activeColor: const Color(0xFF29B6F6),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    const Text(
+                      "Não",
+                      style: TextStyle(fontSize: 14),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

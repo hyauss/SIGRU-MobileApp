@@ -23,7 +23,7 @@ class _LoginViewState extends State<LoginView> {
   Widget _body() {
 
     final authVM = context.watch<AuthViewModel>();
-    final CRUVM = context.watch<CRUViewModel>();
+    final cruVM = context.watch<CRUViewModel>();
     return SingleChildScrollView(
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -153,12 +153,14 @@ class _LoginViewState extends State<LoginView> {
 
                     await authVM.login(cpf, senha, placa);
                     if (authVM.error == null) {
-                      await CRUVM.loadOccurrence(placa);
+                      await cruVM.loadOccurrence(placa);
 
                       if (!mounted) return;
 
                       Navigator.of(context).pushReplacementNamed('/home');
                     } else {
+                      if (!mounted) return;
+
                       showDialog(
                         context: context,
                         builder: (BuildContext context) {

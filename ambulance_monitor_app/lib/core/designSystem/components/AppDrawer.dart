@@ -11,7 +11,7 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final CRUVM = context.watch<CRUViewModel>();
+    final cruVM = context.watch<CRUViewModel>();
     final authVM = context.watch<AuthViewModel>();
     return Drawer(
       //padding
@@ -38,7 +38,7 @@ class AppDrawer extends StatelessWidget {
                 AmbulanceStatus.caseHandover,
                 AmbulanceStatus.awaitingRadioOperator,
               ].contains(disponivel) &&
-              !CRUVM.ambulanceReleasedByRO;
+              !cruVM.ambulanceReleasedByRO;
 
             return Column(
               children: [
@@ -100,7 +100,7 @@ class AppDrawer extends StatelessWidget {
                         );
                       }
 
-                      CRUVM.disconnect();
+                      cruVM.disconnect();
                       await authVM.logout();
 
                       if (context.mounted) {

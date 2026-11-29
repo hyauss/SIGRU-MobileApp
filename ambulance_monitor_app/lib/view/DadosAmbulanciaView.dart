@@ -1,13 +1,11 @@
 import 'dart:async';
 
-import 'package:ambulance_monitor_app/core/designSystem/Text/TextDesignSystem.dart';
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
-import 'package:ambulance_monitor_app/service/BuildInfoCardService.dart';
 import 'package:ambulance_monitor_app/service/ColetaEenviaDadosService.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:permission_handler/permission_handler.dart' as AppSettings;
+import 'package:permission_handler/permission_handler.dart' as app_settings;
 
 String rg = "";
 String placa = "";
@@ -337,6 +335,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied ||
           permission == LocationPermission.deniedForever) {
+        if (!mounted) return;
         showDialog(
           context: context,
           builder: (BuildContext context) {
@@ -351,7 +350,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               actions: [
                 TextButton(
                   onPressed: () {
-                    AppSettings.openAppSettings(); // usando o pacote app_settings
+                    app_settings.openAppSettings(); // usando o pacote app_settings
                     Navigator.of(context).pop();
                   },
                   child: Text("Abrir configurações"),
@@ -367,10 +366,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
 
   iniciarEnvioPeriodico() {
     if (mounted) {
-      print('iniciarEnvioPeriodico chamado');
+      debugPrint('iniciarEnvioPeriodico chamado');
       timer?.cancel();
       timer = Timer.periodic(Duration(seconds: 15), (Timer t) async {
-        print("Timer disparado");
+        debugPrint("Timer disparado");
         try {
           LocationPermission permission = await Geolocator.checkPermission();
           if (permission == LocationPermission.denied) {
@@ -411,7 +410,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               situacaoEmergencia = dados['situacaoEmergencia'];
               prioridade = dados['prioridade'];
             });
-          print("Dados: $dados");
+          debugPrint("Dados: $dados");
         } catch (e) {
           // Verificação de erro do OBDII
           if (mounted) {
@@ -437,7 +436,7 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               );
             }
           }
-          print("Erro no Timer: $e");
+          debugPrint("Erro no Timer: $e");
         }
       });
     }

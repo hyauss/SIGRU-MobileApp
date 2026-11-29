@@ -4,6 +4,7 @@ import 'package:ambulance_monitor_app/globals.dart' as globals;
 import 'package:ambulance_monitor_app/globals.dart';
 import 'package:ambulance_monitor_app/service/LocalizacaoService.dart';
 import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
@@ -69,13 +70,13 @@ Future<Map<String, dynamic>> coletaEenviaDados(placa, String rg) async {
       );
 
       if (response.body == "true") {
-        print('Dados enviados com sucesso!');
+        debugPrint('Dados enviados com sucesso!');
       } else {
-        print('Erro ao enviar dados: ${response.statusCode}');
-        print('Resposta: ${response.body}');
+        debugPrint('Erro ao enviar dados: ${response.statusCode}');
+        debugPrint('Resposta: ${response.body}');
       }
     } catch (e) {
-      print('Erro na requisição: $e');
+      debugPrint('Erro na requisição: $e');
     }
 
     return dados;

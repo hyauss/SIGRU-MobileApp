@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:ambulance_monitor_app/globals.dart';
 import 'package:ambulance_monitor_app/globals.dart' as globals;
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 
@@ -37,10 +38,10 @@ Future vitimaService(
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(dados),
       );
-    print(response.body);
+    debugPrint(response.body);
     return globals.idVitima = response.body;
   } catch (e) {
-    print('Erro na requisição: $e');
+    debugPrint('Erro na requisição: $e');
   }
 }
 
@@ -78,9 +79,9 @@ Future vitimaServiceUpdate(
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(dados),
       );
-    print(response.body);
+    debugPrint(response.body);
     return globals.idVitima = response.body;
   } catch (e) {
-    print('Erro na requisição: $e');
+    debugPrint('Erro na requisição: $e');
   }
 }

@@ -23,7 +23,7 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final CRUVM = context.watch<CRUViewModel>();
+    final cruVM = context.watch<CRUViewModel>();
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -90,13 +90,13 @@ class _ReportInabilityViewState extends State<ReportInabilityView> {
                           AmbulanceStatus.notAvailable,
                         );
 
-                        await CRUVM.reportInability(motive.text);
+                        await cruVM.reportInability(motive.text);
 
-                        if (!mounted) return;
+                        if (!context.mounted) return;
 
                         Navigator.of(context).pop(true);
                       } catch (e) {
-                        print(e);
+                        debugPrint(e.toString());
                       }
                     },
                   ),

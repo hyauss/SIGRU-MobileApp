@@ -54,8 +54,8 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
   @override
   Widget build(BuildContext context) {
     final ambulanceVM = context.watch<AmbulanceViewModel>();
-    final CRUVM = context.watch<CRUViewModel>();
-    final occurrence = CRUVM.occurrence;
+    final cruVM = context.watch<CRUViewModel>();
+    final occurrence = cruVM.occurrence;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -168,7 +168,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                                       alignment: Alignment.centerLeft,
                                       child: GestureDetector(
                                         onLongPress: () {
-                                          CRUVM.addPatient(
+                                          cruVM.addPatient(
                                             PatientModel(id: Uuid().v4()),
                                           );
                                         },
@@ -223,7 +223,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                             backgroundColor: Color(0xFF2D418C),
                             foregroundColor: Colors.white,
                             onPressed: () async {
-                              final occurrence = CRUVM.occurrence;
+                              final occurrence = cruVM.occurrence;
 
                               if (occurrence == null || occurrence.victims.isEmpty) {
                                 ScaffoldMessenger.of(context).showSnackBar(
@@ -239,7 +239,7 @@ class _PerformingTriageViewState extends State<PerformingTriageView> {
                               }
 
                               try {
-                                await CRUVM.completeTriage();
+                                await cruVM.completeTriage();
                               } catch (e) {
                                 if (!context.mounted) return;
 

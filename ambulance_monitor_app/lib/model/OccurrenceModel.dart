@@ -1,8 +1,11 @@
 import 'package:ambulance_monitor_app/model/PatientModel.dart';
 
 enum OccurrenceType {
+  // ignore: constant_identifier_names
   NEW,
+  // ignore: constant_identifier_names
   ONGOING,
+  // ignore: constant_identifier_names
   CANCELLED,
 }
 

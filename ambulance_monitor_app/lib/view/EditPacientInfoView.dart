@@ -1,11 +1,9 @@
 import 'package:ambulance_monitor_app/core/designSystem/components/AppDrawer.dart';
-import 'package:ambulance_monitor_app/model/PatientModel.dart';
 import 'package:ambulance_monitor_app/view/components/ButtomThreeComponent.dart';
 import 'package:ambulance_monitor_app/view/components/PatientCard.dart';
 import 'package:ambulance_monitor_app/viewModel/CRUViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
 
 class EditPacientInfoView extends StatefulWidget {
   const EditPacientInfoView({super.key});
@@ -37,8 +35,8 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
 
   @override
   Widget build(BuildContext context) {
-    final CRUVM = context.watch<CRUViewModel>();
-    final occurrence = CRUVM.occurrence;
+    final cruVM = context.watch<CRUViewModel>();
+    final occurrence = cruVM.occurrence;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -182,7 +180,7 @@ class _EditPacientInfoViewState extends State<EditPacientInfoView> {
                           backgroundColor: const Color(0xFF255F58),
                           foregroundColor: Colors.white,
                           onPressed: () {
-                            CRUVM.notifyPatientChanged();
+                            cruVM.notifyPatientChanged();
 
                             Navigator.of(context).pushReplacementNamed(
                               '/home',
