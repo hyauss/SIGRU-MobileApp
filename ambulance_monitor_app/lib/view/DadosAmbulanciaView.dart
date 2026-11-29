@@ -372,10 +372,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
 
   iniciarEnvioPeriodico() {
     if (mounted) {
-      debugPrint('iniciarEnvioPeriodico chamado');
+      debugPrint('iniciarEnvioPeriodico chamado (intervalo: 15s)');
       timer?.cancel();
-      timer = Timer.periodic(Duration(seconds: 15), (Timer t) async {
-        debugPrint("Timer disparado");
+      timer = Timer.periodic(const Duration(seconds: 15), (Timer t) async {
+        debugPrint("Timer de coleta disparado");
         try {
           LocationPermission permission = await Geolocator.checkPermission();
           if (permission == LocationPermission.denied) {
@@ -430,10 +430,10 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               situacaoEmergencia = dados['situacaoEmergencia'];
               prioridade = dados['prioridade'];
             });
-          debugPrint("Dados: $dados");
-        } catch (e) {
-          // Verificação de erro do OBDII
-          if (mounted) {
+          }
+
+          // Notificação de dados incompletos ou falha no OBDII (sem bloquear a coleta periódica)
+          if (resultado.hasWarning && mounted && !_isWarningDialogShowing) {
             if (ModalRoute.of(context)?.isCurrent == true) {
               _isWarningDialogShowing = true;
               showDialog(
@@ -467,7 +467,8 @@ class _DadosAmbulanciaViewState extends State<DadosAmbulanciaView> {
               });
             }
           }
-          debugPrint("Erro no Timer: $e");
+        } catch (e) {
+          debugPrint("Erro inesperado no Timer: $e");
         }
       });
     }

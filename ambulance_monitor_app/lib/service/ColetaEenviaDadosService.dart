@@ -5,6 +5,7 @@ import 'package:ambulance_monitor_app/core/database/app_database.dart';
 import 'package:ambulance_monitor_app/globals.dart' as globals;
 import 'package:ambulance_monitor_app/service/LocalizacaoService.dart';
 import 'package:ambulance_monitor_app/service/ParseOBDII.dart';
+import 'package:ambulance_monitor_app/service/SyncManagerService.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -30,15 +31,22 @@ Future<TelemetriaResult> coletaEenviaDados(dynamic placa, String rg) async {
   double? longitude;
   bool gpsFalhou = false;
 
-      if (response.body == "true") {
-        debugPrint('Dados enviados com sucesso!');
-      } else {
-        debugPrint('Erro ao enviar dados: ${response.statusCode}');
-        debugPrint('Resposta: ${response.body}');
+  // 1. Tenta obter a localização GPS (com fallback para a última posição conhecida)
+  try {
+    Position posicao = await retornaPosition().timeout(const Duration(seconds: 4));
+    latitude = posicao.latitude;
+    longitude = posicao.longitude;
+  } catch (e) {
+    debugPrint("[ColetaEenviaDados] Erro ao obter posição GPS atual: $e");
+    gpsFalhou = true;
+    try {
+      Position? lastKnown = await Geolocator.getLastKnownPosition();
+      if (lastKnown != null) {
+        latitude = lastKnown.latitude;
+        longitude = lastKnown.longitude;
       }
-    } catch (e) {
-      debugPrint('Erro na requisição: $e');
-    }
+    } catch (_) {}
+  }
 
   // 2. Tenta fazer a leitura dos sensores OBDII
   Map<String, dynamic> parses = {};
